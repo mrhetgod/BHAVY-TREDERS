@@ -19,6 +19,7 @@ function BecomeDistributorPage() {
     type="DISTRIBUTOR"
     title="Distributor Application"
     description="Apply for dealer onboarding, territory mapping, and brand-program participation."
+    sourcePage="Become Distributor"
   />
     </div>;
 }

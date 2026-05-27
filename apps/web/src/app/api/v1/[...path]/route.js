@@ -1,6 +1,6 @@
 const internalApiBaseUrl =
   process.env.API_INTERNAL_URL?.replace(/\/$/, "") ?? "http://localhost:4000/api/v1";
-const requestHopHeaders = new Set(["host", "connection", "content-length", "accept-encoding"]);
+const requestHopHeaders = new Set(["host", "connection", "content-length", "accept-encoding", "expect"]);
 const responseHopHeaders = new Set(["transfer-encoding", "content-encoding", "content-length"]);
 
 export const dynamic = "force-dynamic";

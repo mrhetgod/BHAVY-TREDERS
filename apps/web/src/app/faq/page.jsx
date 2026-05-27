@@ -1,3 +1,4 @@
+import { LeadForm } from "@/components/forms/lead-form";
 import { PageHero } from "@/components/page-hero";
 import { faqs } from "@/lib/site-data";
 import { pageMetadata } from "@/lib/seo";
@@ -18,6 +19,13 @@ function FaqPage() {
             <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{item.answer}</p>
           </article>)}
       </div>
+      <LeadForm
+    type="SUPPORT"
+    title="FAQ Support Request"
+    description="If the FAQ did not answer your question, submit the detail here. It will save into the admin Requests desk with FAQ as the source page."
+    context="FAQ support request"
+    sourcePage="FAQ"
+  />
     </div>;
 }
 export {

@@ -23,6 +23,12 @@
 | Next proxy could collapse multiple upstream auth cookies | Proxy now copies response headers manually and appends every available `Set-Cookie` header |
 | Catalog PDFs were still hardwired to bundled `/catalogs/*` links | Catalog links now resolve through the configured Supabase Storage base URL while keeping local dev fallback |
 | Cookie-authenticated refresh/logout and optional-auth public writes lacked origin checking | Mutation origin guard now recognizes access/refresh cookies and covers those mutating endpoints in production |
+| Vercel deployment showed platform `404: NOT_FOUND` | Uploaded the actual app code to the connected GitHub repo and set the Vercel project root to `apps/web` |
+| Vercel ignored `admin/reports` during build | Anchored `.vercelignore` report/test patterns so source routes are not excluded |
+| Product images could appear uneven or keep skeleton overlays on cached images | Product visuals now use consistent full-contain frames, cached-image completion detection, and fallback icons |
+| FAQ and Return Policy pages could not submit admin-visible requests | Added support request forms with preserved `sourcePage` context |
+| Admin Requests did not show all customer request types together | Requests now aggregates leads, bulk orders, notify-me requests, and delivery status |
+| Proxy POST smoke requests could fail when clients sent `Expect` | The Next API proxy now strips `Expect` before forwarding upstream |
 
 ## Deployment-Dependent Items
 

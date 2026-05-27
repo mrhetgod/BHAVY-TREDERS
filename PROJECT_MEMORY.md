@@ -41,3 +41,10 @@ Migration `0006_communication_profile_system` marks existing active users as ver
 - Netlify project is reserved and linked as `bhavya-traders`; live frontend URL will be `https://bhavya-traders.netlify.app` after a successful production deploy. Netlify admin is `https://app.netlify.com/projects/bhavya-traders`.
 - Do not deploy the Netlify frontend until `API_INTERNAL_URL`, Turnstile site key, and catalog asset base URL are set. The current local `.env` uses localhost database/app URLs and is not suitable for production.
 - GitHub upload must exclude `apps/web/public/catalogs/*.pdf`; one tracked PDF is over 100 MB and GitHub rejects it. Clean upload snapshot exists at `C:\Users\patel\AppData\Local\Temp\bhavy-traders-github-upload-20260526161947` until it is pushed to a private GitHub repo.
+
+## UI And Admin Request Notes
+
+- Product cards and product detail pages should use `ProductVisual` so images stay full-contain inside consistent frames; avoid direct cropped product `<img>` usage for catalog surfaces.
+- Public FAQ, contact, support, RFQ, distributor, product-detail, and returns forms should use `LeadForm` with a useful `sourcePage` so admin can understand where the request came from.
+- Admin `/admin/leads` is the combined Requests desk: leads, support/contact/RFQ/distributor records, bulk-order requests, notify-me requests, and notification delivery status should remain visible there.
+- Dedicated `/admin/bulk-orders` remains the status-management screen for approving, processing, completing, or rejecting bulk requests.

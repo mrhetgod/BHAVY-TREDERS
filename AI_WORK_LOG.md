@@ -68,3 +68,24 @@
 - Rebuilt and restarted the full compose stack with `npm run docker:up`.
 - Verified healthy containers for Postgres, Redis, API, and web.
 - Verified `http://localhost:4000/api/v1/public/health`, `http://localhost:3000`, and same-origin proxy `http://localhost:3000/api/v1/public/health`.
+
+## 2026-05-27 - Vercel 404 Deployment Fix
+
+- Diagnosed `https://bhavy-treders.vercel.app` returning Vercel platform `404: NOT_FOUND`.
+- Confirmed the connected GitHub repo initially contained only a README, so Vercel produced a ready deployment with no real Next.js app output.
+- Copied the real project into the connected GitHub repo `mrhetgod/BHAVY-TREDERS`, excluding bundled catalog PDFs over GitHub's file-size limit.
+- Added root `vercel.json` and updated Vercel project settings to `rootDirectory=apps/web` and `framework=nextjs`.
+- Fixed `apps/web/.vercelignore` so the `admin/reports` source route is not accidentally excluded by a broad `reports` pattern.
+- Verified production routes return `200`: `/`, `/admin`, and `/admin/reports`.
+- Remaining expected production gap: `/api/v1/*` returns `503` until a live API backend URL is configured.
+
+## 2026-05-27 - Product Images And Request Admin Wiring
+
+- Reworked product visual frames so product cards and detail pages use consistent full-contain image boxes with skeleton loading and broken-image fallback.
+- Added catalog product-card skeletons while live products load.
+- Added support request forms to FAQ and Return & Refund Policy pages and preserved the submitting source page for all public lead forms.
+- Expanded the admin Requests page to show lead submissions, bulk order requests, notify-me requests, and notification delivery status together.
+- Added bulk request delivery/note visibility to the dedicated admin Bulk Orders page.
+- Hardened the Next API proxy by stripping the `Expect` request header before forwarding POST requests.
+- Verified no missing referenced product/category/brand image paths.
+- Verified public support and bulk submissions save through the Next proxy and appear in authenticated admin endpoints.

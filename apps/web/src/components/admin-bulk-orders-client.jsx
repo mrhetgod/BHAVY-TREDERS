@@ -39,7 +39,7 @@ function AdminBulkOrdersClient() {
   }
 
   if (state === "loading") {
-    return <p className="section-frame rounded-[2rem] p-6 text-sm text-[var(--muted)]">Loading bulk requests...</p>;
+    return <BulkOrderSkeleton />;
   }
 
   if (state === "error") {
@@ -54,7 +54,7 @@ function AdminBulkOrdersClient() {
       </p>
       <div className="mt-6">
         <DataTable
-          columns={["Customer", "Product", "Requested Qty", "Current Stock", "Brand", "Category", "Date", "Status", "Action"]}
+          columns={["Customer", "Product", "Requested Qty", "Current Stock", "Brand", "Category", "Delivery / Note", "Date", "Status", "Action"]}
           rows={orders.map((order) => [
             <div key={`${order.id}-customer`}><p className="font-bold">{order.customerName}</p><p className="text-xs text-[var(--muted)]">{order.phone} {order.email ? `| ${order.email}` : ""}</p></div>,
             order.product?.name,
@@ -62,6 +62,7 @@ function AdminBulkOrdersClient() {
             order.currentStock,
             order.product?.brand?.name,
             order.product?.category?.name,
+            <p key={`${order.id}-note`} className="max-w-[18rem] leading-6 text-[var(--muted)] line-clamp-3">{[order.deliveryLocation, order.message].filter(Boolean).join(" - ") || "-"}</p>,
             new Date(order.createdAt).toLocaleDateString("en-IN"),
             <StatusBadge key={`${order.id}-status`} value={order.status.replace(/_/g, " ")} />,
             <select key={`${order.id}-action`} value={order.status} onChange={(event) => updateStatus(order, event.target.value)} className="rounded-[0.35rem] border border-black/10 px-3 py-2 text-sm">
@@ -70,6 +71,22 @@ function AdminBulkOrdersClient() {
           ])}
           emptyState="No bulk order requests yet."
         />
+      </div>
+    </section>
+  );
+}
+
+function BulkOrderSkeleton() {
+  return (
+    <section className="table-panel rounded-[2rem] p-6">
+      <div className="animate-pulse">
+        <div className="h-8 w-72 rounded bg-slate-200" />
+        <div className="mt-3 h-4 w-full max-w-3xl rounded bg-slate-100" />
+        <div className="mt-6 grid gap-3">
+          {[0, 1, 2, 3].map((row) => (
+            <div key={row} className="h-16 rounded-[1.2rem] bg-white shadow-[0_12px_24px_rgba(11,61,145,0.06)]" />
+          ))}
+        </div>
       </div>
     </section>
   );

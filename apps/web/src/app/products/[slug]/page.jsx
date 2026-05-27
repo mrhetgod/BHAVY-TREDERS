@@ -88,7 +88,7 @@ async function ProductDetailPage({ params }) {
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="flex flex-col gap-4">
-              <ProductVisual product={product} variant={defaultVariant} className="min-h-[28rem]" />
+              <ProductVisual product={product} variant={defaultVariant} className="h-[28rem] lg:h-[32rem]" />
               <div className="flex flex-wrap gap-3">
                 {tags.slice(0, 4).map((tag) => (
                   <div
@@ -183,6 +183,7 @@ async function ProductDetailPage({ params }) {
           title="Product Inquiry / RFQ"
           description="Raise a product-specific quotation request with quantity expectations, GST requirements, and delivery notes."
           context={product.name}
+          sourcePage={`Product Detail: ${product.slug}`}
         />
       </div>
     </div>

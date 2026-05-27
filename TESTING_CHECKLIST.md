@@ -13,6 +13,11 @@
 - [x] Standalone build catalog PDF exclusion when external catalog storage is configured.
 - [x] Local Docker compose rebuild/start after Docker Desktop repair.
 - [x] Local Docker health checks for web, API, Postgres, Redis, and same-origin API proxy.
+- [x] Vercel production deployment serves `/`, `/admin`, and `/admin/reports` after correcting root directory.
+- [x] Product image reference scan found no missing referenced product/category/brand assets.
+- [x] Web lint and production build passed after product image/admin request changes.
+- [x] Standalone web proxy smoke saved public support and bulk order requests and authenticated admin endpoints saw both records.
+- [x] Browser smoke verified product image frames load, FAQ/returns forms render, and admin Requests shows lead, bulk, notify-me, and delivery sections after admin login.
 
 Production database migration execution and real provider delivery remain post-deployment validation steps because production credentials were not supplied.
 

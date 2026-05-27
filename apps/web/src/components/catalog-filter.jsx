@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { brandProfiles, categories, industries, products as staticProducts } from "@/lib/site-data";
-import { ProductCard } from "@/components/product-card";
+import { ProductCard, ProductCardSkeleton } from "@/components/product-card";
 import { apiUrl } from "@/lib/api-url";
 import { normalizeApiProduct } from "@/lib/product-api-normalizer";
 
@@ -309,10 +309,14 @@ function CatalogFilter({
         </section>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {filtered.map((product) => (
+          {loadingProducts ? (
+            Array.from({ length: 8 }).map((_, index) => (
+              <ProductCardSkeleton key={`product-skeleton-${index}`} />
+            ))
+          ) : filtered.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
-          {filtered.length === 0 ? (
+          {!loadingProducts && filtered.length === 0 ? (
             <div className="section-frame rounded-[0.35rem] p-8 text-sm leading-7 text-[var(--muted)]">
               No products matched the current filter set. Adjust category, industry, brand, or availability to widen the catalog view.
             </div>

@@ -23,7 +23,8 @@ function LeadForm({
   type,
   title,
   description,
-  context
+  context,
+  sourcePage
 }) {
   const toast = useToast();
   const [serverMessage, setServerMessage] = useState(null);
@@ -47,7 +48,7 @@ function LeadForm({
       ...values,
       type,
       context,
-      sourcePage: type === "SUPPORT" ? "Support" : type === "CONTACT" ? "Contact Us" : "Request Quotation",
+      sourcePage: sourcePage ?? getDefaultSourcePage(type),
       turnstileToken: turnstileToken || undefined
     };
     try {
@@ -63,7 +64,7 @@ function LeadForm({
         }
       );
       if (!response.ok) {
-        throw new Error("Unable to submit lead");
+        throw new Error(await getResponseMessage(response));
       }
       startTransition(() => {
         setRequestState("success");
@@ -73,12 +74,12 @@ function LeadForm({
         reset();
         toast.show(type === "SUPPORT" ? "Support request submitted." : type === "CONTACT" ? "Contact request submitted." : "Quote request submitted.", "success");
       });
-    } catch {
+    } catch (error) {
       setRequestState("error");
       setServerMessage(
-        "Your request could not be saved right now. Please retry or contact us by phone."
+        error.message || "Your request could not be saved right now. Please retry or contact us by phone."
       );
-      toast.show("Request could not be saved. Please try again.", "error");
+      toast.show(error.message || "Request could not be saved. Please try again.", "error");
     } finally {
       setTurnstileToken("");
       setChallengeKey((value) => value + 1);
@@ -177,7 +178,26 @@ function LeadForm({
             </p> : null}
         </div>
       </form>
-    </div>;
+  </div>;
+}
+
+function getDefaultSourcePage(type) {
+  if (type === "SUPPORT") return "Support";
+  if (type === "CONTACT") return "Contact Us";
+  if (type === "DISTRIBUTOR") return "Become Distributor";
+  return "Request Quotation";
+}
+
+async function getResponseMessage(response) {
+  const responseText = await response.text().catch(() => "");
+  try {
+    const parsed = JSON.parse(responseText);
+    return Array.isArray(parsed.message)
+      ? parsed.message.join(" ")
+      : parsed.message ?? "Unable to submit request.";
+  } catch {
+    return responseText || "Unable to submit request.";
+  }
 }
 function Field({
   label,

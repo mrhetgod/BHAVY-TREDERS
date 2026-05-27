@@ -1,3 +1,4 @@
+import { LeadForm } from "@/components/forms/lead-form";
 import { PageHero } from "@/components/page-hero";
 import { legalPages } from "@/lib/site-data";
 import { pageMetadata } from "@/lib/seo";
@@ -11,6 +12,13 @@ function ReturnsPage() {
             {item}
           </div>)}
       </div>
+      <LeadForm
+    type="SUPPORT"
+    title="Return / Refund Support Request"
+    description="Raise return, refund, damage, batch, invoice, or inspection details here. The request is stored for admin follow-up."
+    context="Return and refund support"
+    sourcePage="Return & Refund Policy"
+  />
     </div>;
 }
 export {
