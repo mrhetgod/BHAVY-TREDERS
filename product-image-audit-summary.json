@@ -1,0 +1,13 @@
+{
+  "totalProductsScanned": 560,
+  "totalImagesAlreadyCorrect": 76,
+  "totalDuplicateImageGroupsFoundBeforeFix": 50,
+  "totalProductsUsingDuplicateImageBeforeFix": 444,
+  "totalImagesUpdated": 358,
+  "totalImagesNotFound": 0,
+  "totalProductsNeedingManualReview": 126,
+  "totalBrokenImagesAfterFix": 0,
+  "totalDuplicateImageWarningsAfterFix": 9,
+  "totalAuditedImagesNormalized": 200,
+  "generatedAt": "2026-05-20T19:50:28.1275069+05:30"
+}

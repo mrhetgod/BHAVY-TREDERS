@@ -1,0 +1,182 @@
+import { UnauthorizedException } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
+import { hash } from 'bcrypt';
+import { Role } from '@prisma/client';
+import { AuthService } from './auth.service';
+
+describe('AuthService', () => {
+  const prisma = {
+    user: {
+      findUnique: jest.fn(),
+      update: jest.fn(),
+      create: jest.fn(),
+    },
+    emailVerificationChallenge: {
+      upsert: jest.fn(),
+    },
+  };
+
+  const jwtService = {
+    signAsync: jest.fn(),
+    verifyAsync: jest.fn(),
+  } as unknown as JwtService;
+
+  const configService = {
+    get: jest.fn((key: string) => {
+      const values: Record<string, string> = {
+        JWT_ACCESS_SECRET: 'access-secret-123',
+        JWT_REFRESH_SECRET: 'refresh-secret-123',
+        JWT_ACCESS_TTL: '15m',
+        JWT_REFRESH_TTL: '7d',
+      };
+
+      return values[key];
+    }),
+  } as unknown as ConfigService;
+  const notifications = {
+    sendOtpEmail: jest.fn(),
+  };
+
+  const service = new AuthService(
+    prisma as never,
+    jwtService,
+    configService,
+    notifications as never,
+  );
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('issues access and refresh tokens for a valid login', async () => {
+    const passwordHash = await hash('Admin@123', 4);
+
+    prisma.user.findUnique.mockResolvedValue({
+      id: 'user-1',
+      email: 'admin@bhavytraders.in',
+      passwordHash,
+      fullName: 'Admin User',
+      role: Role.ADMIN,
+      companyName: 'Bhavy Traders',
+      isActive: true,
+      emailVerifiedAt: new Date(),
+    });
+    prisma.user.update.mockResolvedValue(undefined);
+    (jwtService.signAsync as jest.Mock)
+      .mockResolvedValueOnce('access-token')
+      .mockResolvedValueOnce('refresh-token');
+
+    const response: Awaited<ReturnType<AuthService['login']>> =
+      await service.login({
+        email: 'admin@bhavytraders.in',
+        password: 'Admin@123',
+      });
+
+    expect(response.accessToken).toBe('access-token');
+    expect(response.refreshToken).toBe('refresh-token');
+    expect(response.user.role).toBe(Role.ADMIN);
+    const updateCalls = prisma.user.update.mock.calls as Array<[unknown]>;
+    const updateCall = updateCalls[0]?.[0] as
+      | {
+          where: { id: string };
+          data: { refreshTokenHash: string };
+        }
+      | undefined;
+
+    expect(updateCall?.where.id).toBe('user-1');
+    expect(typeof updateCall?.data.refreshTokenHash).toBe('string');
+  });
+
+  it('rejects invalid credentials', async () => {
+    prisma.user.findUnique.mockResolvedValue(null);
+
+    await expect(
+      service.login({
+        email: 'missing@bhavytraders.in',
+        password: 'bad-password',
+      }),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+  });
+
+  it('requires email verification before login for new unverified users', async () => {
+    const passwordHash = await hash('Password@123', 4);
+    prisma.user.findUnique.mockResolvedValue({
+      id: 'user-pending',
+      email: 'pending@example.com',
+      passwordHash,
+      fullName: 'Pending Customer',
+      role: Role.REGISTERED_CUSTOMER,
+      isActive: true,
+      emailVerifiedAt: null,
+    });
+
+    await expect(
+      service.login({ email: 'pending@example.com', password: 'Password@123' }),
+    ).rejects.toThrow('Verify your email');
+  });
+
+  it('stores an OTP challenge and does not issue a session before verification', async () => {
+    prisma.user.findUnique.mockResolvedValue(null);
+    prisma.emailVerificationChallenge.upsert.mockResolvedValue({ id: 'otp-1' });
+    notifications.sendOtpEmail.mockResolvedValue(undefined);
+
+    const response = await service.register({
+      email: 'buyer@example.com',
+      password: 'Password@123',
+      confirmPassword: 'Password@123',
+      fullName: 'Buyer Account',
+      phone: '9999999999',
+      sameAsBilling: true,
+      billingAddress: {
+        label: 'Office',
+        contactName: 'Buyer Account',
+        phone: '9999999999',
+        addressLine1: 'Office Road',
+        city: 'Ahmedabad',
+        state: 'Gujarat',
+        postalCode: '380001',
+        country: 'India',
+      },
+    });
+
+    expect(response.verificationRequired).toBe(true);
+    expect(prisma.emailVerificationChallenge.upsert).toHaveBeenCalled();
+    expect(notifications.sendOtpEmail).toHaveBeenCalled();
+    expect(prisma.user.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects refresh token mismatch', async () => {
+    const refreshTokenHash = await hash('different-token', 4);
+
+    (jwtService.verifyAsync as jest.Mock).mockResolvedValue({
+      sub: 'user-1',
+      email: 'admin@bhavytraders.in',
+      role: Role.ADMIN,
+      name: 'Admin User',
+    });
+    prisma.user.findUnique.mockResolvedValue({
+      id: 'user-1',
+      refreshTokenHash,
+      isActive: true,
+    });
+
+    await expect(
+      service.refresh({
+        refreshToken: 'refresh-token',
+      }),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+  });
+
+  it('rejects malformed refresh tokens without leaking server errors', async () => {
+    (jwtService.verifyAsync as jest.Mock).mockRejectedValue(
+      new Error('jwt malformed'),
+    );
+
+    await expect(
+      service.refresh({
+        refreshToken: 'not-a-valid-token',
+      }),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+  });
+});

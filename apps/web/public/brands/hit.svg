@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="title">
+  <title id="title">HIT logo</title>
+  <g transform="translate(74 50) skewX(-12)">
+    <rect x="0" y="0" width="600" height="205" fill="#ffc900" stroke="#6b6b61" stroke-width="18"/>
+    <rect x="38" y="34" width="522" height="136" fill="#f6c400"/>
+    <text x="300" y="152" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-size="150" font-weight="900" fill="#201c1d" stroke="#fff" stroke-width="12" paint-order="stroke">HIT</text>
+    <path d="M183 40v106M325 40v106M468 40v106" stroke="#ef3333" stroke-width="8"/>
+  </g>
+</svg>

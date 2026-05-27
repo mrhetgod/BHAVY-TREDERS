@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "apiBaseUrl": "http://localhost:4000/api/v1",
+    "total": 15,
+    "passed": 0,
+    "failed": 15,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "name": "API health and database connection",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.623Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Public overview counts",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.627Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Public categories API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.630Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Public brands API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.633Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Public products API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.637Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Public product detail API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.637Z",
+      "message": "No product available from product list step"
+    },
+    {
+      "name": "Public lead creation",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.646Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Guest checkout order creation",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.650Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Customer registration/login API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.653Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Customer account/profile API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.658Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Customer cart add/get API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.662Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Admin login API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.666Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Admin dashboard API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.668Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Admin orders API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.670Z",
+      "message": "fetch failed"
+    },
+    {
+      "name": "Admin invoices API",
+      "status": "fail",
+      "at": "2026-05-21T08:08:53.672Z",
+      "message": "fetch failed"
+    }
+  ]
+}

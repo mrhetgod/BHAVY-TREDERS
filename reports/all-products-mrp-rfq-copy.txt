@@ -1,0 +1,561 @@
+SrNo,ProductName,Category,Brand,MRP_RFQ,PriceMode,VariantPrices,SKU,Slug,StockStatus,GST,MOQ,Unit
+1,TASKI Ergodisc Floor Polisher,Cleaning Machinery & Equipment,TASKI,"Rs. 42,000 - Rs. 69,000",fixed,"1 UNIT: Rs. 42,000",BHT-MCH-TSK-001,taski-ergodisc-floor-polisher,Made to Order,18,1,unit
+2,Schevaran Wet & Dry Vacuum Cleaner,Cleaning Machinery & Equipment,Schevaran,"Rs. 18,500 - Rs. 29,500",fixed,"1 UNIT: Rs. 18,500",BHT-MCH-SCH-002,schevaran-wet-dry-vacuum,In Stock,18,1,unit
+3,Diversey Suma San D6.10 Food Contact Sanitizer,Food Grade Hygiene Chemicals,Diversey,"Rs. 1,950 - Rs. 2,450",fixed,"1 LTR: Rs. 488 | 5 LTR: Rs. 1,950 | 20 LTR: Rs. 6,923",BHT-FGC-DIV-006,diversey-suma-san-d6-10,In Stock,18,2,can
+4,Bhavy Laundry Detergent Plus,Industrial & Commercial Chemicals,Bhavy Traders,"Rs. 1,280 - Rs. 1,650",fixed,"1 LTR: Rs. 250 | 5 LTR: Rs. 1,100 | 20 LTR: Rs. 3,900",BHT-CHM-BHT-011,bhavy-laundry-detergent-plus,In Stock,18,3,can
+5,Dettol Hand Sanitizer 5L,Industrial & Commercial Chemicals,Dettol,"Rs. 1,150 - Rs. 1,480",fixed,"1 LTR: Rs. 250 | 5 LTR: Rs. 1,100 | 20 LTR: Rs. 3,900",BHT-CHM-DET-014,dettol-hand-sanitizer-5l,In Stock,18,4,can
+6,Saraya No-Touch Soap Dispenser,Dispensers & Washroom Systems,Saraya,"Rs. 3,600 - Rs. 4,250",fixed,"5 UNIT: Rs. 3,600",BHT-DSP-SAR-020,saraya-no-touch-soap-dispenser,Low Stock,18,5,unit
+7,Hygiene Fresh Hand Dryer Pro,Dispensers & Washroom Systems,Hygiene Fresh,"Rs. 12,500 - Rs. 18,000",fixed,"2 UNIT: Rs. 12,500",BHT-DSP-HGF-022,hygiene-fresh-hand-dryer-pro,Made to Order,18,2,unit
+8,Real Premium Jumbo Tissue Roll,Paper & Hygiene Consumables,Real,"Rs. 950 - Rs. 1,350",fixed,10 BOX: Rs. 950,BHT-PPR-REA-031,real-premium-jumbo-roll,In Stock,12,10,box
+9,Real Premium Hand Towel Roll,Paper & Hygiene Consumables,Real,"Rs. 1,150 - Rs. 1,540",fixed,"8 BOX: Rs. 1,150",BHT-PPR-REA-032,real-premium-hand-towel-roll,In Stock,12,8,box
+10,3M Red Floor Maintenance Pad 17 inch,Cleaning Machinery & Equipment,3M,Rs. 280 - Rs. 390,fixed,12 PIECE: Rs. 280,BHT-MCH-3MM-041,3m-floor-pad-red-17,In Stock,18,12,piece
+11,Unger Professional Window Cleaning Kit,Brushware & Floor Tools,Unger,"Rs. 4,950 - Rs. 6,850",fixed,"2 KIT: Rs. 4,950",BHT-BRW-UNG-052,unger-window-cleaning-kit,In Stock,18,2,kit
+12,Gala Janitorial Trolley XL,Brushware & Floor Tools,Gala,"Rs. 14,500 - Rs. 21,000",fixed,"1 UNIT: Rs. 14,500",BHT-BRW-GAL-061,gala-janitorial-trolley-xl,Made to Order,18,1,unit
+13,Aristo 120L Pedal Bin,Dispensers & Washroom Systems,Aristo,"Rs. 2,450 - Rs. 3,250",fixed,"5 LTR: Rs. 784 | 20 LTR: Rs. 2,450",BHT-DSP-ARS-071,aristo-pedal-bin-120l,In Stock,18,3,unit
+14,Blue Nitrile Safety Gloves,PPE & Safety Supplies,Bhavy Traders,Rs. 360 - Rs. 520,fixed,20 BOX: Rs. 360,BHT-PPE-BHT-081,nitrile-safety-gloves-blue,In Stock,18,20,box
+15,Godrej aer Spray Room Freshener,Air Care & Pest Control,Godrej aer,Rs. 160 - Rs. 225,fixed,12 CASE: Rs. 160,BHT-AIR-GAE-101,godrej-aer-spray-room-freshener,In Stock,18,12,case
+16,Godrej aer Power Pocket,Air Care & Pest Control,Godrej aer,Rs. 55 - Rs. 75,fixed,24 BOX: Rs. 55,BHT-AIR-GAE-102,godrej-aer-power-pocket,In Stock,18,24,box
+17,Godrej aer Matic Machine,Air Care & Pest Control,Godrej aer,Rs. 825 - Rs. 899,fixed,6 UNIT: Rs. 825,BHT-AIR-GAE-103,godrej-aer-matic-machine,Made to Order,18,6,unit
+18,Godrej HIT Mosquito & Fly Killer,Air Care & Pest Control,HIT,Rs. 125 - Rs. 325,fixed,12 CASE: Rs. 125,BHT-AIR-HIT-104,godrej-hit-mosquito-fly-killer,In Stock,18,12,case
+19,Go Green Standard Garbage Bag,Waste Management & Garbage Bags,Go Green,RFQ Based,rfq,17x19 to 36x48 options: RFQ Based,BHT-WST-GOG-111,go-green-garbage-bag-standard,In Stock,18,25,roll
+20,Go Green Oxo-Biodegradable Garbage Bag,Waste Management & Garbage Bags,Go Green,RFQ Based,rfq,25 roll: RFQ Based,BHT-WST-GOG-112,go-green-oxo-biodegradable-garbage-bag,Made to Order,18,25,roll
+21,Gebi Antibacterial Double Hockey Toilet Brush,Brushware & Floor Tools,Gebi,RFQ Based,rfq,Inner 12 : Outer 144: RFQ Based,BHT-BRW-GEB-121,gebi-antibacterial-double-hockey-toilet-brush,In Stock,18,12,inner pack
+22,Gebi Super Spin Mop Steel Spinner,Brushware & Floor Tools,Gebi,RFQ Based,rfq,6 unit: RFQ Based,BHT-BRW-GEB-122,gebi-super-spin-mop-steel-spinner,In Stock,18,6,unit
+23,Gebi Richline Floor Wiper,Brushware & Floor Tools,Gebi,RFQ Based,rfq,Inner 24 : Outer 96: RFQ Based,BHT-BRW-GEB-123,gebi-richline-floor-wiper,In Stock,18,24,piece
+24,Gebi Toilet Brush Combo Pack,Brushware & Floor Tools,Gebi,RFQ Based,rfq,Round: RFQ Based | Hockey: RFQ Based | Container: RFQ Based | Double Hockey: RFQ Based,BHT-BRW-GEB-124,gebi-toilet-brush-combo-pack,Made to Order,18,24,mixed carton
+25,Park Avenue Essential Grooming Kit,Hospitality Amenities & Grooming Kits,Park Avenue,MRP reference Rs. 460,fixed,10 KIT: Rs. 460,BHT-HAM-PAV-131,park-avenue-essential-grooming-kit,Made to Order,18,10,kit
+26,Park Avenue Good Morning Grooming Kit,Hospitality Amenities & Grooming Kits,Park Avenue,MRP reference Rs. 625,fixed,10 KIT: Rs. 625,BHT-HAM-PAV-132,park-avenue-good-morning-grooming-kit,Made to Order,18,10,kit
+27,KS Pocket Mobile Perfume,Hospitality Amenities & Grooming Kits,KS,MRP reference Rs. 70 - Rs. 75,fixed,20 HANGER PACK: Rs. 70,BHT-HAM-KS-133,ks-pocket-mobile-perfume,In Stock,18,20,hanger pack
+28,Dazzl Disinfectant Floor Cleaner Range,Industrial & Commercial Chemicals,Dabur,RFQ Based,rfq,Available SKU: 500 ml: RFQ Based | 975 ml: RFQ Based | 2 litre: RFQ Based | 5 litre: RFQ Based,BHT-PDF-DAB-001,dabur-dazzl-disinfectant-floor-cleaner-range,Made to Order,18,1,case
+29,Dazzl Glass and Household Cleaner 4-in-1,Industrial & Commercial Chemicals,Dabur,RFQ Based,rfq,Available SKU: 500 ml: RFQ Based,BHT-PDF-DAB-002,dabur-dazzl-glass-household-cleaner,Made to Order,18,1,case
+30,Fem Safe Handz Hand Wash,Industrial & Commercial Chemicals,Dabur,RFQ Based,rfq,Available SKU: 250 ml: RFQ Based | 900 ml: RFQ Based | 5 litre: RFQ Based,BHT-PDF-DAB-003,dabur-fem-safe-handz-handwash,Made to Order,18,1,case
+31,Odonil Room Spray Range,Air Care & Pest Control,Dabur,RFQ Based,rfq,Available SKU: 150 ml: RFQ Based | 220 ml: RFQ Based | 550 ml: RFQ Based,BHT-PDF-DAB-004,dabur-odonil-room-spray-range,Made to Order,18,1,case
+32,Odonil Room Gelz and Odonil Smile,Air Care & Pest Control,Dabur,RFQ Based,rfq,Odonil Room Gelz 75 g; Odonil Smile 10 g: RFQ Based,BHT-PDF-DAB-005,dabur-odonil-room-gelz-and-smile,Made to Order,18,1,case
+33,Odonil Air Freshener Block and Zipper,Air Care & Pest Control,Dabur,RFQ Based,rfq,Block SKU: 50 g: RFQ Based | 72 g: RFQ Based | 100 g; Zipper SKU: 10 g: RFQ Based,BHT-PDF-DAB-006,dabur-odonil-air-freshener-block-zipper,Made to Order,18,1,case
+34,Odomos Mosquito Repellent Range,Air Care & Pest Control,Dabur,RFQ Based,rfq,Cream: RFQ Based | lotion SKU: 13 g: RFQ Based | 23 g: RFQ Based | 50 g: RFQ Based | 100 g; spray 100 ml; liquid vaporiser 45 ml packs: RFQ Based,BHT-PDF-DAB-007,dabur-odomos-mosquito-repellent-range,Made to Order,18,1,case
+35,Sani Fresh Ultra Shine Toilet Cleaner,Industrial & Commercial Chemicals,Dabur,RFQ based,fixed,500ml: Rs. 50 | 5Ltr: Rs. 500,BHT-PDF-DAB-008,dabur-sani-fresh-ultra-shine-toilet-cleaner,Made to Order,18,1,case
+36,Sani Fresh Bathroom Cleaner and Toilet Cubes,Industrial & Commercial Chemicals,Dabur,RFQ Based,rfq,Bathroom Cleaner 450 ml; Toilet Cubes 300 g pack of 12 cubes: RFQ Based,BHT-PDF-DAB-009,dabur-sani-fresh-bathroom-cleaner-and-toilet-cubes,Made to Order,18,1,case
+37,Odopic Dishwash Range,Food Grade Hygiene Chemicals,Dabur,RFQ Based,rfq,Creme SKU: 1 kg: RFQ Based | 2 kg: RFQ Based | 4 kg; powder SKU: 500 ml: RFQ Based | 750 ml; bar SKU: 200 g: RFQ Based | 300 g: RFQ Based | 500 g: RFQ Based,BHT-PDF-DAB-010,dabur-odopic-dishwash-range,Made to Order,18,1,case
+38,Dabur Vedic Suraksha Tea Range,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,Green Tea 1.5 g sachet packs of 10: RFQ Based | 25: RFQ Based | 100; Tea Bag pack of 25; Black Tea 100 g: RFQ Based | 250 g: RFQ Based | 500 g: RFQ Based,BHT-PDF-DAB-011,dabur-vedic-suraksha-tea-range,Made to Order,18,1,case
+39,Real Activ Juice and Beverage Range,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,Available SKU: 200 ml and 1 litre: RFQ Based,BHT-PDF-DAB-012,dabur-real-activ-beverage-range,Made to Order,18,1,case
+40,Promise and Meswak Oral Care Range,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,Promise Tooth Paste 10 g with Promise White Handle Brush; Meswak Tooth Paste 10 g: RFQ Based,BHT-PDF-DAB-013,dabur-promise-meswak-oral-care-range,Made to Order,18,1,case
+41,"Vatika, Almond, Amla, Anmol and Oxylife Grooming Range",Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,Catalog page range; pack sizes confirmed during RFQ: RFQ Based,BHT-PDF-DAB-014,dabur-vatika-hair-care-and-oxylife-shaving-range,Made to Order,18,1,case
+42,GA Aluminum Dust Mop System,"Microfiber, Cloth & Wiping Solutions",Galileo Associates,RFQ Based,rfq,Frame sizes 400 mm: RFQ Based | 600 mm: RFQ Based | 90 cm; microfiber refill with color tags: RFQ Based,BHT-PDF-GA-001,ga-aluminum-dust-mop-system,Made to Order,18,1,case
+43,GA Colour Coded Mop Refills,"Microfiber, Cloth & Wiping Solutions",Galileo Associates,RFQ Based,rfq,Cotton mops 400 g; cotton refills 300 g; dry mop acrylic 60 cm: RFQ Based,BHT-PDF-GA-002,ga-colour-coded-mop-refills,Made to Order,18,1,case
+44,GA Kent Mop Frame and Hygienic Brushes,Brushware & Floor Tools,Galileo Associates,RFQ Based,rfq,Kent mop frame 500 mm: RFQ Based | 900 mm; handle 4.5 ft: RFQ Based | 22 mm dia: RFQ Based,BHT-PDF-GA-003,ga-kent-mop-frame-hygienic-brushes,Made to Order,18,1,case
+45,GA Janitor Cart and Multifunction Cart Range,Cleaning Machinery & Equipment,Galileo Associates,RFQ Based,rfq,Janitor cart with door: RFQ Based | multifunction cart: RFQ Based | linen trolley: RFQ Based | multiutility cart: RFQ Based,BHT-PDF-GA-004,ga-janitor-cart-multifunction-cart-range,Made to Order,18,1,case
+46,GA Double Bucket Wringer Trolley Range,Cleaning Machinery & Equipment,Galileo Associates,RFQ Based,rfq,20 litre: RFQ Based | 33 litre: RFQ Based | 2 x 17 litre: RFQ Based | 2 x 20 litre: RFQ Based | partition and stainless frame options: RFQ Based,BHT-PDF-GA-005,ga-double-bucket-wringer-trolley-range,Made to Order,18,1,case
+47,GA Twin Bucket and Janitor Trolley Range,Cleaning Machinery & Equipment,Galileo Associates,RFQ Based,rfq,Twin bucket down press: RFQ Based | janitor with lid: RFQ Based | wringer bucket 15 litre: RFQ Based,BHT-PDF-GA-006,ga-twin-bucket-janitor-trolley-range,Made to Order,18,1,case
+48,GA Window Cleaning Tools Range,Brushware & Floor Tools,Galileo Associates,RFQ Based,rfq,Window washer and squeeze 35 cm: RFQ Based | 45 cm; telescopic poles 2.5 m to 11 m: RFQ Based,BHT-PDF-GA-007,ga-window-cleaning-tools-range,Made to Order,18,1,case
+49,"GA Glass Mop, Tool Caddy and Urinal Screen Kit",Brushware & Floor Tools,Galileo Associates,RFQ Based,rfq,Professional window cleaning kit in easy-carry bag; urinal screen gel and hand scrub pad options: RFQ Based,BHT-PDF-GA-008,ga-glass-mop-caddy-urinal-screen-kit,Made to Order,18,1,case
+50,"GA Sweep Brush, Hand Brush and Cobweb Brush Range",Brushware & Floor Tools,Galileo Associates,RFQ Based,rfq,20 inch sweep brush: RFQ Based | 18 inch sweeping: RFQ Based | 24 and 18 inch hard brush options: RFQ Based,BHT-PDF-GA-009,ga-sweep-brush-hand-brush-cobweb-range,Made to Order,18,1,case
+51,"GA Floor Squeeze, Dustpan and Tool Organiser Range",Brushware & Floor Tools,Galileo Associates,RFQ Based,rfq,Floor squeeze 45 cm: RFQ Based | 55 cm; stainless steel 18: RFQ Based | 24: RFQ Based | 36 inch; tool organiser holds 5 handles and 5 refills: RFQ Based,BHT-PDF-GA-010,ga-floor-squeeze-dustpan-organiser-range,Made to Order,18,1,case
+52,Gala NoDust Broom Range,Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 145020: RFQ Based | 162750: RFQ Based | 149629: RFQ Based | 164152: RFQ Based | 164153; pack size 24 pcs: RFQ Based,BHT-PDF-GAL-001,gala-nodust-broom-range,Made to Order,18,1,case
+53,Gala Super Scrub and Steel Scrub Range,Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 132817: RFQ Based | 149221: RFQ Based | 151104: RFQ Based | 141941; pack size 96 to 864 pcs depending variant: RFQ Based,BHT-PDF-GAL-002,gala-super-scrub-steel-scrub-range,Made to Order,18,1,case
+54,"Gala Turbo, Quick and Smarty Spin Mop Range",Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 163921: RFQ Based | 168987: RFQ Based | 151017: RFQ Based | 152684; pack size 6 to 12 pcs: RFQ Based,BHT-PDF-GAL-003,gala-spin-mop-range,Made to Order,18,1,case
+55,Gala Microfibre Twist Mop and Mopking Cotton Mop,"Microfiber, Cloth & Wiping Solutions",Gala,RFQ Based,rfq,SAPID examples 132779: RFQ Based | 132798: RFQ Based | 151512: RFQ Based | 148183: RFQ Based | 149531: RFQ Based | 150750: RFQ Based,BHT-PDF-GAL-004,gala-microfibre-twist-and-cotton-mop-range,Made to Order,18,1,case
+56,"Gala Easy Clip n Fit, Orbit Deck, T-Mop and PVA Mop Range",Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 161038: RFQ Based | 132793: RFQ Based | 143070: RFQ Based | 160960: RFQ Based | 160961: RFQ Based | 163052: RFQ Based | 132777: RFQ Based | 132792: RFQ Based,BHT-PDF-GAL-005,gala-clip-fit-deck-t-mop-range,Made to Order,18,1,case
+57,Gala Grass Broom and Dustpan Range,Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 132769: RFQ Based | 132760: RFQ Based | 132768: RFQ Based | 132759; pack size 72 to 100 pcs: RFQ Based,BHT-PDF-GAL-006,gala-grass-broom-dustpan-range,Made to Order,18,1,case
+58,"Gala Bathroom Broom, Ceiling Broom and Hardy Range",Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 132745: RFQ Based | 152713: RFQ Based | 151100: RFQ Based | 132762: RFQ Based | 132780: RFQ Based,BHT-PDF-GAL-007,gala-bathroom-broom-ceiling-broom-range,Made to Order,18,1,case
+59,"Gala Power Mop, Dust Control Mop and Advanced Floor Cloth","Microfiber, Cloth & Wiping Solutions",Gala,RFQ Based,rfq,SAPID examples 138842: RFQ Based | 138843: RFQ Based | 132757: RFQ Based | 132795: RFQ Based | 158680: RFQ Based | 163054: RFQ Based,BHT-PDF-GAL-008,gala-power-mop-dust-control-mop-floor-cloth,Made to Order,18,1,case
+60,"Gala Kitchen Tools, Duster and Plunger Range",Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 153071: RFQ Based | 132746: RFQ Based | 132763: RFQ Based | 132788: RFQ Based | 158147: RFQ Based | 132801: RFQ Based | 132761: RFQ Based | 153070: RFQ Based,BHT-PDF-GAL-009,gala-kitchen-tools-duster-plunger-range,Made to Order,18,1,case
+61,Gala Sponge Wipes and Actifiber Cloth,"Microfiber, Cloth & Wiping Solutions",Gala,RFQ Based,rfq,Sponge wipes 1: RFQ Based | 3: RFQ Based | 5 pcs packs; Actifiber 25 x 25 cm x 3 pcs pack: RFQ Based,BHT-PDF-GAL-010,gala-sponge-wipes-actifiber-cloth,Made to Order,18,1,case
+62,Gala Microfiber Cloth Range,"Microfiber, Cloth & Wiping Solutions",Gala,RFQ Based,rfq,Size examples 32 x 32 cm: RFQ Based | 30 x 30 cm: RFQ Based | 25 x 19 cm; pack size 24 pcs: RFQ Based,BHT-PDF-GAL-011,gala-microfiber-cloth-range,Made to Order,18,1,case
+63,Gala Wiper and Toilet Brush Container Range,Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 161195: RFQ Based | 151811: RFQ Based | 132787: RFQ Based | 133703: RFQ Based | 132819: RFQ Based | 132822: RFQ Based | 132823: RFQ Based,BHT-PDF-GAL-012,gala-wiper-and-toilet-brush-container-range,Made to Order,18,1,case
+64,Gala AntiBac and Hockey Toilet Brush Range,Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 151330: RFQ Based | 132818: RFQ Based | 168988: RFQ Based | 161843: RFQ Based | 132820: RFQ Based,BHT-PDF-GAL-013,gala-antibac-and-hockey-toilet-brush-range,Made to Order,18,1,case
+65,"Gala Cloth Brush, Floor Brush and Scrubber Range",Brushware & Floor Tools,Gala,RFQ Based,rfq,SAPID examples 132739: RFQ Based | 132741: RFQ Based | 132738: RFQ Based | 162008: RFQ Based | 132877: RFQ Based | 132743: RFQ Based | 132744: RFQ Based | 151810: RFQ Based,BHT-PDF-GAL-014,gala-cloth-brush-floor-brush-scrubber-range,Made to Order,18,1,case
+66,Diversey TASKI Room Care Chemical Range,Industrial & Commercial Chemicals,Diversey,RFQ Based,rfq,Catalog page range; SKU and pack sizes confirmed during RFQ: RFQ Based,BHT-PDF-DIV-001,diversey-taski-room-care-chemicals,Made to Order,18,1,case
+67,Diversey DiverMite Housekeeping and Speciality Range,Industrial & Commercial Chemicals,Diversey,RFQ Based,rfq,TASKI R1: RFQ Based | R2: RFQ Based | R3: RFQ Based | R5 Plus: RFQ Based | Sani Cid Conc: RFQ Based | dispenser: RFQ Based | spotter and speciality SKUs: RFQ Based,BHT-PDF-DIV-002,diversey-divermite-housekeeping-speciality-range,Made to Order,18,1,case
+68,Diversey TASKI Green Apple and SmartDose Range,Industrial & Commercial Chemicals,Diversey,RFQ Based,rfq,Taski Green Apple: RFQ Based | Good Sense automatic dispenser spray: RFQ Based | SmartDose bottles: RFQ Based,BHT-PDF-DIV-003,diversey-taski-green-apple-smartdose,Made to Order,18,1,case
+69,Diversey TASKI Floor Care Chemical Range,Industrial & Commercial Chemicals,Diversey,RFQ Based,rfq,Floor care chemical and pad range from brochure page 4: RFQ Based,BHT-PDF-DIV-004,diversey-taski-floor-care-chemicals,Made to Order,18,1,case
+70,Diversey Suma Express Kitchen Care Range,Food Grade Hygiene Chemicals,Diversey,RFQ Based,rfq,Suma Express: RFQ Based | sanitizer: RFQ Based | floor: RFQ Based | and MWW range: RFQ Based,BHT-PDF-DIV-005,diversey-suma-express-kitchen-care,Made to Order,18,1,case
+71,"Diversey Suma Dishwash, Cleaner and Sanitizer Range",Food Grade Hygiene Chemicals,Diversey,RFQ Based,rfq,Suma Det: RFQ Based | Star: RFQ Based | Extra: RFQ Based | Multi: RFQ Based | Bac: RFQ Based | Sol: RFQ Based | Tab: RFQ Based | Multi Conc: RFQ Based | San: RFQ Based | Star Plus: RFQ Based,BHT-PDF-DIV-006,diversey-suma-dishwash-cleaner-sanitizer-range,Made to Order,18,1,case
+72,Diversey Suma Special Cleaner Range,Food Grade Hygiene Chemicals,Diversey,RFQ Based,rfq,Special cleaner range; final pack and concentration by RFQ: RFQ Based,BHT-PDF-DIV-007,diversey-suma-special-cleaner-range,Made to Order,18,1,case
+73,Diversey CLAX Advanced Fabric Care Range,Industrial & Commercial Chemicals,Diversey,RFQ Based,rfq,Clax Prof Forte: RFQ Based | Supremo Plus: RFQ Based | 200: RFQ Based | Build Conc: RFQ Based | Personril: RFQ Based | Sonril Ultra: RFQ Based | Suspend Metal: RFQ Based | Neutra 3-in-1: RFQ Based | Anti Chlor: RFQ Based | Soft: RFQ Based | Xtrasoft: RFQ Based | Sept: RFQ Based,BHT-PDF-DIV-008,diversey-clax-advanced-fabric-care,Made to Order,18,1,case
+74,"Diversey CLAX Detergent, Booster and Stain Kit Range",Industrial & Commercial Chemicals,Diversey,RFQ Based,rfq,Clax Crystal: RFQ Based | Supreme: RFQ Based | Ultra: RFQ Based | Neutra Chlor: RFQ Based | Magic Kit: RFQ Based | Rust: RFQ Based | Multi: RFQ Based | Protein: RFQ Based | Oxi: RFQ Based,BHT-PDF-DIV-009,diversey-clax-detergent-booster-stain-kit,Made to Order,18,1,case
+75,Diversey Soft Care Infection Prevention Range,Industrial & Commercial Chemicals,Diversey,RFQ Based,rfq,Soft Care Sensicare: RFQ Based | Gel: RFQ Based | Med Plus Liquid: RFQ Based | Oxivir TB Wipes: RFQ Based | Skin Sept Liquid: RFQ Based | Virex II 256: RFQ Based | Oxivir Five 16 Conc: RFQ Based | Glutacide II: RFQ Based,BHT-PDF-DIV-010,diversey-softcare-infection-prevention-range,Made to Order,18,1,case
+76,Diversey Soft Care Personal Care and Dispenser Range,Dispensers & Washroom Systems,Diversey,RFQ Based,rfq,Dispenser 1200 ml: RFQ Based | 600 ml; Intellicare hybrid: RFQ Based | manual; handwash options: RFQ Based,BHT-PDF-DIV-011,diversey-softcare-personal-care-dispenser-range,Made to Order,18,1,case
+77,"TASKI Aero, Vacumat and Swingo Equipment Range",Cleaning Machinery & Equipment,TASKI,RFQ Based,rfq,Aero BP: RFQ Based | Aero 8: RFQ Based | 15 Plus: RFQ Based | Vacumat 12: RFQ Based | 22: RFQ Based | 22T: RFQ Based | 44T: RFQ Based | Swingo 350 E: RFQ Based | B: RFQ Based | 455 E: RFQ Based | B: RFQ Based | 2100 micro: RFQ Based | 4000: RFQ Based,BHT-PDF-DIV-012,taski-aero-vacumat-swingo-equipment-range,Made to Order,18,1,case
+78,"TASKI Pressure Cleaner, Carpet and Trooper Equipment Range",Cleaning Machinery & Equipment,TASKI,RFQ Based,rfq,LMX 1211 XP: RFQ Based | Danubio 1509 LP: RFQ Based | Hyper T-2021: RFQ Based | NPX-1211: RFQ Based | Jet 38: RFQ Based | 50: RFQ Based | Aquamat 10: RFQ Based | 20: RFQ Based | Pro Carpet 30: RFQ Based | 45: RFQ Based | Trooper DuaVac 78: RFQ Based | 35: RFQ Based | SD Plus: RFQ Based,BHT-PDF-DIV-013,taski-pressure-carpet-trooper-equipment-range,Made to Order,18,1,case
+79,"TASKI Ergodisc, Sweeper and Trolley Equipment Range",Cleaning Machinery & Equipment,TASKI,RFQ Based,rfq,Ergodisc Duo: RFQ Based | 165: RFQ Based | 1200 high speed burnisher: RFQ Based | Picobello 151: RFQ Based | Kobra 55 EB: RFQ Based | ST: RFQ Based | Rider 1201 EB: RFQ Based | SH: RFQ Based | trolley range: RFQ Based,BHT-PDF-DIV-014,taski-ergodisc-sweeper-trolley-equipment-range,Made to Order,18,1,case
+80,TASKI Dry and Damp Mopping Tools,Brushware & Floor Tools,TASKI,RFQ Based,rfq,Dry Mop Frame SS: RFQ Based | Dry Blue Refill: RFQ Based | Aluminum Handle: RFQ Based | Standard Pro Dry: RFQ Based | Damp Mop 40: RFQ Based | 60 cm: RFQ Based | Kentucky: RFQ Based | Fringe: RFQ Based | Frame Velcro: RFQ Based | mop wringer bucket 30: RFQ Based | 50 litre: RFQ Based,BHT-PDF-DIV-015,taski-dry-damp-mopping-tools,Made to Order,18,1,case
+81,TASKI Accessory Cleaning Tools,Brushware & Floor Tools,TASKI,RFQ Based,rfq,Complete accessory set from cleaning tools portfolio: RFQ Based,BHT-PDF-DIV-016,taski-accessory-cleaning-tools,Made to Order,18,1,case
+82,TASKI Integrated Pest Management Range,Air Care & Pest Control,TASKI,RFQ Based,rfq,Flyco 20 EC: RFQ Based | Flycobait: RFQ Based | Pyrofog 125 ULV: RFQ Based | Larcon 50 EC: RFQ Based | D-Thrine: RFQ Based | Termise: RFQ Based | Spotkil: RFQ Based | Kilspot Gel: RFQ Based | Ratcon: RFQ Based | Ratcon Bait Station: RFQ Based,BHT-PDF-DIV-017,taski-integrated-pest-management-range,Made to Order,18,1,case
+83,Unger nLite Water Fed Pole System,Brushware & Floor Tools,Unger,RFQ Based,rfq,nLite One and nLite Connect pole system range: RFQ Based,BHT-PDF-UNG-001,unger-nlite-water-fed-pole-system,Made to Order,18,1,case
+84,Unger nLite Pole Materials Range,Brushware & Floor Tools,Unger,RFQ Based,rfq,Glass fibre: RFQ Based | hybrid 96 GPa: RFQ Based | HiModulus carbon 360 GPa: RFQ Based,BHT-PDF-UNG-002,unger-nlite-pole-materials-range,Made to Order,18,1,case
+85,"Unger nLite Brushes, Goosenecks and Accessories",Brushware & Floor Tools,Unger,RFQ Based,rfq,Brushes NL40Y: RFQ Based | 60Y: RFQ Based | NL40A: RFQ Based | 60A; hose NL11G: RFQ Based | 20G; adapters and accessories: RFQ Based,BHT-PDF-UNG-003,unger-nlite-brush-gooseneck-accessory-range,Made to Order,18,1,case
+86,Unger nLite Accessory and Part Number Range,Brushware & Floor Tools,Unger,RFQ Based,rfq,Part numbers include GF25T: RFQ Based | GF45T: RFQ Based | GF63T: RFQ Based | UC67G: RFQ Based | UC35G: RFQ Based | HT67G: RFQ Based | HT35G: RFQ Based | NL11G: RFQ Based | NL20G: RFQ Based | NLBA1: RFQ Based | TMECP: RFQ Based,BHT-PDF-UNG-004,unger-nlite-accessory-part-number-range,Made to Order,18,1,case
+87,Unger HydroPower DI Filter System,Cleaning Machinery & Equipment,Unger,RFQ Based,rfq,HydroPower DI filter system; resin bags and filter size confirmed during RFQ: RFQ Based,BHT-PDF-UNG-005,unger-hydropower-di-filter-system,Made to Order,18,1,case
+88,Unger HydroPower DI Kits and Resin Range,Cleaning Machinery & Equipment,Unger,RFQ Based,rfq,DI kit and resin options; exact model by water hardness and site need: RFQ Based,BHT-PDF-UNG-006,unger-hydropower-di-resin-kit,Made to Order,18,1,case
+89,Unger Traditional Window Squeegee Range,Brushware & Floor Tools,Unger,RFQ Based,rfq,Squeegee channels: RFQ Based | handles: RFQ Based | and rubber blade sizes from traditional window cleaning page: RFQ Based,BHT-PDF-UNG-007,unger-traditional-window-squeegee-range,Made to Order,18,1,case
+90,"Unger Washers, Sleeves and MicroWipes","Microfiber, Cloth & Wiping Solutions",Unger,RFQ Based,rfq,Washer sleeves and micro wipes in catalog-listed sizes: RFQ Based,BHT-PDF-UNG-008,unger-washer-sleeve-microwipe-range,Made to Order,18,1,case
+91,"Unger Scrapers, Soaps and Blades",Brushware & Floor Tools,Unger,RFQ Based,rfq,Soap: RFQ Based | stain remover: RFQ Based | scraper handles: RFQ Based | safety scrapers: RFQ Based | 10 cm and 15 cm blades: RFQ Based,BHT-PDF-UNG-009,unger-scraper-soap-blade-range,Made to Order,18,1,case
+92,Unger ErgoTec Ninja and Safety Scraper Range,Brushware & Floor Tools,Unger,RFQ Based,rfq,10 cm: RFQ Based | 15 cm trim and Ninja scrapers; replacement blade options: RFQ Based,BHT-PDF-UNG-010,unger-ergotec-ninja-scraper-range,Made to Order,18,1,case
+93,"Unger Window Cleaning Kit, Bucket and Belt Range",Brushware & Floor Tools,Unger,RFQ Based,rfq,Nylon bag kit: RFQ Based | 28 litre pipe bucket: RFQ Based | bucket on belt: RFQ Based | 18 litre small bucket: RFQ Based,BHT-PDF-UNG-011,unger-window-cleaning-kit-bucket-belt-range,Made to Order,18,1,case
+94,Unger OptiLoc and UniTec Telescopic Pole Range,Brushware & Floor Tools,Unger,RFQ Based,rfq,2-section: RFQ Based | 3-section: RFQ Based | and 4-section telescopic pole options: RFQ Based,BHT-PDF-UNG-012,unger-optiloc-unitec-telescopic-pole-range,Made to Order,18,1,case
+95,Unger Stingray Indoor Window Cleaning System,Brushware & Floor Tools,Unger,RFQ Based,rfq,Stingray system: RFQ Based | indoor cleaning kit: RFQ Based | pads: RFQ Based | glass cleaner: RFQ Based | and extension components: RFQ Based,BHT-PDF-UNG-013,unger-stingray-indoor-window-cleaning-system,Made to Order,18,1,case
+96,"Unger Stingray Pads, Holders and Consumables","Microfiber, Cloth & Wiping Solutions",Unger,RFQ Based,rfq,Stingray indoor cleaning set 100: RFQ Based | 330: RFQ Based | microfiber pads: RFQ Based | glass cleaner sachets: RFQ Based,BHT-PDF-UNG-014,unger-stingray-pad-holder-consumables,Made to Order,18,1,case
+97,Unger Smart Color Cleaning System,Brushware & Floor Tools,Unger,RFQ Based,rfq,SmartColor tools: RFQ Based | buckets: RFQ Based | mop holders: RFQ Based | and microfiber cloth system: RFQ Based,BHT-PDF-UNG-015,unger-smart-color-cleaning-system,Made to Order,18,1,case
+98,Unger Microfiber Cloth System,"Microfiber, Cloth & Wiping Solutions",Unger,RFQ Based,rfq,MicroWipe 4000: RFQ Based | 2000: RFQ Based | 500; Light Duty cloths and colors: RFQ Based,BHT-PDF-UNG-016,unger-microfiber-cloth-system,Made to Order,18,1,case
+99,Unger SmartColor Bucket and Mop System,Cleaning Machinery & Equipment,Unger,RFQ Based,rfq,Dual bucket and press kit; SmartColor mops and holders; restroom side bucket: RFQ Based,BHT-PDF-UNG-017,unger-smartcolor-bucket-mop-system,Made to Order,18,1,case
+100,Unger SmartColor String and Damp Mop Selection,"Microfiber, Cloth & Wiping Solutions",Unger,RFQ Based,rfq,Light duty: RFQ Based | heavy duty: RFQ Based | medium duty string mops and damp mop pads: RFQ Based,BHT-PDF-UNG-018,unger-smartcolor-string-damp-mop-selection,Made to Order,18,1,case
+101,"Unger NiftyNabber, Swivel, Sprayer and Damp Tools",Brushware & Floor Tools,Unger,RFQ Based,rfq,Swivel brush: RFQ Based | corner brush: RFQ Based | sprayer: RFQ Based | damp mop pad holder: RFQ Based | NiftyNabber: RFQ Based | brush and scraper set: RFQ Based,BHT-PDF-UNG-019,unger-niftynabber-swivel-sprayer-damp-tools,Made to Order,18,1,case
+102,Unger Toilet Bowl Cleaning Brush and Dustpan Range,Brushware & Floor Tools,Unger,RFQ Based,rfq,Ergo toilet bowl brush: RFQ Based | Ergo dust pan: RFQ Based | brush holder and replacement pan: RFQ Based,BHT-PDF-UNG-020,unger-toilet-bowl-cleaning-brush-dustpan-range,Made to Order,18,1,case
+103,Unger SmartColor Cleaning Cart,Cleaning Machinery & Equipment,Unger,RFQ Based,rfq,SmartColor cleaning cart and accessory setup: RFQ Based,BHT-PDF-UNG-021,unger-smartcolor-cleaning-cart,Made to Order,18,1,case
+104,Unger Food Service Outlet Zone Cleaning Program,Food Grade Hygiene Chemicals,Unger,RFQ Based,rfq,Kitchen zone: RFQ Based | dining zone: RFQ Based | restroom zone: RFQ Based | and washroom zone tool lists: RFQ Based,BHT-PDF-UNG-022,unger-food-service-outlet-zone-cleaning,Made to Order,18,1,case
+105,Unger Food Service Tools and Accessories,Brushware & Floor Tools,Unger,RFQ Based,rfq,Surface cleaners: RFQ Based | floor cleaning tools: RFQ Based | SmartColor mops: RFQ Based | scrapers: RFQ Based | squeegees: RFQ Based | pads: RFQ Based | and brushes: RFQ Based,BHT-PDF-UNG-023,unger-food-service-tools-accessories,Made to Order,18,1,case
+106,Unger Ceiling and Wall Care Dusters,Brushware & Floor Tools,Unger,RFQ Based,rfq,ProFlatDuster 75: RFQ Based | StarDuster Pipe Brush: RFQ Based | ProDuster: RFQ Based | ProFlexDuster: RFQ Based | wall brush: RFQ Based | wool duster: RFQ Based,BHT-PDF-UNG-024,unger-ceiling-wall-care-dusters,Made to Order,18,1,case
+107,"Unger NiftyNabber, Fixi, Hang Up and Wall Care Range",Brushware & Floor Tools,Unger,RFQ Based,rfq,Rubber cleaning sponge: RFQ Based | Star Duster: RFQ Based | Fixi: RFQ Based | Ergo wall squeegee: RFQ Based | NiftyNabber: RFQ Based | Hang Up: RFQ Based,BHT-PDF-UNG-025,unger-niftynabber-fixi-hangup-wall-care,Made to Order,18,1,case
+108,Unger Water Wand and Floor Squeegee Range,Brushware & Floor Tools,Unger,RFQ Based,rfq,20 gauge steel floor squeegee: RFQ Based | sanitary squeegee: RFQ Based | water wand sizes: RFQ Based,BHT-PDF-UNG-026,unger-water-wand-floor-squeegee-range,Made to Order,18,1,case
+109,Unger Floor Scrapers and Handles,Brushware & Floor Tools,Unger,RFQ Based,rfq,10 cm blade: RFQ Based | 15 cm handle; 20 cm blade: RFQ Based | 150 cm handle; replacement blade options: RFQ Based,BHT-PDF-UNG-027,unger-floor-scraper-handle-range,Made to Order,18,1,case
+110,Unger Solar Panel Cleaning System,Cleaning Machinery & Equipment,Unger,RFQ Based,rfq,Solar panel cleaning tools linked to HydroPower DI: RFQ Based | nLite One and nLite Connect systems: RFQ Based,BHT-PDF-UNG-028,unger-solar-panel-cleaning-system,Made to Order,18,1,case
+111,Gala No Dust Broom XL,Brushware & Floor Tools,Gala,Rs. 160,fixed,Standard: Rs. 160,BHT-UP-GALA-0001,gala-gala-no-dust-broom-xl,In Stock,0,1,piece
+112,Gala Super Scrub,Brushware & Floor Tools,Gala,Rs. 3500,fixed,"Standard: Rs. 3,500",BHT-UP-GALA-0002,gala-gala-super-scrub,In Stock,18,1,piece
+113,Gala Steel Scrub,Brushware & Floor Tools,Gala,Rs. 15,fixed,Standard: Rs. 15,BHT-UP-GALA-0003,gala-gala-steel-scrub,In Stock,18,1,piece
+114,Sparkle Magic 3 X $-5pcs Combi Pack,Brushware & Floor Tools,Gala,Rs. 50,fixed,Standard: Rs. 50,BHT-UP-GALA-0004,gala-sparkle-magic-3-x-5pcs-combi-pack,In Stock,18,1,piece
+115,Turbo Spine Mop,Brushware & Floor Tools,Gala,Rs. 1550,fixed,"Standard: Rs. 1,550",BHT-UP-GALA-0005,gala-turbo-spine-mop,In Stock,18,1,piece
+116,Quick Spin Mop,Brushware & Floor Tools,Gala,Rs. 900,fixed,Standard: Rs. 900,BHT-UP-GALA-0006,gala-quick-spin-mop,In Stock,18,1,piece
+117,Spin Mop Smarty,Brushware & Floor Tools,Gala,Rs. 850,fixed,Standard: Rs. 850,BHT-UP-GALA-0007,gala-spin-mop-smarty,In Stock,18,1,piece
+118,microfibre Twist Mop,Brushware & Floor Tools,Gala,Rs. 500,fixed,Standard: Rs. 500,BHT-UP-GALA-0008,gala-microfibre-twist-mop,In Stock,18,1,piece
+119,Mopking Cotton mop,Brushware & Floor Tools,Gala,Rs. 520,fixed,Standard: Rs. 520,BHT-UP-GALA-0009,gala-mopking-cotton-mop,In Stock,18,1,piece
+120,Easy clip n flip mop,Brushware & Floor Tools,Gala,Rs. 360,fixed,Standard: Rs. 360,BHT-UP-GALA-0010,gala-easy-clip-n-flip-mop,In Stock,18,1,piece
+121,orbit Deck MOP,Brushware & Floor Tools,Gala,Rs. 250,fixed,Standard: Rs. 250,BHT-UP-GALA-0011,gala-orbit-deck-mop,In Stock,18,1,piece
+122,T-Mop,Brushware & Floor Tools,Gala,Rs. 265,fixed,Standard: Rs. 265,BHT-UP-GALA-0012,gala-t-mop,In Stock,18,1,piece
+123,Microfibre Looped Mop,Brushware & Floor Tools,Gala,Rs. 400,fixed,Standard: Rs. 400,BHT-UP-GALA-0013,gala-microfibre-looped-mop,In Stock,18,1,piece
+124,PVA Mop,Brushware & Floor Tools,Gala,Rs. 700,fixed,Standard: Rs. 700,BHT-UP-GALA-0014,gala-pva-mop,In Stock,18,1,piece
+125,Laxmi Grass Broom,Brushware & Floor Tools,Gala,Rs. 115,fixed,Standard: Rs. 115,BHT-UP-GALA-0015,gala-laxmi-grass-broom,In Stock,0,1,piece
+126,Dustpan,Brushware & Floor Tools,Gala,Rs. 45,fixed,Standard: Rs. 45,BHT-UP-GALA-0016,gala-dustpan,In Stock,18,1,piece
+127,king +kong Grass broom,Brushware & Floor Tools,Gala,Rs. 150,fixed,Standard: Rs. 150,BHT-UP-GALA-0017,gala-king-kong-grass-broom,In Stock,0,1,piece
+128,Dustgo,Brushware & Floor Tools,Gala,Rs. 140,fixed,Standard: Rs. 140,BHT-UP-GALA-0018,gala-dustgo,In Stock,18,1,piece
+129,Chandra Kharata,Brushware & Floor Tools,Gala,Rs. 65,fixed,Standard: Rs. 65,BHT-UP-GALA-0019,gala-chandra-kharata,In Stock,0,1,piece
+130,Plastic Broom Plus,Brushware & Floor Tools,Gala,Rs. 70,fixed,Standard: Rs. 70,BHT-UP-GALA-0020,gala-plastic-broom-plus,In Stock,0,1,piece
+131,Hardy,Brushware & Floor Tools,Gala,Rs. 240,fixed,Standard: Rs. 240,BHT-UP-GALA-0021,gala-hardy,In Stock,18,1,piece
+132,Mr. Tall,Brushware & Floor Tools,Gala,Rs. 250,fixed,Standard: Rs. 250,BHT-UP-GALA-0022,gala-mr-tall,In Stock,18,1,piece
+133,Power Mop,Brushware & Floor Tools,Gala,Rs. 825,fixed,Standard: Rs. 825,BHT-UP-GALA-0023,gala-power-mop,In Stock,18,1,piece
+134,Dust Control Mop 18,Brushware & Floor Tools,Gala,Rs. 350,fixed,Standard: Rs. 350,BHT-UP-GALA-0024,gala-dust-control-mop-18,In Stock,18,1,piece
+135,Advanced Floor Cloth,Brushware & Floor Tools,Gala,Rs. 100,fixed,Standard: Rs. 100,BHT-UP-GALA-0025,gala-advanced-floor-cloth,In Stock,18,1,piece
+136,Ezee Squeezee,Brushware & Floor Tools,Gala,Rs. 100,fixed,Standard: Rs. 100,BHT-UP-GALA-0026,gala-ezee-squeezee,In Stock,18,1,piece
+137,Kitchen Moppy,Brushware & Floor Tools,Gala,Rs. 65,fixed,Standard: Rs. 65,BHT-UP-GALA-0027,gala-kitchen-moppy,In Stock,18,1,piece
+138,stylo sink,Brushware & Floor Tools,Gala,Rs. 60,fixed,Standard: Rs. 60,BHT-UP-GALA-0028,gala-stylo-sink,In Stock,18,1,piece
+139,Hexa big,Brushware & Floor Tools,Gala,Rs. 75,fixed,Standard: Rs. 75,BHT-UP-GALA-0029,gala-hexa-big,In Stock,18,1,piece
+140,Plunger Medium,Brushware & Floor Tools,Gala,Rs. 65,fixed,Standard: Rs. 65,BHT-UP-GALA-0030,gala-plunger-medium,In Stock,18,1,piece
+141,Fridge jar,Brushware & Floor Tools,Gala,Rs. 25,fixed,Standard: Rs. 25,BHT-UP-GALA-0031,gala-fridge-jar,In Stock,18,1,piece
+142,gala microfiber dust,Brushware & Floor Tools,Gala,Rs. 140,fixed,Standard: Rs. 140,BHT-UP-GALA-0032,gala-gala-microfiber-dust,In Stock,18,1,piece
+143,Sponge wipes,Brushware & Floor Tools,Gala,Rs. 150,fixed,Standard: Rs. 150,BHT-UP-GALA-0033,gala-sponge-wipes,In Stock,18,1,piece
+144,gala microfiber electrostatic dust cloth,Brushware & Floor Tools,Gala,Rs. 100,fixed,Standard: Rs. 100,BHT-UP-GALA-0034,gala-gala-microfiber-electrostatic-dust-cloth,In Stock,18,1,piece
+145,microfiber color 4 pcs set,Brushware & Floor Tools,Gala,Rs. 100,fixed,Standard: Rs. 100,BHT-UP-GALA-0035,gala-microfiber-color-4-pcs-set,In Stock,18,1,piece
+146,Leader Plus,Brushware & Floor Tools,Gala,Rs. 200,fixed,Standard: Rs. 200,BHT-UP-GALA-0036,gala-leader-plus,In Stock,18,1,piece
+147,Double Lip Wiper,Brushware & Floor Tools,Gala,Rs. 200,fixed,Standard: Rs. 200,BHT-UP-GALA-0037,gala-double-lip-wiper,In Stock,18,1,piece
+148,Angle Wiper,Brushware & Floor Tools,Gala,Rs. 90,fixed,Standard: Rs. 90,BHT-UP-GALA-0038,gala-angle-wiper,In Stock,18,1,piece
+149,Tollean with container,Brushware & Floor Tools,Gala,Rs. 130,fixed,Standard: Rs. 130,BHT-UP-GALA-0039,gala-tollean-with-container,In Stock,18,1,piece
+150,Toilex with Roundy Conatiner,Brushware & Floor Tools,Gala,Rs. 180,fixed,Standard: Rs. 180,BHT-UP-GALA-0040,gala-toilex-with-roundy-conatiner,In Stock,18,1,piece
+151,Toilex with Square container,Brushware & Floor Tools,Gala,Rs. 140,fixed,Standard: Rs. 140,BHT-UP-GALA-0041,gala-toilex-with-square-container,In Stock,18,1,piece
+152,Super Hockey,Brushware & Floor Tools,Gala,Rs. 65,fixed,Standard: Rs. 65,BHT-UP-GALA-0042,gala-super-hockey,In Stock,18,1,piece
+153,Double hockey,Brushware & Floor Tools,Gala,Rs. 65,fixed,Standard: Rs. 65,BHT-UP-GALA-0043,gala-double-hockey,In Stock,18,1,piece
+154,toilex,Brushware & Floor Tools,Gala,Rs. 45,fixed,Standard: Rs. 45,BHT-UP-GALA-0044,gala-toilex,In Stock,18,1,piece
+155,Brushtile Soft,Brushware & Floor Tools,Gala,Rs. 30,fixed,Standard: Rs. 30,BHT-UP-GALA-0045,gala-brushtile-soft,In Stock,18,1,piece
+156,Clothey,Brushware & Floor Tools,Gala,Rs. 40,fixed,Standard: Rs. 40,BHT-UP-GALA-0046,gala-clothey,In Stock,18,1,piece
+157,Patla Soft,Brushware & Floor Tools,Gala,Rs. 45,fixed,Standard: Rs. 45,BHT-UP-GALA-0047,gala-patla-soft,In Stock,18,1,piece
+158,Chandra Gold,Brushware & Floor Tools,Gala,Rs. 40,fixed,Standard: Rs. 40,BHT-UP-GALA-0048,gala-chandra-gold,In Stock,18,1,piece
+159,Brushtile Hard,Brushware & Floor Tools,Gala,Rs. 120,fixed,Standard: Rs. 120,BHT-UP-GALA-0049,gala-brushtile-hard,In Stock,18,1,piece
+160,iron Bull,Brushware & Floor Tools,Gala,Rs. 125,fixed,Standard: Rs. 125,BHT-UP-GALA-0050,gala-iron-bull,In Stock,18,1,piece
+161,Iron Brush,Brushware & Floor Tools,Gala,Rs. 35,fixed,Standard: Rs. 35,BHT-UP-GALA-0051,gala-iron-brush,In Stock,18,1,piece
+162,Long Handle floor Scrubber,Brushware & Floor Tools,Gala,Rs. 125,fixed,Standard: Rs. 125,BHT-UP-GALA-0052,gala-long-handle-floor-scrubber,In Stock,18,1,piece
+163,Taski R1 Super,Industrial & Commercial Chemicals,TASKI,Mixed: MRP + RFQ,mixed,"5L: Rs. 1,386 | 500ml: RFQ Based",BHT-UP-TASKI-0001,taski-taski-r1-super,In Stock,18,1,piece
+164,Taski R2,Industrial & Commercial Chemicals,TASKI,Mixed: MRP + RFQ,mixed,"5L: Rs. 1,201 | 500ml: RFQ Based",BHT-UP-TASKI-0002,taski-taski-r2,In Stock,18,1,piece
+165,Taski R3,Industrial & Commercial Chemicals,TASKI,Mixed: MRP + RFQ,mixed,"5L: Rs. 1,719 | 500ml spray: RFQ Based",BHT-UP-TASKI-0003,taski-taski-r3,In Stock,18,1,piece
+166,Taski R4 Shine Up,Brushware & Floor Tools,TASKI,Mixed: MRP + RFQ,mixed,"5L: Rs. 2,547 | 500ml: RFQ Based",BHT-UP-TASKI-0004,taski-taski-r4-shine-up,In Stock,18,1,piece
+167,Taski R5,Air Care & Pest Control,TASKI,Mixed: MRP + RFQ,mixed,"5L: Rs. 1,206 | 500ml: RFQ Based",BHT-UP-TASKI-0005,taski-taski-r5,In Stock,18,1,piece
+168,Taski R6,Industrial & Commercial Chemicals,TASKI,Rs. 850,fixed,5L: Rs. 850,BHT-UP-TASKI-0006,taski-taski-r6,In Stock,18,1,piece
+169,Taski R7,Industrial & Commercial Chemicals,TASKI,Rs. 652.5,fixed,5L: Rs. 652.5,BHT-UP-TASKI-0007,taski-taski-r7,In Stock,18,1,piece
+170,Taski R9,Industrial & Commercial Chemicals,TASKI,Rs. 1206,fixed,"5L: Rs. 1,206",BHT-UP-TASKI-0008,taski-taski-r9,In Stock,18,1,piece
+171,Taski R1 Super Plus,Brushware & Floor Tools,TASKI,Rs. 1400,fixed,"1.5L cartridge: Rs. 1,400",BHT-UP-TASKI-0009,taski-taski-r1-super-plus,In Stock,18,1,piece
+172,Taski R2 Plus,Brushware & Floor Tools,TASKI,Rs. 1210,fixed,"1.5L cartridge: Rs. 1,210",BHT-UP-TASKI-0010,taski-taski-r2-plus,In Stock,18,1,piece
+173,Taski R3 Plus,Brushware & Floor Tools,TASKI,Rs. 1680,fixed,"1.5L cartridge: Rs. 1,680",BHT-UP-TASKI-0011,taski-taski-r3-plus,In Stock,18,1,piece
+174,Taski R5 Plus,Brushware & Floor Tools,TASKI,Rs. 3305,fixed,"1.5L cartridge: Rs. 3,305",BHT-UP-TASKI-0012,taski-taski-r5-plus,In Stock,18,1,piece
+175,Taski Sani Cid Conc,Brushware & Floor Tools,TASKI,Rs. 1180,fixed,"1.5L: Rs. 1,180",BHT-UP-TASKI-0013,taski-taski-sani-cid-conc,In Stock,18,1,piece
+176,Taski Chemical Dosing Dispenser,Industrial & Commercial Chemicals,TASKI,Rs. 2600,fixed,"Wall mount: Rs. 2,600",BHT-UP-TASKI-0014,taski-taski-chemical-dosing-dispenser,In Stock,18,1,piece
+177,Good Sense Odor Eliminator,Air Care & Pest Control,TASKI,RFQ Based,rfq,5L: RFQ Based,BHT-UP-TASKI-0015,taski-good-sense-odor-eliminator,In Stock,18,1,piece
+178,Taski Fresh & Clean Urinal Screen,Air Care & Pest Control,TASKI,Rs. 410,fixed,Box pack 1 piece: Rs. 410,BHT-UP-TASKI-0016,taski-taski-fresh-and-clean-urinal-screen,In Stock,18,1,piece
+179,Good Sense Automatic Dispenser Spray,Paper & Hygiene Consumables,TASKI,Rs. 70200,fixed,"Aerosol refill pack of 12: Rs. 70,200",BHT-UP-TASKI-0017,taski-good-sense-automatic-dispenser-spray,In Stock,18,1,piece
+180,Tuscan Garden Refill,Air Care & Pest Control,TASKI,Rs. 90100,fixed,"Refill pack: Rs. 90,100",BHT-UP-TASKI-0018,taski-tuscan-garden-refill,In Stock,18,1,piece
+181,Taski Green Apple,Air Care & Pest Control,TASKI,Rs. 1480,fixed,"5L: Rs. 1,480",BHT-UP-TASKI-0019,taski-taski-green-apple,In Stock,18,1,piece
+182,Emerel Plus,Industrial & Commercial Chemicals,TASKI,Rs. 505,fixed,5L: Rs. 505,BHT-UP-TASKI-0020,taski-emerel-plus,In Stock,18,1,piece
+183,Taski Metal Polish,Industrial & Commercial Chemicals,TASKI,RFQ Based,rfq,200ml bottle: RFQ Based,BHT-UP-TASKI-0021,taski-taski-metal-polish,In Stock,18,1,piece
+184,Gum Remover,Brushware & Floor Tools,TASKI,Rs. 165,fixed,Aerosol can: Rs. 165,BHT-UP-TASKI-0022,taski-gum-remover,In Stock,18,1,piece
+185,P.O.G Spotter Gel,Brushware & Floor Tools,TASKI,Rs. 2686,fixed,"Bottle pack: Rs. 2,686",BHT-UP-TASKI-0023,taski-p-o-g-spotter-gel,In Stock,18,1,piece
+186,General Purpose Spotter,Brushware & Floor Tools,TASKI,Rs. 852,fixed,Bottle pack: Rs. 852,BHT-UP-TASKI-0024,taski-general-purpose-spotter,In Stock,18,1,piece
+187,Taski Spiral,Industrial & Commercial Chemicals,TASKI,Rs. 600,fixed,5L: Rs. 600,BHT-UP-TASKI-0025,taski-taski-spiral,In Stock,18,1,piece
+188,Taski Spiral HD,Industrial & Commercial Chemicals,TASKI,Rs. 1250,fixed,"5L: Rs. 1,250",BHT-UP-TASKI-0026,taski-taski-spiral-hd,In Stock,18,1,piece
+189,Nobile Plus,Industrial & Commercial Chemicals,TASKI,Rs. 9500,fixed,"5L: Rs. 9,500",BHT-UP-TASKI-0027,taski-nobile-plus,In Stock,18,1,piece
+190,Jontec Terranova,Brushware & Floor Tools,TASKI,Rs. 3500,fixed,"5L: Rs. 3,500",BHT-UP-TASKI-0028,taski-jontec-terranova,In Stock,18,1,piece
+191,Taski Lenio,Brushware & Floor Tools,TASKI,Rs. 7500,fixed,"5L: Rs. 7,500",BHT-UP-TASKI-0029,taski-taski-lenio,In Stock,18,1,piece
+192,Taski R20 Strip,Brushware & Floor Tools,TASKI,Rs. 1480,fixed,"5L: Rs. 1,480",BHT-UP-TASKI-0030,taski-taski-r20-strip,In Stock,18,1,piece
+193,Taski Floor Pads,Cleaning Machinery & Equipment,TASKI,Rs. 400,fixed,Various: Rs. 400,BHT-UP-TASKI-0031,taski-taski-floor-pads,In Stock,18,1,piece
+194,Suma Bac,Industrial & Commercial Chemicals,TASKI,Rs. 2400,fixed,"5L: Rs. 2,400",BHT-UP-TASKI-0032,taski-suma-bac,In Stock,18,1,piece
+195,Suma Grill Hi Temp,Industrial & Commercial Chemicals,TASKI,Rs. 1900,fixed,"5L: Rs. 1,900",BHT-UP-TASKI-0033,taski-suma-grill-hi-temp,In Stock,18,1,piece
+196,Suma Ultra,Industrial & Commercial Chemicals,TASKI,Rs. 3420,fixed,"5L: Rs. 3,420",BHT-UP-TASKI-0034,taski-suma-ultra,In Stock,18,1,piece
+197,Suma Select,Industrial & Commercial Chemicals,TASKI,Rs. 3700,fixed,"5L: Rs. 3,700",BHT-UP-TASKI-0035,taski-suma-select,In Stock,18,1,piece
+198,Suma Dime,Industrial & Commercial Chemicals,TASKI,Rs. 17320,fixed,"5L: Rs. 17,320",BHT-UP-TASKI-0036,taski-suma-dime,In Stock,18,1,piece
+199,Suma Det,Industrial & Commercial Chemicals,TASKI,Rs. 810,fixed,5L: Rs. 810,BHT-UP-TASKI-0037,taski-suma-det,In Stock,18,1,piece
+200,Suma Star,Industrial & Commercial Chemicals,TASKI,Rs. 4200,fixed,"5L: Rs. 4,200",BHT-UP-TASKI-0038,taski-suma-star,In Stock,18,1,piece
+201,Suma Extra,Industrial & Commercial Chemicals,TASKI,Rs. 635,fixed,5L: Rs. 635,BHT-UP-TASKI-0039,taski-suma-extra,In Stock,18,1,piece
+202,Suma Multi,Industrial & Commercial Chemicals,TASKI,Rs. 630,fixed,5L: Rs. 630,BHT-UP-TASKI-0040,taski-suma-multi,In Stock,18,1,piece
+203,Suma Sol,Industrial & Commercial Chemicals,TASKI,Rs. 1350,fixed,"5L: Rs. 1,350",BHT-UP-TASKI-0041,taski-suma-sol,In Stock,18,1,piece
+204,Suma Tab,Industrial & Commercial Chemicals,TASKI,Rs. 270,fixed,Tablet pack: Rs. 270,BHT-UP-TASKI-0042,taski-suma-tab,In Stock,18,1,piece
+205,Suma Inox,Industrial & Commercial Chemicals,TASKI,Rs. 2050,fixed,"Bottle pack: Rs. 2,050",BHT-UP-TASKI-0043,taski-suma-inox,In Stock,18,1,piece
+206,Suma Break-up HD,Industrial & Commercial Chemicals,TASKI,Rs. 1035,fixed,"5L: Rs. 1,035",BHT-UP-TASKI-0044,taski-suma-break-up-hd,In Stock,18,1,piece
+207,Suma Carbon Remover,Industrial & Commercial Chemicals,TASKI,Rs. 2710,fixed,"5L: Rs. 2,710",BHT-UP-TASKI-0045,taski-suma-carbon-remover,In Stock,18,1,piece
+208,Suma Scale,Industrial & Commercial Chemicals,TASKI,Rs. 1450,fixed,"5L: Rs. 1,450",BHT-UP-TASKI-0046,taski-suma-scale,In Stock,18,1,piece
+209,Suma Drain,Industrial & Commercial Chemicals,TASKI,Rs. 1050,fixed,"5L: Rs. 1,050",BHT-UP-TASKI-0047,taski-suma-drain,In Stock,18,1,piece
+210,Suma Grill,Industrial & Commercial Chemicals,TASKI,Rs. 1970,fixed,"5L: Rs. 1,970",BHT-UP-TASKI-0048,taski-suma-grill,In Stock,18,1,piece
+211,Suma Silver,Industrial & Commercial Chemicals,TASKI,Rs. 790,fixed,Bottle pack: Rs. 790,BHT-UP-TASKI-0049,taski-suma-silver,In Stock,18,1,piece
+212,Clax 200,Industrial & Commercial Chemicals,TASKI,Rs. 3800,fixed,"5L: Rs. 3,800",BHT-UP-TASKI-0050,taski-clax-200,In Stock,18,1,piece
+213,Clax Personril,Industrial & Commercial Chemicals,TASKI,Rs. 19800,fixed,"25L: Rs. 19,800",BHT-UP-TASKI-0051,taski-clax-personril,In Stock,18,1,piece
+214,Clax Sonril Ultra,Industrial & Commercial Chemicals,TASKI,Rs. 6120,fixed,"25L: Rs. 6,120",BHT-UP-TASKI-0052,taski-clax-sonril-ultra,In Stock,18,1,piece
+215,Clax Suspend Metal,Industrial & Commercial Chemicals,TASKI,Rs. 10520,fixed,"25L: Rs. 10,520",BHT-UP-TASKI-0053,taski-clax-suspend-metal,In Stock,18,1,piece
+216,Clax Neutra 2-in-1,Industrial & Commercial Chemicals,TASKI,Rs. 5990,fixed,"25L: Rs. 5,990",BHT-UP-TASKI-0054,taski-clax-neutra-2-in-1,In Stock,18,1,piece
+217,Clax Anti Chlor,Industrial & Commercial Chemicals,TASKI,Rs. 4990,fixed,"25L: Rs. 4,990",BHT-UP-TASKI-0055,taski-clax-anti-chlor,In Stock,18,1,piece
+218,Clax Soft,Industrial & Commercial Chemicals,TASKI,Rs. 5480,fixed,"25L: Rs. 5,480",BHT-UP-TASKI-0056,taski-clax-soft,In Stock,18,1,piece
+219,Clax Xtrasoft,Industrial & Commercial Chemicals,TASKI,Rs. 9100,fixed,"25L: Rs. 9,100",BHT-UP-TASKI-0057,taski-clax-xtrasoft,In Stock,18,1,piece
+220,Clax Crystal,Industrial & Commercial Chemicals,TASKI,Rs. 8600,fixed,"25KG bag: Rs. 8,600",BHT-UP-TASKI-0058,taski-clax-crystal,In Stock,18,1,piece
+221,Clax Supreme,Industrial & Commercial Chemicals,TASKI,Rs. 4650,fixed,"25KG bag: Rs. 4,650",BHT-UP-TASKI-0059,taski-clax-supreme,In Stock,18,1,piece
+222,Clax Ultra,Industrial & Commercial Chemicals,TASKI,Rs. 5850,fixed,"25KG bag: Rs. 5,850",BHT-UP-TASKI-0060,taski-clax-ultra,In Stock,18,1,piece
+223,Clax Neutra Chlor,Industrial & Commercial Chemicals,TASKI,Rs. 4550,fixed,"25KG bag: Rs. 4,550",BHT-UP-TASKI-0061,taski-clax-neutra-chlor,In Stock,18,1,piece
+224,Clax Magic Kit,Industrial & Commercial Chemicals,TASKI,Rs. 12250,fixed,"Complete kit pack: Rs. 12,250",BHT-UP-TASKI-0062,taski-clax-magic-kit,In Stock,18,1,piece
+225,Clax Magic Rust,Industrial & Commercial Chemicals,TASKI,Rs. 1319,fixed,"Bottle pack: Rs. 1,319",BHT-UP-TASKI-0063,taski-clax-magic-rust,In Stock,18,1,piece
+226,ErgoTec Ninja Squeegee,Brushware & Floor Tools,TASKI,Rs. 7500,fixed,"Multiple channel sizes: Rs. 7,500",BHT-UP-TASKI-0064,taski-ergotec-ninja-squeegee,In Stock,18,1,piece
+227,ErgoTec Squeegee Handle,Brushware & Floor Tools,TASKI,Rs. 2450,fixed,"Ergonomic handle: Rs. 2,450",BHT-UP-TASKI-0065,taski-ergotec-squeegee-handle,In Stock,18,1,piece
+228,VisaVersa,Brushware & Floor Tools,TASKI,Rs. 2150,fixed,"35 CM: Rs. 2,150",BHT-UP-TASKI-0066,taski-visaversa,In Stock,18,1,piece
+229,S-Squeegee,Brushware & Floor Tools,TASKI,Rs. 1600,fixed,"35 CM: Rs. 1,600",BHT-UP-TASKI-0067,taski-s-squeegee,In Stock,18,1,piece
+230,Combi Window Cleaning Tool,Brushware & Floor Tools,TASKI,Rs. 700,fixed,Standard: Rs. 700,BHT-UP-TASKI-0068,taski-combi-window-cleaning-tool,In Stock,18,1,piece
+231,Replacement Rubber Hard,Brushware & Floor Tools,TASKI,Rs. 600,fixed,Strip pack: Rs. 600,BHT-UP-TASKI-0069,taski-replacement-rubber-hard,In Stock,18,1,piece
+232,Washers,Brushware & Floor Tools,TASKI,Rs. 600,fixed,Multiple: Rs. 600,BHT-UP-TASKI-0070,taski-washers,In Stock,18,1,piece
+233,Micro Wipes,Brushware & Floor Tools,TASKI,Rs. 350,fixed,40 x 40: Rs. 350,BHT-UP-TASKI-0071,taski-micro-wipes,In Stock,18,1,piece
+234,Scrapers,Brushware & Floor Tools,TASKI,Mixed: MRP + RFQ,mixed,Safety: Rs. 730 | heavy duty: RFQ Based,BHT-UP-TASKI-0072,taski-scrapers,In Stock,18,1,piece
+235,Window Cleaning Kit,Brushware & Floor Tools,TASKI,Rs. 14000,fixed,"Full kit set: Rs. 14,000",BHT-UP-TASKI-0073,taski-window-cleaning-kit,In Stock,18,1,piece
+236,Telescopic Poles,Brushware & Floor Tools,TASKI,Rs. 14200,fixed,"10M: Rs. 14,200",BHT-UP-TASKI-0074,taski-telescopic-poles,In Stock,18,1,piece
+237,Dazzl Disinfectant Floor Cleaner,Industrial & Commercial Chemicals,Dabur,Rs. 500,fixed,5Ltr: Rs. 500,BHT-UP-DABUR-0001,dabur-dazzl-disinfectant-floor-cleaner,In Stock,18,1,piece
+238,Dazzl Glass & Household Cleaner,Industrial & Commercial Chemicals,Dabur,Rs. 60,fixed,500ml: Rs. 60,BHT-UP-DABUR-0002,dabur-dazzl-glass-and-household-cleaner,In Stock,18,1,piece
+239,Fem Safe Handz Hand Wash,Hospitality Amenities & Grooming Kits,Dabur,Rs. 500,fixed,5L: Rs. 500,BHT-UP-DABUR-0003,dabur-fem-safe-handz-hand-wash,In Stock,18,1,piece
+240,Odonil Room Spray,Air Care & Pest Control,Dabur,Rs. 90,fixed,220ml: Rs. 90,BHT-UP-DABUR-0004,dabur-odonil-room-spray,In Stock,18,1,piece
+241,Odonil Room Gel,Air Care & Pest Control,Dabur,Rs. 80,fixed,75g: Rs. 80,BHT-UP-DABUR-0005,dabur-odonil-room-gel,In Stock,18,1,piece
+242,Odonil Air Freshener Block,Air Care & Pest Control,Dabur,Mixed: MRP + RFQ,mixed,50g: Rs. 50 | 75g: RFQ Based | 100g: RFQ Based,BHT-UP-DABUR-0006,dabur-odonil-air-freshener-block,In Stock,18,1,piece
+243,Odonil Zipper,Air Care & Pest Control,Dabur,Rs. 45,fixed,10g: Rs. 45,BHT-UP-DABUR-0007,dabur-odonil-zipper,In Stock,18,1,piece
+244,Odomos Cream,Hospitality Amenities & Grooming Kits,Dabur,Rs. 90,fixed,100g: Rs. 90,BHT-UP-DABUR-0008,dabur-odomos-cream,In Stock,18,1,piece
+245,Odomos Cream with Almond Oil,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,25g: RFQ Based | 40g: RFQ Based | 100g: RFQ Based,BHT-UP-DABUR-0009,dabur-odomos-cream-with-almond-oil,In Stock,18,1,piece
+246,Odomos Naturals Spray,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,80g: RFQ Based | 120g: RFQ Based,BHT-UP-DABUR-0010,dabur-odomos-naturals-spray,In Stock,18,1,piece
+247,Odomos Liquid Vaporiser,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,45ml: RFQ Based,BHT-UP-DABUR-0011,dabur-odomos-liquid-vaporiser,In Stock,18,1,piece
+248,Odopic Dishwash Creme,Industrial & Commercial Chemicals,Dabur,RFQ Based,rfq,500ml: RFQ Based,BHT-UP-DABUR-0012,dabur-odopic-dishwash-creme,In Stock,18,1,piece
+249,Dabur Vedic Suraksha Green Tea,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,15g: RFQ Based,BHT-UP-DABUR-0013,dabur-dabur-vedic-suraksha-green-tea,In Stock,18,1,piece
+250,Dabur Vedic Green Tea Detox Kahwa,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,25 Tea Bags: RFQ Based,BHT-UP-DABUR-0014,dabur-dabur-vedic-green-tea-detox-kahwa,In Stock,18,1,piece
+251,Dabur Vedic Suraksha Black Tea,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,15g: RFQ Based,BHT-UP-DABUR-0015,dabur-dabur-vedic-suraksha-black-tea,In Stock,18,1,piece
+252,Dabur Vedic Tea,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,100g: RFQ Based | 250g: RFQ Based | 500g: RFQ Based,BHT-UP-DABUR-0016,dabur-dabur-vedic-tea,In Stock,18,1,piece
+253,Sani Fresh Toilet Cubes,Industrial & Commercial Chemicals,Dabur,Rs. 80,fixed,300g: Rs. 80,BHT-UP-DABUR-0018,dabur-sani-fresh-toilet-cubes,In Stock,18,1,piece
+254,Odopic Dishwash Bar,Industrial & Commercial Chemicals,Dabur,Rs. 45,fixed,500g: Rs. 45,BHT-UP-DABUR-0019,dabur-odopic-dishwash-bar,In Stock,18,1,piece
+255,Odopic Dishwashing Powder,Industrial & Commercial Chemicals,Dabur,Rs. 25,fixed,1kg: Rs. 25,BHT-UP-DABUR-0020,dabur-odopic-dishwashing-powder,In Stock,18,1,piece
+256,Real Activ 100% Orange Juice,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,200ml: RFQ Based | 1L: RFQ Based,BHT-UP-DABUR-0021,dabur-real-activ-100-orange-juice,In Stock,18,1,piece
+257,Real Activ Fiber+ Multi Fruit Beverage,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,1L: RFQ Based,BHT-UP-DABUR-0022,dabur-real-activ-fiber-multi-fruit-beverage,In Stock,18,1,piece
+258,Promise Toothpaste,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,100g: RFQ Based,BHT-UP-DABUR-0023,dabur-promise-toothpaste,In Stock,18,1,piece
+259,Meswak Toothpaste,Hospitality Amenities & Grooming Kits,Dabur,RFQ Based,rfq,100g: RFQ Based,BHT-UP-DABUR-0024,dabur-meswak-toothpaste,In Stock,18,1,piece
+260,Godrej Aer Car Freshener,Air Care & Pest Control,Godrej,RFQ Based,rfq,Standard Pack: RFQ Based,BHT-UP-GODREJ-0001,godrej-godrej-aer-car-freshener,In Stock,18,1,piece
+261,Godrej Aer Click Gel,Air Care & Pest Control,Godrej,RFQ Based,rfq,Click Gel Pack: RFQ Based,BHT-UP-GODREJ-0002,godrej-godrej-aer-click-gel,In Stock,18,1,piece
+262,Godrej Aer Room Freshener,Air Care & Pest Control,Godrej,Rs. 80,fixed,Standard pack: Rs. 80,BHT-UP-GODREJ-0003,godrej-godrej-aer-room-freshener,In Stock,18,1,piece
+263,Godrej Aer Power Pocket,Air Care & Pest Control,Godrej,Rs. 48,fixed,Standard pack: Rs. 48,BHT-UP-GODREJ-0004,godrej-godrej-aer-power-pocket,In Stock,18,1,piece
+264,Godrej Aer Aermatic,Air Care & Pest Control,Godrej,Rs. 450,fixed,Machine pack: Rs. 450,BHT-UP-GODREJ-0005,godrej-godrej-aer-aermatic,In Stock,18,1,piece
+265,Godrej Aer Matic Machine Refill,Cleaning Machinery & Equipment,Godrej,Rs. 190,fixed,Refill pack: Rs. 190,BHT-UP-GODREJ-0006,godrej-godrej-aer-matic-machine-refill,In Stock,18,1,piece
+266,Gold Flash Combi,Brushware & Floor Tools,Godrej,Rs. 85,fixed,Machine + refill: Rs. 85,BHT-UP-GODREJ-0007,godrej-gold-flash-combi,In Stock,18,1,piece
+267,Gold Flash Refill,Brushware & Floor Tools,Godrej,Rs. 75,fixed,Refill pack: Rs. 75,BHT-UP-GODREJ-0008,godrej-gold-flash-refill,In Stock,18,1,piece
+268,HIT Automatic Spray,Air Care & Pest Control,Godrej,RFQ Based,rfq,Automatic Spray Machine: RFQ Based,BHT-UP-GODREJ-0009,godrej-hit-automatic-spray,In Stock,18,1,piece
+269,HIT Mahajumbo Coil,Air Care & Pest Control,Godrej,RFQ Based,rfq,Standard Pack: RFQ Based,BHT-UP-GODREJ-0010,godrej-hit-mahajumbo-coil,In Stock,18,1,piece
+270,HIT Advance Low Smoke Coil,Air Care & Pest Control,Godrej,RFQ Based,rfq,Standard Pack: RFQ Based,BHT-UP-GODREJ-0011,godrej-hit-advance-low-smoke-coil,In Stock,18,1,piece
+271,HIT Natural Neem Agarbati,Air Care & Pest Control,Godrej,RFQ Based,rfq,Standard Pack: RFQ Based,BHT-UP-GODREJ-0012,godrej-hit-natural-neem-agarbati,In Stock,18,1,piece
+272,Good Knight Fabric Roll-On,Paper & Hygiene Consumables,Godrej,RFQ Based,rfq,8ml: RFQ Based,BHT-UP-GODREJ-0013,godrej-good-knight-fabric-roll-on,In Stock,18,1,piece
+273,Cinthol Soap,Hospitality Amenities & Grooming Kits,Godrej,RFQ Based,rfq,75gm: RFQ Based | 100gm: RFQ Based,BHT-UP-GODREJ-0014,godrej-cinthol-soap,In Stock,18,1,piece
+274,Cinthol Shaving Cream,Hospitality Amenities & Grooming Kits,Godrej,RFQ Based,rfq,20gm: RFQ Based | 78gm: RFQ Based,BHT-UP-GODREJ-0015,godrej-cinthol-shaving-cream,In Stock,18,1,piece
+275,Godrej No.1 Soap,Hospitality Amenities & Grooming Kits,Godrej,RFQ Based,rfq,43gm: RFQ Based | 100gm: RFQ Based,BHT-UP-GODREJ-0016,godrej-godrej-no-1-soap,In Stock,18,1,piece
+276,Mr. Magic Hand Wash,Hospitality Amenities & Grooming Kits,Godrej,RFQ Based,rfq,200ml: RFQ Based,BHT-UP-GODREJ-0017,godrej-mr-magic-hand-wash,In Stock,18,1,piece
+277,Walker WESP 900ml,Brushware & Floor Tools,Walker,Rs. 125,fixed,900ml: Rs. 125,BHT-UP-WALKER-0001,walker-walker-wesp-900ml,In Stock,18,1,piece
+278,Walker WESP 4.5Ltr,Brushware & Floor Tools,Walker,Rs. 500,fixed,4.5Ltr: Rs. 500,BHT-UP-WALKER-0002,walker-walker-wesp-4-5ltr,In Stock,18,1,piece
+279,Walker WWP,Brushware & Floor Tools,Walker,Rs. 40,fixed,900ml: Rs. 40,BHT-UP-WALKER-0003,walker-walker-wwp,In Stock,18,1,piece
+280,Walker WBP,Brushware & Floor Tools,Walker,RFQ Based,rfq,500ml: RFQ Based,BHT-UP-WALKER-0004,walker-walker-wbp,In Stock,18,1,piece
+281,Walker W C TRET,Brushware & Floor Tools,Walker,RFQ Based,rfq,200ml: RFQ Based,BHT-UP-WALKER-0005,walker-walker-w-c-tret,In Stock,18,1,piece
+282,Walker WCF,Brushware & Floor Tools,Walker,RFQ Based,rfq,200ml: RFQ Based,BHT-UP-WALKER-0006,walker-walker-wcf,In Stock,18,1,piece
+283,Walker W B DC,Brushware & Floor Tools,Walker,RFQ Based,rfq,50g: RFQ Based | 500ml: RFQ Based,BHT-UP-WALKER-0007,walker-walker-w-b-dc,In Stock,18,1,piece
+284,Dust Bin,Waste Management & Garbage Bags,Aristo,RFQ Based,rfq,18 LTR: RFQ Based | 25 LTR: RFQ Based | 32 LTR: RFQ Based | 60 LTR: RFQ Based | 80 LTR: RFQ Based | 100 LTR: RFQ Based,BHT-UP-ARISTO-0001,aristo-dust-bin,In Stock,18,1,piece
+285,Swing Bin,Waste Management & Garbage Bags,Aristo,RFQ Based,rfq,Small: RFQ Based | Medium: RFQ Based | Large: RFQ Based,BHT-UP-ARISTO-0002,aristo-swing-bin,In Stock,18,1,piece
+286,Pedal Bin,Waste Management & Garbage Bags,Aristo,RFQ Based,rfq,Small: RFQ Based | Medium: RFQ Based | Large: RFQ Based,BHT-UP-ARISTO-0003,aristo-pedal-bin,In Stock,18,1,piece
+287,Waste Bin,Waste Management & Garbage Bags,Aristo,RFQ Based,rfq,5 LTR: RFQ Based | 10 LTR: RFQ Based | 15 LTR: RFQ Based,BHT-UP-ARISTO-0004,aristo-waste-bin,In Stock,18,1,piece
+288,Storage Bucket With Flat Lid,Waste Management & Garbage Bags,Aristo,RFQ Based,rfq,60 LTR: RFQ Based | 80 LTR: RFQ Based | 110 LTR: RFQ Based,BHT-UP-ARISTO-0005,aristo-storage-bucket-with-flat-lid,In Stock,18,1,piece
+289,Laundry Bin,Waste Management & Garbage Bags,Aristo,RFQ Based,rfq,45.5 LTR: RFQ Based | 54 LTR: RFQ Based | 61.5 LTR: RFQ Based | 63.5 LTR: RFQ Based,BHT-UP-ARISTO-0006,aristo-laundry-bin,In Stock,18,1,piece
+290,Dyna Drums,Waste Management & Garbage Bags,Aristo,RFQ Based,rfq,25 LTR: RFQ Based | 32 LTR: RFQ Based | 60 LTR: RFQ Based | 80 LTR: RFQ Based | 100 LTR: RFQ Based,BHT-UP-ARISTO-0007,aristo-dyna-drums,In Stock,18,1,piece
+291,Lizol Disinfectant Surface Cleaner,Industrial & Commercial Chemicals,Reckitt,Rs. 200,fixed,1 LTR: Rs. 200,BHT-UP-RECKITT-0001,reckitt-lizol-disinfectant-surface-cleaner,In Stock,18,1,piece
+292,Harpic Disinfectant Toilet Cleaner,Industrial & Commercial Chemicals,Reckitt,Rs. 198,fixed,1 LTR: Rs. 198,BHT-UP-RECKITT-0002,reckitt-harpic-disinfectant-toilet-cleaner,In Stock,18,1,piece
+293,Harpic Bathroom Cleaner,Industrial & Commercial Chemicals,Reckitt,Rs. 190,fixed,1 LTR: Rs. 190,BHT-UP-RECKITT-0003,reckitt-harpic-bathroom-cleaner,In Stock,18,1,piece
+294,Airwick Freshmatic Autospray Kit,Air Care & Pest Control,Reckitt,Rs. 470,fixed,Standard: Rs. 470,BHT-UP-RECKITT-0004,reckitt-airwick-freshmatic-autospray-kit,In Stock,18,1,piece
+295,Teepol B-300 Industrial Cleaner,Industrial & Commercial Chemicals,Reckitt,Rs. 1100,fixed,"Standard: Rs. 1,100",BHT-UP-RECKITT-0005,reckitt-teepol-b-300-industrial-cleaner,In Stock,18,1,piece
+296,Dettol Antiseptic Liquid,Brushware & Floor Tools,Dettol,Mixed: MRP + RFQ,mixed,1 LTR: Rs. 390 | 5 LTR: RFQ Based,BHT-UP-DETTOL-0001,dettol-dettol-antiseptic-liquid,In Stock,18,1,piece
+297,Dettol Antiseptic Hand Rub,Brushware & Floor Tools,Dettol,RFQ Based,rfq,500 ML: RFQ Based,BHT-UP-DETTOL-0002,dettol-dettol-antiseptic-hand-rub,In Stock,18,1,piece
+298,Dettol Liquid Handwash,Brushware & Floor Tools,Dettol,Rs. 40,fixed,175ml: Rs. 40 | 650ml: Rs. 90 | 875ml: Rs. 120 | 5Ltr: Rs. 600,BHT-UP-DETTOL-0003,dettol-dettol-liquid-handwash,In Stock,18,1,piece
+299,Dettol Kitchen Gel,Brushware & Floor Tools,Dettol,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-DETTOL-0004,dettol-dettol-kitchen-gel,In Stock,18,1,piece
+300,Dettol Multi Use Skin And Surface Wipes,Brushware & Floor Tools,Dettol,RFQ Based,rfq,80 wipes pack: RFQ Based,BHT-UP-DETTOL-0005,dettol-dettol-multi-use-skin-and-surface-wipes,In Stock,18,1,piece
+301,Eco Urinal Blocks BLUO,Brushware & Floor Tools,Aspen Clean,Rs. 150,fixed,Standard urinal block: Rs. 150,BHT-UP-ASPENCLE-0001,aspen-clean-eco-urinal-blocks-bluo,In Stock,18,1,piece
+302,Roots Flipper+,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0001,roots-roots-flipper,In Stock,18,1,piece
+303,RootsSweep B70,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0002,roots-rootssweep-b70,In Stock,18,1,piece
+304,RootsSweep RB100,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0003,roots-rootssweep-rb100,In Stock,18,1,piece
+305,RootsSweep RB120/RD120,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0004,roots-rootssweep-rb120-rd120,In Stock,18,1,piece
+306,Rhino RD160,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0005,roots-rhino-rd160,In Stock,18,1,piece
+307,Rhino RD180,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0006,roots-rhino-rd180,In Stock,18,1,piece
+308,Roots RSM1000,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0007,roots-roots-rsm1000,In Stock,18,1,piece
+309,Roots RSM5000,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0008,roots-roots-rsm5000,In Stock,18,1,piece
+310,Roots RSB6000,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0009,roots-roots-rsb6000,In Stock,18,1,piece
+311,Roots RSR6000,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0010,roots-roots-rsr6000,In Stock,18,1,piece
+312,Macro M40 Plus,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0011,roots-macro-m40-plus,In Stock,18,1,piece
+313,Macro M60 Plus,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0012,roots-macro-m60-plus,In Stock,18,1,piece
+314,Roots RSRW6000E/9500E,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0013,roots-roots-rsrw6000e-9500e,In Stock,18,1,piece
+315,Wizzard Series,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0014,roots-wizzard-series,In Stock,18,1,piece
+316,RootsScrub E4043,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0015,roots-rootsscrub-e4043,In Stock,18,1,piece
+317,RootsScrub E-Series,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0016,roots-rootsscrub-e-series,In Stock,18,1,piece
+318,RootsScrub B-Series,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0017,roots-rootsscrub-b-series,In Stock,18,1,piece
+319,RootsScrub E/B6060/B4560,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0018,roots-rootsscrub-e-b6060-b4560,In Stock,18,1,piece
+320,RootsScrub BT4545/6050,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0019,roots-rootsscrub-bt4545-6050,In Stock,18,1,piece
+321,RootsScrub C-Series,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0020,roots-rootsscrub-c-series,In Stock,18,1,piece
+322,RootsScrub RB650/750/850,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0021,roots-rootsscrub-rb650-750-850,In Stock,18,1,piece
+323,RootsScrub RB800/950,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0022,roots-rootsscrub-rb800-950,In Stock,18,1,piece
+324,RootsScrub RB800 C,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0023,roots-rootsscrub-rb800-c,In Stock,18,1,piece
+325,Combi 5,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0024,roots-combi-5,In Stock,18,1,piece
+326,i-Scrub 21B,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0025,roots-i-scrub-21b,In Stock,18,1,piece
+327,RootsScrub SD430,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0026,roots-rootsscrub-sd430,In Stock,18,1,piece
+328,RootsScrub HD430,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0027,roots-rootsscrub-hd430,In Stock,18,1,piece
+329,Orbis Duo 200/400,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0028,roots-orbis-duo-200-400,In Stock,18,1,piece
+330,Orbis UHS1500,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0029,roots-orbis-uhs1500,In Stock,18,1,piece
+331,RootsScrub E4550 ES,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0030,roots-rootsscrub-e4550-es,In Stock,18,1,piece
+332,RootsVac BP5,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0031,roots-rootsvac-bp5,In Stock,18,1,piece
+333,RocketVac XP,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0032,roots-rocketvac-xp,In Stock,18,1,piece
+334,Topper 215/515,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0033,roots-topper-215-515,In Stock,18,1,piece
+335,Topper 429/440,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0034,roots-topper-429-440,In Stock,18,1,piece
+336,Mistral 202,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0035,roots-mistral-202,In Stock,18,1,piece
+337,Mistral 802,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0036,roots-mistral-802,In Stock,18,1,piece
+338,Roots DG30/70,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0037,roots-roots-dg30-70,In Stock,18,1,piece
+339,IVC 100 HD,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0038,roots-ivc-100-hd,In Stock,18,1,piece
+340,IVC Oil 200,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0039,roots-ivc-oil-200,In Stock,18,1,piece
+341,Roots RSV5000,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0040,roots-roots-rsv5000,In Stock,18,1,piece
+342,JET E100/120,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0041,roots-jet-e100-120,In Stock,18,1,piece
+343,JET E130/170,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0042,roots-jet-e130-170,In Stock,18,1,piece
+344,7 Series 767,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0043,roots-7-series-767,In Stock,18,1,piece
+345,Hydroblast 200H Plus,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0044,roots-hydroblast-200h-plus,In Stock,18,1,piece
+346,Hydroblast 250C Plus,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0045,roots-hydroblast-250c-plus,In Stock,18,1,piece
+347,B70 CarpetSweep,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0046,roots-b70-carpetsweep,In Stock,18,1,piece
+348,Smart Care Trio,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0047,roots-smart-care-trio,In Stock,18,1,piece
+349,Hydromist 20 HD,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0048,roots-hydromist-20-hd,In Stock,18,1,piece
+350,Cleanserv VU4,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0049,roots-cleanserv-vu4,In Stock,18,1,piece
+351,MK5,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0050,roots-mk5,In Stock,18,1,piece
+352,Eze Mop Set,Cleaning Machinery & Equipment,Roots,RFQ based,fixed,"50 CM: Rs. 900 | 75 CM: Rs. 1,050 | 100 CM: Rs. 1,150",BHT-UP-ROOTS-0051,roots-eze-mop-set,In Stock,18,1,piece
+353,Eze Mop Refill,Cleaning Machinery & Equipment,Roots,RFQ Based,rfq,Model: RFQ Based | size as supplied: RFQ Based,BHT-UP-ROOTS-0052,roots-eze-mop-refill,In Stock,18,1,piece
+354,Italian Cup Mop Natural 250 Gms,Brushware & Floor Tools,Bhavy Traders,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-BHAVYTRA-0001,bhavy-traders-italian-cup-mop-natural-250-gms,In Stock,18,1,piece
+355,Box Mop Natural 300 Gms,Brushware & Floor Tools,Bhavy Traders,Rs. 10.5,fixed,Standard: Rs. 10.5,BHT-UP-BHAVYTRA-0002,bhavy-traders-box-mop-natural-300-gms,In Stock,18,1,piece
+356,New Zealand Cup Mop 350 Gms,Brushware & Floor Tools,Bhavy Traders,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-BHAVYTRA-0003,bhavy-traders-new-zealand-cup-mop-350-gms,In Stock,18,1,piece
+357,Australian Cup Mop 400 Gms,Brushware & Floor Tools,Bhavy Traders,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-BHAVYTRA-0004,bhavy-traders-australian-cup-mop-400-gms,In Stock,18,1,piece
+358,Clip Mop 6 Inch Natural 300 Gms,Brushware & Floor Tools,Bhavy Traders,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-BHAVYTRA-0005,bhavy-traders-clip-mop-6-inch-natural-300-gms,In Stock,18,1,piece
+359,Clip Mop 9 Inch Natural 350 Gms,Brushware & Floor Tools,Bhavy Traders,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-BHAVYTRA-0006,bhavy-traders-clip-mop-9-inch-natural-350-gms,In Stock,18,1,piece
+360,Dry Mops,Brushware & Floor Tools,Bhavy Traders,Rs. 280,fixed,Standard: Rs. 280,BHT-UP-BHAVYTRA-0007,bhavy-traders-dry-mops,In Stock,18,1,piece
+361,Dry Mop 18 Inch Refill Only,Brushware & Floor Tools,Bhavy Traders,Rs. 140,fixed,Standard: Rs. 140,BHT-UP-BHAVYTRA-0008,bhavy-traders-dry-mop-18-inch-refill-only,In Stock,18,1,piece
+362,Floor Wiper,Brushware & Floor Tools,Bhavy Traders,Rs. 65,fixed,Standard: Rs. 65,BHT-UP-BHAVYTRA-0009,bhavy-traders-floor-wiper,In Stock,18,1,piece
+363,MS Mop Stick 4 Ft Regular,Brushware & Floor Tools,Bhavy Traders,Rs. 50,fixed,Standard: Rs. 50,BHT-UP-BHAVYTRA-0010,bhavy-traders-ms-mop-stick-4-ft-regular,In Stock,18,1,piece
+364,MS Mop Stick 4 Ft Heavy Duty,Brushware & Floor Tools,Bhavy Traders,Rs. 55,fixed,Standard: Rs. 55,BHT-UP-BHAVYTRA-0011,bhavy-traders-ms-mop-stick-4-ft-heavy-duty,In Stock,18,1,piece
+365,Microfiber Cloth Pillow Pack,Brushware & Floor Tools,Bhavy Traders,Rs. 30,fixed,Standard: Rs. 30,BHT-UP-BHAVYTRA-0012,bhavy-traders-microfiber-cloth-pillow-pack,In Stock,18,1,piece
+366,Wet Mop Refill,Brushware & Floor Tools,Bhavy Traders,Rs. 50,fixed,Standard: Rs. 50,BHT-UP-BHAVYTRA-0013,bhavy-traders-wet-mop-refill,In Stock,18,1,piece
+367,Wet Mop Set,Brushware & Floor Tools,Bhavy Traders,Rs. 140,fixed,Standard: Rs. 140,BHT-UP-BHAVYTRA-0014,bhavy-traders-wet-mop-set,In Stock,18,1,piece
+368,Check Duster,Brushware & Floor Tools,Bhavy Traders,Rs. 10,fixed,Standard: Rs. 10,BHT-UP-BHAVYTRA-0015,bhavy-traders-check-duster,In Stock,5,1,piece
+369,Floor Duster,Brushware & Floor Tools,Bhavy Traders,Rs. 14,fixed,Standard: Rs. 14,BHT-UP-BHAVYTRA-0016,bhavy-traders-floor-duster,In Stock,5,1,piece
+370,Glass Duster,Brushware & Floor Tools,Bhavy Traders,Rs. 14,fixed,Standard: Rs. 14,BHT-UP-BHAVYTRA-0017,bhavy-traders-glass-duster,In Stock,5,1,piece
+371,Yellow Duster,Brushware & Floor Tools,Bhavy Traders,Rs. 10,fixed,Standard: Rs. 10,BHT-UP-BHAVYTRA-0018,bhavy-traders-yellow-duster,In Stock,5,1,piece
+372,Dust Pan,Brushware & Floor Tools,Bhavy Traders,Rs. 25,fixed,Standard: Rs. 25,BHT-UP-BHAVYTRA-0019,bhavy-traders-dust-pan,In Stock,18,1,piece
+373,Carpet Brush,Brushware & Floor Tools,Bhavy Traders,Rs. 60,fixed,Standard: Rs. 60,BHT-UP-BHAVYTRA-0020,bhavy-traders-carpet-brush,In Stock,18,1,piece
+374,Urinal Screen,Brushware & Floor Tools,Bhavy Traders,Rs. 100,fixed,Standard: Rs. 100,BHT-UP-BHAVYTRA-0021,bhavy-traders-urinal-screen,In Stock,18,1,piece
+375,Plastic Soft Broom,Brushware & Floor Tools,Bhavy Traders,Rs. 80,fixed,Standard: Rs. 80,BHT-UP-BHAVYTRA-0022,bhavy-traders-plastic-soft-broom,In Stock,0,1,piece
+376,Plastic Hard Broom,Brushware & Floor Tools,Bhavy Traders,Rs. 60,fixed,Standard: Rs. 60,BHT-UP-BHAVYTRA-0023,bhavy-traders-plastic-hard-broom,In Stock,0,1,piece
+377,Toilet Brush,Industrial & Commercial Chemicals,Bhavy Traders,Rs. 30,fixed,Standard: Rs. 30,BHT-UP-BHAVYTRA-0024,bhavy-traders-toilet-brush,In Stock,18,1,piece
+378,Dry Mop Set Blue,Brushware & Floor Tools,Bhavy Traders,Rs. 250,fixed,Standard: Rs. 250,BHT-UP-BHAVYTRA-0025,bhavy-traders-dry-mop-set-blue,In Stock,18,1,piece
+379,Toilet Brush Round,Industrial & Commercial Chemicals,Bhavy Traders,Rs. 40,fixed,Standard: Rs. 40,BHT-UP-BHAVYTRA-0026,bhavy-traders-toilet-brush-round,In Stock,18,1,piece
+380,Bleaching Liquid,Industrial & Commercial Chemicals,Bhavy Traders,Rs. 20,fixed,Standard: Rs. 20,BHT-UP-BHAVYTRA-0027,bhavy-traders-bleaching-liquid,In Stock,18,1,piece
+381,Vim Bar Soap,Hospitality Amenities & Grooming Kits,Bhavy Traders,Rs. 8.4,fixed,Standard: Rs. 8.4,BHT-UP-BHAVYTRA-0028,bhavy-traders-vim-bar-soap,In Stock,18,1,piece
+382,Lifebuoy Soap,Hospitality Amenities & Grooming Kits,Bhavy Traders,Rs. 25,fixed,Standard: Rs. 25,BHT-UP-BHAVYTRA-0029,bhavy-traders-lifebuoy-soap,In Stock,18,1,piece
+383,Go Green Garbage Bag,Waste Management & Garbage Bags,Bhavy Traders,Rs. 30,fixed,Standard: Rs. 30,BHT-UP-BHAVYTRA-0030,bhavy-traders-go-green-garbage-bag,In Stock,18,1,piece
+384,Fan Blade Brush / Round Dust Brush,Brushware & Floor Tools,Mrinmoyee,Rs. 300,fixed,Standard: Rs. 300,BHT-UP-MRINMOYE-0001,mrinmoyee-fan-blade-brush-round-dust-brush,In Stock,18,1,piece
+385,Waist Tube Brush / Flexible Cob Web Brush,Brushware & Floor Tools,Mrinmoyee,Rs. 300,fixed,Standard: Rs. 300,BHT-UP-MRINMOYE-0002,mrinmoyee-waist-tube-brush-flexible-cob-web-brush,In Stock,18,1,piece
+386,Glass Cleaning Combo,Brushware & Floor Tools,Mrinmoyee,Rs. 300,fixed,Standard: Rs. 300,BHT-UP-MRINMOYE-0003,mrinmoyee-glass-cleaning-combo,In Stock,18,1,piece
+387,Glass Squeegee,Brushware & Floor Tools,Mrinmoyee,Rs. 225,fixed,Standard: Rs. 225,BHT-UP-MRINMOYE-0004,mrinmoyee-glass-squeegee,In Stock,18,1,piece
+388,Glass Scraper,Brushware & Floor Tools,Mrinmoyee,Rs. 175,fixed,Standard: Rs. 175,BHT-UP-MRINMOYE-0005,mrinmoyee-glass-scraper,In Stock,18,1,piece
+389,Glass Washer,Brushware & Floor Tools,Mrinmoyee,Rs. 175,fixed,Standard: Rs. 175,BHT-UP-MRINMOYE-0006,mrinmoyee-glass-washer,In Stock,18,1,piece
+390,Caddy Basket,Brushware & Floor Tools,Mrinmoyee,Rs. 250,fixed,Standard: Rs. 250,BHT-UP-MRINMOYE-0007,mrinmoyee-caddy-basket,In Stock,18,1,piece
+391,Microfiber Cloth 300gsm,Brushware & Floor Tools,Mrinmoyee,Rs. 40,fixed,Standard: Rs. 40,BHT-UP-MRINMOYE-0008,mrinmoyee-microfiber-cloth-300gsm,In Stock,18,1,piece
+392,Microfiber Cloth 250gsm,Brushware & Floor Tools,Mrinmoyee,Rs. 30,fixed,Standard: Rs. 30,BHT-UP-MRINMOYE-0009,mrinmoyee-microfiber-cloth-250gsm,In Stock,18,1,piece
+393,Spray Bottle,Air Care & Pest Control,Mrinmoyee,Rs. 40,fixed,Standard: Rs. 40,BHT-UP-MRINMOYE-0010,mrinmoyee-spray-bottle,In Stock,18,1,piece
+394,Telescopic Pole 3mtr,Brushware & Floor Tools,Mrinmoyee,Rs. 800,fixed,Standard: Rs. 800,BHT-UP-MRINMOYE-0011,mrinmoyee-telescopic-pole-3mtr,In Stock,18,1,piece
+395,Telescopic Pole 4.5mtr,Brushware & Floor Tools,Mrinmoyee,Rs. 1000,fixed,"Standard: Rs. 1,000",BHT-UP-MRINMOYE-0012,mrinmoyee-telescopic-pole-4-5mtr,In Stock,18,1,piece
+396,Telescopic Pole 6mtr,Brushware & Floor Tools,Mrinmoyee,Rs. 1800,fixed,"Standard: Rs. 1,800",BHT-UP-MRINMOYE-0013,mrinmoyee-telescopic-pole-6mtr,In Stock,18,1,piece
+397,Telescopic Pole 9mtr,Brushware & Floor Tools,Mrinmoyee,Rs. 2500,fixed,"Standard: Rs. 2,500",BHT-UP-MRINMOYE-0014,mrinmoyee-telescopic-pole-9mtr,In Stock,18,1,piece
+398,Telescopic Pole 11mtr,Brushware & Floor Tools,Mrinmoyee,Rs. 3000,fixed,"Standard: Rs. 3,000",BHT-UP-MRINMOYE-0015,mrinmoyee-telescopic-pole-11mtr,In Stock,18,1,piece
+399,Floor Wiper Double Blade 45cm,Brushware & Floor Tools,Mrinmoyee,Rs. 150,fixed,Standard: Rs. 150,BHT-UP-MRINMOYE-0016,mrinmoyee-floor-wiper-double-blade-45cm,In Stock,18,1,piece
+400,Floor Wiper Double Blade 55cm,Brushware & Floor Tools,Mrinmoyee,Rs. 180,fixed,Standard: Rs. 180,BHT-UP-MRINMOYE-0017,mrinmoyee-floor-wiper-double-blade-55cm,In Stock,18,1,piece
+401,Floor Wiper Double Blade 75cm,Brushware & Floor Tools,Mrinmoyee,Rs. 250,fixed,Standard: Rs. 250,BHT-UP-MRINMOYE-0018,mrinmoyee-floor-wiper-double-blade-75cm,In Stock,18,1,piece
+402,Floor Wiper Single Blade 50cm,Brushware & Floor Tools,Mrinmoyee,Rs. 150,fixed,Standard: Rs. 150,BHT-UP-MRINMOYE-0019,mrinmoyee-floor-wiper-single-blade-50cm,In Stock,18,1,piece
+403,Floor Brush 18 Inch,Brushware & Floor Tools,Mrinmoyee,Rs. 500,fixed,Standard: Rs. 500,BHT-UP-MRINMOYE-0020,mrinmoyee-floor-brush-18-inch,In Stock,18,1,piece
+404,Floor Brush 24 Inch,Brushware & Floor Tools,Mrinmoyee,Rs. 550,fixed,Standard: Rs. 550,BHT-UP-MRINMOYE-0021,mrinmoyee-floor-brush-24-inch,In Stock,18,1,piece
+405,Hard Brush 10 Inch,Brushware & Floor Tools,Mrinmoyee,Rs. 150,fixed,Standard: Rs. 150,BHT-UP-MRINMOYE-0022,mrinmoyee-hard-brush-10-inch,In Stock,18,1,piece
+406,Soft Brush 10 Inch,Brushware & Floor Tools,Mrinmoyee,Rs. 150,fixed,Standard: Rs. 150,BHT-UP-MRINMOYE-0023,mrinmoyee-soft-brush-10-inch,In Stock,18,1,piece
+407,Dry Mop Frame 40cm,Brushware & Floor Tools,Mrinmoyee,Rs. 95,fixed,Standard: Rs. 95,BHT-UP-MRINMOYE-0024,mrinmoyee-dry-mop-frame-40cm,In Stock,18,1,piece
+408,Dry Mop Frame 60cm,Brushware & Floor Tools,Mrinmoyee,Rs. 105,fixed,Standard: Rs. 105,BHT-UP-MRINMOYE-0025,mrinmoyee-dry-mop-frame-60cm,In Stock,18,1,piece
+409,Dry Mop Refill 40cm,Brushware & Floor Tools,Mrinmoyee,Rs. 75,fixed,Standard: Rs. 75,BHT-UP-MRINMOYE-0026,mrinmoyee-dry-mop-refill-40cm,In Stock,18,1,piece
+410,Dry Mop Refill 60cm,Brushware & Floor Tools,Mrinmoyee,Rs. 105,fixed,Standard: Rs. 105,BHT-UP-MRINMOYE-0027,mrinmoyee-dry-mop-refill-60cm,In Stock,18,1,piece
+411,Microfiber Dry & Wet Mop 40cm,Brushware & Floor Tools,Mrinmoyee,Rs. 750,fixed,Standard: Rs. 750,BHT-UP-MRINMOYE-0028,mrinmoyee-microfiber-dry-and-wet-mop-40cm,In Stock,18,1,piece
+412,Microfiber Dry & Wet Mop 60cm,Brushware & Floor Tools,Mrinmoyee,Rs. 975,fixed,Standard: Rs. 975,BHT-UP-MRINMOYE-0029,mrinmoyee-microfiber-dry-and-wet-mop-60cm,In Stock,18,1,piece
+413,Wet Mop Clip,Brushware & Floor Tools,Mrinmoyee,Rs. 35,fixed,Standard: Rs. 35,BHT-UP-MRINMOYE-0030,mrinmoyee-wet-mop-clip,In Stock,18,1,piece
+414,Cotton Wet Mop Refill Looped 350gm,Brushware & Floor Tools,Mrinmoyee,Rs. 80,fixed,Standard: Rs. 80,BHT-UP-MRINMOYE-0031,mrinmoyee-cotton-wet-mop-refill-looped-350gm,In Stock,18,1,piece
+415,Cotton Wet Mop Refill Looped 300gm,Brushware & Floor Tools,Mrinmoyee,Rs. 70,fixed,Standard: Rs. 70,BHT-UP-MRINMOYE-0032,mrinmoyee-cotton-wet-mop-refill-looped-300gm,In Stock,18,1,piece
+416,Cotton Wet Mop Refill Cut End 300gm,Brushware & Floor Tools,Mrinmoyee,Rs. 75,fixed,Standard: Rs. 75,BHT-UP-MRINMOYE-0033,mrinmoyee-cotton-wet-mop-refill-cut-end-300gm,In Stock,18,1,piece
+417,Wet Mop Refill Microfiber,Brushware & Floor Tools,Mrinmoyee,Rs. 400,fixed,Standard: Rs. 400,BHT-UP-MRINMOYE-0034,mrinmoyee-wet-mop-refill-microfiber,In Stock,18,1,piece
+418,Caution Sign,Brushware & Floor Tools,Mrinmoyee,Rs. 250,fixed,Standard: Rs. 250,BHT-UP-MRINMOYE-0035,mrinmoyee-caution-sign,In Stock,18,1,piece
+419,Lobby Dust Pan Set,Brushware & Floor Tools,Mrinmoyee,Rs. 450,fixed,Standard: Rs. 450,BHT-UP-MRINMOYE-0036,mrinmoyee-lobby-dust-pan-set,In Stock,18,1,piece
+420,Aluminium Handle,Brushware & Floor Tools,Mrinmoyee,Rs. 150,fixed,Standard: Rs. 150,BHT-UP-MRINMOYE-0037,mrinmoyee-aluminium-handle,In Stock,18,1,piece
+421,Metal Handle,Brushware & Floor Tools,Mrinmoyee,Rs. 50,fixed,Standard: Rs. 50,BHT-UP-MRINMOYE-0038,mrinmoyee-metal-handle,In Stock,18,1,piece
+422,Hand Dust Pan,Brushware & Floor Tools,Mrinmoyee,Rs. 25,fixed,Standard: Rs. 25,BHT-UP-MRINMOYE-0039,mrinmoyee-hand-dust-pan,In Stock,18,1,piece
+423,Hand Scrubber,Brushware & Floor Tools,Mrinmoyee,Rs. 40,fixed,Standard: Rs. 40,BHT-UP-MRINMOYE-0040,mrinmoyee-hand-scrubber,In Stock,18,1,piece
+424,Toilet Brush,Industrial & Commercial Chemicals,Mrinmoyee,Rs. 40,fixed,Standard: Rs. 40,BHT-UP-MRINMOYE-0041,mrinmoyee-toilet-brush,In Stock,18,1,piece
+425,Mop Hanger,Brushware & Floor Tools,Mrinmoyee,Rs. 550,fixed,Standard: Rs. 550,BHT-UP-MRINMOYE-0042,mrinmoyee-mop-hanger,In Stock,18,1,piece
+426,Silver Sparks,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0001,scotch-brite-silver-sparks,In Stock,18,1,piece
+427,Scrub Sponge,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0002,scotch-brite-scrub-sponge,In Stock,18,1,piece
+428,Super Strong,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0003,scotch-brite-super-strong,In Stock,18,1,piece
+429,Antibacterial Scrub Pad,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0004,scotch-brite-antibacterial-scrub-pad,In Stock,18,1,piece
+430,Stainless Steel Scrub,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0005,scotch-brite-stainless-steel-scrub,In Stock,18,1,piece
+431,Power Scrub,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0006,scotch-brite-power-scrub,In Stock,18,1,piece
+432,Non-Scratch Scrub,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0007,scotch-brite-non-scratch-scrub,In Stock,18,1,piece
+433,Scrub Net Sponge,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0008,scotch-brite-scrub-net-sponge,In Stock,18,1,piece
+434,Sponge Wipe,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0009,scotch-brite-sponge-wipe,In Stock,18,1,piece
+435,Bathroom Wipe,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0010,scotch-brite-bathroom-wipe,In Stock,18,1,piece
+436,Kitchen Wipe,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0011,scotch-brite-kitchen-wipe,In Stock,18,1,piece
+437,Multipurpose Wipe,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0012,scotch-brite-multipurpose-wipe,In Stock,18,1,piece
+438,Polishing Wipe,Industrial & Commercial Chemicals,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0013,scotch-brite-polishing-wipe,In Stock,18,1,piece
+439,Kitchen Scrubby Wipe,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0014,scotch-brite-kitchen-scrubby-wipe,In Stock,18,1,piece
+440,Floor Cleaning Cloth,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0015,scotch-brite-floor-cleaning-cloth,In Stock,18,1,piece
+441,Premium Kitchen Towel,Paper & Hygiene Consumables,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0016,scotch-brite-premium-kitchen-towel,In Stock,18,1,piece
+442,Dual Blade Kitchen Wiper,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0017,scotch-brite-dual-blade-kitchen-wiper,In Stock,18,1,piece
+443,Squeegee,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0018,scotch-brite-squeegee,In Stock,18,1,piece
+444,Aloe Vera Coated Gloves,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0019,scotch-brite-aloe-vera-coated-gloves,In Stock,18,1,piece
+445,Heavy Duty Household Gloves,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0020,scotch-brite-heavy-duty-household-gloves,In Stock,18,1,piece
+446,Kitchen Gloves,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0021,scotch-brite-kitchen-gloves,In Stock,18,1,piece
+447,Dishwand Scrubber,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0022,scotch-brite-dishwand-scrubber,In Stock,18,1,piece
+448,Household Scrubber Brush,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0023,scotch-brite-household-scrubber-brush,In Stock,18,1,piece
+449,Handy Scrubber Brush,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0024,scotch-brite-handy-scrubber-brush,In Stock,18,1,piece
+450,Kitchen Sink Brush,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0025,scotch-brite-kitchen-sink-brush,In Stock,18,1,piece
+451,Bottle Brush,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0026,scotch-brite-bottle-brush,In Stock,18,1,piece
+452,Lint Roller,Paper & Hygiene Consumables,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0027,scotch-brite-lint-roller,In Stock,18,1,piece
+453,Broom,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0028,scotch-brite-broom,In Stock,0,1,piece
+454,Hands-Free Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0029,scotch-brite-hands-free-mop,In Stock,18,1,piece
+455,Microfiber Flat Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0030,scotch-brite-microfiber-flat-mop,In Stock,18,1,piece
+456,Footlock Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0031,scotch-brite-footlock-mop,In Stock,18,1,piece
+457,Microfiber Strip Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0032,scotch-brite-microfiber-strip-mop,In Stock,18,1,piece
+458,Cotton Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0033,scotch-brite-cotton-mop,In Stock,18,1,piece
+459,Butterfly Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0034,scotch-brite-butterfly-mop,In Stock,18,1,piece
+460,2-in-1 Spin Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0035,scotch-brite-2-in-1-spin-mop,In Stock,18,1,piece
+461,Jumper Spin Mop,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0036,scotch-brite-jumper-spin-mop,In Stock,18,1,piece
+462,Floor Squeegee,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0037,scotch-brite-floor-squeegee,In Stock,18,1,piece
+463,Bathroom Squeegee,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0038,scotch-brite-bathroom-squeegee,In Stock,18,1,piece
+464,Tough Scrubber Brush,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0039,scotch-brite-tough-scrubber-brush,In Stock,18,1,piece
+465,Bathroom Scrubber Brush,Brushware & Floor Tools,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0040,scotch-brite-bathroom-scrubber-brush,In Stock,18,1,piece
+466,Premium Toilet Brush,Industrial & Commercial Chemicals,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0041,scotch-brite-premium-toilet-brush,In Stock,18,1,piece
+467,Toilet Brush Double Hockey,Industrial & Commercial Chemicals,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0042,scotch-brite-toilet-brush-double-hockey,In Stock,18,1,piece
+468,Toilet Brush Round Holder,Industrial & Commercial Chemicals,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0043,scotch-brite-toilet-brush-round-holder,In Stock,18,1,piece
+469,Toilet Brush Single Hockey,Industrial & Commercial Chemicals,Scotch-Brite,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-SCOTCHBR-0044,scotch-brite-toilet-brush-single-hockey,In Stock,18,1,piece
+470,Nomad Terra Loop,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0001,3m-nomad-terra-loop,In Stock,18,1,piece
+471,Nomad Terra Z-Web,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0002,3m-nomad-terra-z-web,In Stock,18,1,piece
+472,Nomad Aqua,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0003,3m-nomad-aqua,In Stock,18,1,piece
+473,Nomad Modular,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0004,3m-nomad-modular,In Stock,18,1,piece
+474,3M Safety Walk General Purpose Tread,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0005,3m-3m-safety-walk-general-purpose-tread,In Stock,18,1,piece
+475,3M Safety Walk Medium Resilient Tread,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0006,3m-3m-safety-walk-medium-resilient-tread,In Stock,18,1,piece
+476,3M Safety Walk Fine Resilient Tread,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0007,3m-3m-safety-walk-fine-resilient-tread,In Stock,18,1,piece
+477,3M Safety Walk Conformable Tread,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0008,3m-3m-safety-walk-conformable-tread,In Stock,18,1,piece
+478,Luminescent Tape,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0009,3m-luminescent-tape,In Stock,18,1,piece
+479,3M Oil Trap Matting System,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0010,3m-3m-oil-trap-matting-system,In Stock,18,1,piece
+480,3M Clean Walk Mat,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0011,3m-3m-clean-walk-mat,In Stock,18,1,piece
+481,3M Cleaning Chemicals,Industrial & Commercial Chemicals,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0012,3m-3m-cleaning-chemicals,In Stock,18,1,piece
+482,3M Floor Pads,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0013,3m-3m-floor-pads,In Stock,18,1,piece
+483,3M Sharpshooter,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0014,3m-3m-sharpshooter,In Stock,18,1,piece
+484,3M Easyscrub Express,Cleaning Machinery & Equipment,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0015,3m-3m-easyscrub-express,In Stock,18,1,piece
+485,3M Stainless Steel Cleaner,Industrial & Commercial Chemicals,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0016,3m-3m-stainless-steel-cleaner,In Stock,18,1,piece
+486,3M Fasara Decorative Films,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0017,3m-3m-fasara-decorative-films,In Stock,18,1,piece
+487,3M Safety & Privacy Glass Films,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0018,3m-3m-safety-and-privacy-glass-films,In Stock,18,1,piece
+488,3M Glass Decor Films,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0019,3m-3m-glass-decor-films,In Stock,18,1,piece
+489,3M Writing Surface Films,Brushware & Floor Tools,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0020,3m-3m-writing-surface-films,In Stock,18,1,piece
+490,DI-NOC Architectural Surface Film,Air Care & Pest Control,3M,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-3M-0021,3m-di-noc-architectural-surface-film,In Stock,18,1,piece
+491,GAB 350ML Pearl White,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0001,mystair-gab-350ml-pearl-white,In Stock,18,1,piece
+492,GAS 350ML Pearl White,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0002,mystair-gas-350ml-pearl-white,In Stock,18,1,piece
+493,GAS 350ML Natural Translucent,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0003,mystair-gas-350ml-natural-translucent,In Stock,18,1,piece
+494,GAB 350ML Natural Translucent,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0004,mystair-gab-350ml-natural-translucent,In Stock,18,1,piece
+495,GAS 350ML Black,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0005,mystair-gas-350ml-black,In Stock,18,1,piece
+496,GAB 350ML Black,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0006,mystair-gab-350ml-black,In Stock,18,1,piece
+497,GAR 400ML Black,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,400 ML: RFQ Based,BHT-UP-MYSTAIR-0007,mystair-gar-400ml-black,In Stock,18,1,piece
+498,Customized Color Bottle,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0008,mystair-customized-color-bottle,In Stock,18,1,piece
+499,DT 500 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,500 ML: RFQ Based,BHT-UP-MYSTAIR-0009,mystair-dt-500-soap-dispenser,In Stock,18,1,piece
+500,DT 1000 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,1000 ML: RFQ Based,BHT-UP-MYSTAIR-0010,mystair-dt-1000-soap-dispenser,In Stock,18,1,piece
+501,DP 350 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0011,mystair-dp-350-soap-dispenser,In Stock,18,1,piece
+502,DP 350 2 IN 1 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0012,mystair-dp-350-2-in-1-soap-dispenser,In Stock,18,1,piece
+503,DP 350 3 IN 1 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0013,mystair-dp-350-3-in-1-soap-dispenser,In Stock,18,1,piece
+504,LS 350 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0014,mystair-ls-350-soap-dispenser,In Stock,18,1,piece
+505,LS 350 2 IN 1 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,350 ML: RFQ Based,BHT-UP-MYSTAIR-0015,mystair-ls-350-2-in-1-soap-dispenser,In Stock,18,1,piece
+506,LS 500 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,500 ML: RFQ Based,BHT-UP-MYSTAIR-0016,mystair-ls-500-soap-dispenser,In Stock,18,1,piece
+507,LS 1000 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,1000 ML: RFQ Based,BHT-UP-MYSTAIR-0017,mystair-ls-1000-soap-dispenser,In Stock,18,1,piece
+508,LS 250 2 IN 1 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,250 ML: RFQ Based,BHT-UP-MYSTAIR-0018,mystair-ls-250-2-in-1-soap-dispenser,In Stock,18,1,piece
+509,FS 1000 Foam Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,1000 ML: RFQ Based,BHT-UP-MYSTAIR-0019,mystair-fs-1000-foam-dispenser,In Stock,18,1,piece
+510,AG-GEL Automatic Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,1000 ML: RFQ Based,BHT-UP-MYSTAIR-0020,mystair-ag-gel-automatic-dispenser,In Stock,18,1,piece
+511,OAG-GEL Automatic Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,1000 ML: RFQ Based,BHT-UP-MYSTAIR-0021,mystair-oag-gel-automatic-dispenser,In Stock,18,1,piece
+512,AGRC-GEL Automatic Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,800 ML: RFQ Based,BHT-UP-MYSTAIR-0022,mystair-agrc-gel-automatic-soap-dispenser,In Stock,18,1,piece
+513,MG-450 Gel Foam Spray Manual,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,450 ML: RFQ Based,BHT-UP-MYSTAIR-0023,mystair-mg-450-gel-foam-spray-manual,In Stock,18,1,piece
+514,MG-1000 Gel Foam Spray Manual,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,1000 ML: RFQ Based,BHT-UP-MYSTAIR-0024,mystair-mg-1000-gel-foam-spray-manual,In Stock,18,1,piece
+515,AGRC-GEL Manual Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,800 ML: RFQ Based,BHT-UP-MYSTAIR-0025,mystair-agrc-gel-manual-soap-dispenser,In Stock,18,1,piece
+516,WF-64 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,500 ML: RFQ Based,BHT-UP-MYSTAIR-0026,mystair-wf-64-soap-dispenser,In Stock,18,1,piece
+517,WF-64 Elbow Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,500 ML: RFQ Based,BHT-UP-MYSTAIR-0027,mystair-wf-64-elbow-soap-dispenser,In Stock,18,1,piece
+518,WF-65 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,1000 ML: RFQ Based,BHT-UP-MYSTAIR-0028,mystair-wf-65-soap-dispenser,In Stock,18,1,piece
+519,DC-800 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,800 ML: RFQ Based,BHT-UP-MYSTAIR-0029,mystair-dc-800-soap-dispenser,In Stock,18,1,piece
+520,TLS 500 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,500 ML: RFQ Based,BHT-UP-MYSTAIR-0030,mystair-tls-500-soap-dispenser,In Stock,18,1,piece
+521,TLS 250 Soap Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,300 ML: RFQ Based,BHT-UP-MYSTAIR-0031,mystair-tls-250-soap-dispenser,In Stock,18,1,piece
+522,MC 300 AB/PP M Fold Towel Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0032,mystair-mc-300-ab-pp-m-fold-towel-dispenser,In Stock,18,1,piece
+523,MJ 450 AB/PP M Fold Towel Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0033,mystair-mj-450-ab-pp-m-fold-towel-dispenser,In Stock,18,1,piece
+524,HBT 500 Folded Toilet Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0034,mystair-hbt-500-folded-toilet-tissue-dispenser,In Stock,18,1,piece
+525,TR MINI 200 Toilet Roll Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,Mini 200: RFQ Based,BHT-UP-MYSTAIR-0035,mystair-tr-mini-200-toilet-roll-tissue-dispenser,In Stock,18,1,piece
+526,JRT 25 AB/PP Jumbo Toilet Roll Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,Jumbo 25: RFQ Based,BHT-UP-MYSTAIR-0036,mystair-jrt-25-ab-pp-jumbo-toilet-roll-tissue-dispenser,In Stock,18,1,piece
+527,TSC 100 Toilet Seat Cover Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0037,mystair-tsc-100-toilet-seat-cover-dispenser,In Stock,18,1,piece
+528,KT Stand Kitchen Roll Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0038,mystair-kt-stand-kitchen-roll-dispenser,In Stock,18,1,piece
+529,PCH 70 Paper Cup Holder,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0039,mystair-pch-70-paper-cup-holder,In Stock,18,1,piece
+530,AL-202 Autocut HRT Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,L277 x W183 x H340: RFQ Based,BHT-UP-MYSTAIR-0040,mystair-al-202-autocut-hrt-dispenser,In Stock,18,1,piece
+531,AL-201 Autocut HRT Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,L277 x W230 x H380: RFQ Based,BHT-UP-MYSTAIR-0041,mystair-al-201-autocut-hrt-dispenser,In Stock,18,1,piece
+532,AL-303 Automatic Sensor HRT Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,L284 x W195 x H290: RFQ Based,BHT-UP-MYSTAIR-0042,mystair-al-303-automatic-sensor-hrt-dispenser,In Stock,18,1,piece
+533,CPT 500 Center Pull Toilet Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,L160 x W210 x H240: RFQ Based,BHT-UP-MYSTAIR-0043,mystair-cpt-500-center-pull-toilet-tissue-dispenser,In Stock,18,1,piece
+534,HD 1800 Automatic Hand Dryer,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0044,mystair-hd-1800-automatic-hand-dryer,In Stock,18,1,piece
+535,MWT 50 Ltrs.,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,50 LTR: RFQ Based,BHT-UP-MYSTAIR-0045,mystair-mwt-50-ltrs,In Stock,18,1,piece
+536,CBT 30 Ltrs. (18+12),Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,30 LTR: RFQ Based,BHT-UP-MYSTAIR-0046,mystair-cbt-30-ltrs-18-12,In Stock,18,1,piece
+537,FBT 50 Ltrs. 25*2 Bucket Trolley,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,50 LTR: RFQ Based,BHT-UP-MYSTAIR-0047,mystair-fbt-50-ltrs-25-2-bucket-trolley,In Stock,18,1,piece
+538,FBT 75 Ltrs. 25*3 Bucket Trolley,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,75 LTR: RFQ Based,BHT-UP-MYSTAIR-0048,mystair-fbt-75-ltrs-25-3-bucket-trolley,In Stock,18,1,piece
+539,TR 10 IN 1,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,2500 Pulls: RFQ Based | 2 Ply: RFQ Based,BHT-UP-MYSTAIR-0049,mystair-tr-10-in-1,In Stock,18,1,piece
+540,Kitchen Towel 4 Ply,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,200 Pulls: RFQ Based,BHT-UP-MYSTAIR-0050,mystair-kitchen-towel-4-ply,In Stock,18,1,piece
+541,TR 4 IN 1,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,1800 Pulls: RFQ Based | 2 Ply: RFQ Based,BHT-UP-MYSTAIR-0051,mystair-tr-4-in-1,In Stock,18,1,piece
+542,Singles 30 x 30 x 1 Ply,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,100 Pulls: RFQ Based,BHT-UP-MYSTAIR-0052,mystair-singles-30-x-30-x-1-ply,In Stock,18,1,piece
+543,Puffs 30 x 30 x 2 Ply,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,50 Pulls: RFQ Based,BHT-UP-MYSTAIR-0053,mystair-puffs-30-x-30-x-2-ply,In Stock,18,1,piece
+544,Dinner 40 x 40 x 2 / 4 Ply,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,50 Pulls: RFQ Based,BHT-UP-MYSTAIR-0054,mystair-dinner-40-x-40-x-2-4-ply,In Stock,18,1,piece
+545,Facial Tissue,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,100 Pulls: RFQ Based | 2 Ply: RFQ Based,BHT-UP-MYSTAIR-0055,mystair-facial-tissue,In Stock,18,1,piece
+546,Pop-up Napkin 2 Ply,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,125 Pulls: RFQ Based,BHT-UP-MYSTAIR-0056,mystair-pop-up-napkin-2-ply,In Stock,18,1,piece
+547,V Fold Towel,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,150 Pulls: RFQ Based | 1 Ply: RFQ Based,BHT-UP-MYSTAIR-0057,mystair-v-fold-towel,In Stock,18,1,piece
+548,M Fold Towel,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,125: RFQ Based | 150 Pulls: RFQ Based | 1 Ply: RFQ Based,BHT-UP-MYSTAIR-0058,mystair-m-fold-towel,In Stock,18,1,piece
+549,Roll Small / Jumbo,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,1: RFQ Based | 2: RFQ Based | 3 Ply: RFQ Based,BHT-UP-MYSTAIR-0059,mystair-roll-small-jumbo,In Stock,18,1,piece
+550,FT 50 Facial Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,50 Pulls: RFQ Based,BHT-UP-MYSTAIR-0060,mystair-ft-50-facial-tissue-dispenser,In Stock,18,1,piece
+551,FT 100 Facial Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,100 Pulls: RFQ Based,BHT-UP-MYSTAIR-0061,mystair-ft-100-facial-tissue-dispenser,In Stock,18,1,piece
+552,FT 200 Facial Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,200 Pulls: RFQ Based,BHT-UP-MYSTAIR-0062,mystair-ft-200-facial-tissue-dispenser,In Stock,18,1,piece
+553,WT 250 Facial Tissue Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,250 Pulls: RFQ Based,BHT-UP-MYSTAIR-0063,mystair-wt-250-facial-tissue-dispenser,In Stock,18,1,piece
+554,WT 125 Popup Napkin Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,125 Pulls: RFQ Based,BHT-UP-MYSTAIR-0064,mystair-wt-125-popup-napkin-dispenser,In Stock,18,1,piece
+555,LF 100 Low Fold Napkin Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0065,mystair-lf-100-low-fold-napkin-dispenser,In Stock,18,1,piece
+556,ABS 125 Popup Napkin Dispenser,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,125 Pulls: RFQ Based,BHT-UP-MYSTAIR-0066,mystair-abs-125-popup-napkin-dispenser,In Stock,18,1,piece
+557,LAB 125 Popup Napkin Lock Case Pack,Paper & Hygiene Consumables,Mystair,RFQ Based,rfq,125 Pulls: RFQ Based,BHT-UP-MYSTAIR-0067,mystair-lab-125-popup-napkin-lock-case-pack,In Stock,18,1,piece
+558,LCD 100 Aerosol Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0068,mystair-lcd-100-aerosol-dispenser,In Stock,18,1,piece
+559,LED 100 Aerosol Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0069,mystair-led-100-aerosol-dispenser,In Stock,18,1,piece
+560,LED 250 Aerosol Dispenser,Dispensers & Washroom Systems,Mystair,RFQ Based,rfq,Standard: RFQ Based,BHT-UP-MYSTAIR-0070,mystair-led-250-aerosol-dispenser,In Stock,18,1,piece

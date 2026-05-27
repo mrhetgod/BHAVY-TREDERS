@@ -1,0 +1,11 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F7F3EA"/>
+  <rect x="60" y="60" width="1080" height="510" rx="48" fill="#111111"/>
+  <rect x="84" y="84" width="1032" height="462" rx="36" stroke="#F4C542" stroke-width="6"/>
+  <text x="120" y="252" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="900">BT</text>
+  <text x="330" y="226" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="900">BHAVY TRADERS</text>
+  <text x="334" y="294" fill="#F4C542" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="800" letter-spacing="3">INDUSTRIAL CLEANING &amp; HYGIENE</text>
+  <text x="334" y="360" fill="#F2EFE8" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700">B2B and B2C supplies for chemicals, hygiene systems, janitorial tools, PPE, paper products, and institutional procurement.</text>
+  <rect x="330" y="415" width="690" height="72" rx="36" fill="#FFFFFF"/>
+  <text x="370" y="463" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800">Cash on Delivery, RFQ, bulk order, and verified catalog support</text>
+</svg>

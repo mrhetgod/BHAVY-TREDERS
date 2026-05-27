@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-05-21T07:08:13.886Z",
+  "totalProducts": 560,
+  "byPriceMode": {
+    "fixed": 234,
+    "rfq": 318,
+    "mixed": 8
+  },
+  "byBrand": {
+    "TASKI": 81,
+    "Schevaran": 1,
+    "Diversey": 12,
+    "Bhavy Traders": 32,
+    "Dettol": 6,
+    "Saraya": 1,
+    "Hygiene Fresh": 1,
+    "Real": 2,
+    "3M": 22,
+    "Unger": 29,
+    "Gala": 67,
+    "Aristo": 8,
+    "Godrej aer": 3,
+    "HIT": 1,
+    "Go Green": 2,
+    "Gebi": 4,
+    "Park Avenue": 2,
+    "KS": 1,
+    "Dabur": 37,
+    "Galileo Associates": 10,
+    "Godrej": 17,
+    "Walker": 7,
+    "Reckitt": 5,
+    "Aspen Clean": 1,
+    "Roots": 52,
+    "Mrinmoyee": 42,
+    "Scotch-Brite": 44,
+    "Mystair": 70
+  },
+  "byCategory": {
+    "Cleaning Machinery & Equipment": 69,
+    "Food Grade Hygiene Chemicals": 6,
+    "Industrial & Commercial Chemicals": 79,
+    "Dispensers & Washroom Systems": 41,
+    "Paper & Hygiene Consumables": 39,
+    "Brushware & Floor Tools": 249,
+    "PPE & Safety Supplies": 1,
+    "Air Care & Pest Control": 30,
+    "Waste Management & Garbage Bags": 10,
+    "Hospitality Amenities & Grooming Kits": 26,
+    "Microfiber, Cloth & Wiping Solutions": 10
+  }
+}

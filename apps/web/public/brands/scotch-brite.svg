@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title">
+  <title id="title">Scotch-Brite logo</title>
+  <circle cx="390" cy="170" r="136" fill="#64bd45"/>
+  <circle cx="390" cy="170" r="94" fill="#f6ed4b"/>
+  <text x="380" y="154" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-size="92" font-weight="900" font-style="italic" letter-spacing="-6" fill="#ed1c24" stroke="#fff" stroke-width="9" paint-order="stroke">Scotch-</text>
+  <text x="396" y="236" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-size="96" font-weight="900" font-style="italic" letter-spacing="-6" fill="#ed1c24" stroke="#fff" stroke-width="9" paint-order="stroke">Brite</text>
+  <text x="613" y="215" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ed1c24">®</text>
+</svg>

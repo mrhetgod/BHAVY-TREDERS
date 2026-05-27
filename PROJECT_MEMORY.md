@@ -1,0 +1,43 @@
+# Project Memory
+
+## Product
+
+Bhavy Traders is a real B2B/B2C industrial cleaning, hygiene and institutional supply platform. The website must favor truthful product/catalog information, GST/RFQ and bulk procurement workflows, reliable admin operations, and practical mobile checkout.
+
+## Architecture
+
+- Web: Next.js 16 App Router and React 19 in `apps/web`.
+- API: NestJS 11 with Prisma in `apps/api`.
+- Database: PostgreSQL through `DATABASE_URL`; production target is Supabase PostgreSQL.
+- Deployment target: Netlify frontend free subdomain, Render API, Supabase Storage for large catalog documents.
+- Browser-to-API traffic uses the same-origin Next proxy `/api/v1/*` and server-only `API_INTERNAL_URL`.
+
+## Business Rules
+
+- Launch payment is Cash on Delivery only until a real verified payment integration exists.
+- Priced normal orders are recalculated and stock-validated by the server; normal order stock is decremented transactionally and restored once on cancellation.
+- RFQ products do not enter priced checkout. Bulk orders are inquiries and do not decrement normal stock.
+- Contact, support, RFQ, bulk, notify-me and successfully stored orders create notification logs in the same transaction as the record; delivery failure never loses the business request and receives bounded retry.
+- Users can update mobile and addresses, including inline checkout address creation and same-as-billing selection, but identity/email/role/order totals remain protected fields.
+
+## Security Decisions
+
+- Verified email OTP is required for new registration; passwords and OTPs are hashed.
+- Protected writes use server-side authentication/ownership checks and production origin validation.
+- Official Brevo HTTPS email and Meta WhatsApp Cloud API only; no unofficial WhatsApp automation.
+- Official Cloudflare Turnstile is implemented for public writes and guest checkout when enabled.
+- Production proxy outages return `503`; local fake-order/lead persistence is not allowed.
+
+## Data Compatibility
+
+Migration `0006_communication_profile_system` marks existing active users as verified and creates default saved addresses only for legacy records containing a complete postal address and phone. Incomplete legacy profiles add a saved address through Profile.
+
+## Launch Bootstrap
+
+- Production catalog setup uses `npm --prefix apps/api run prisma:bootstrap-catalog`; it is idempotent, creates/updates catalog master data, creates missing initial inventory rows, and does not create demo users/orders.
+- First admin setup uses `npm --prefix apps/api run prisma:bootstrap-admin` with manually supplied `ADMIN_BOOTSTRAP_*` variables; remove those variables after use.
+- Catalog PDF links resolve through `NEXT_PUBLIC_CATALOG_ASSET_BASE_URL` on the web side or `CATALOG_ASSET_BASE_URL` for API/bootstrap scripts. Local `/catalogs/*` remains the dev fallback until Supabase Storage files are uploaded.
+- Vercel commercial deployment is allowed only on Pro/Enterprise. The currently authenticated Vercel scope `patelvipulbhai97-7062's projects` is Hobby, so use Netlify free-subdomain path or upgrade/provide a paid Vercel team before deploying there.
+- Netlify project is reserved and linked as `bhavya-traders`; live frontend URL will be `https://bhavya-traders.netlify.app` after a successful production deploy. Netlify admin is `https://app.netlify.com/projects/bhavya-traders`.
+- Do not deploy the Netlify frontend until `API_INTERNAL_URL`, Turnstile site key, and catalog asset base URL are set. The current local `.env` uses localhost database/app URLs and is not suitable for production.
+- GitHub upload must exclude `apps/web/public/catalogs/*.pdf`; one tracked PDF is over 100 MB and GitHub rejects it. Clean upload snapshot exists at `C:\Users\patel\AppData\Local\Temp\bhavy-traders-github-upload-20260526161947` until it is pushed to a private GitHub repo.

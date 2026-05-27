@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260" role="img" aria-labelledby="title">
+  <title id="title">Mrinmoyee logo</title>
+  <defs>
+    <linearGradient id="leaf" x1="480" x2="616" y1="46" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffb12d"/>
+      <stop offset="1" stop-color="#0b6937"/>
+    </linearGradient>
+  </defs>
+  <text x="404" y="166" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="116" font-weight="700" letter-spacing="-4" fill="#073b20">Mrinm</text>
+  <text x="653" y="166" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="116" font-weight="700" letter-spacing="-4" fill="#073b20">yee</text>
+  <path d="M510 52c72 28 92 80 54 153-49-43-69-91-54-153Z" fill="url(#leaf)"/>
+  <path d="M562 98c45-16 75-12 101 14-45 30-77 30-101-14Z" fill="#7aa32c"/>
+  <path d="M535 198c17 22 17 42 0 61-16-19-16-39 0-61Z" fill="#0b6937"/>
+</svg>

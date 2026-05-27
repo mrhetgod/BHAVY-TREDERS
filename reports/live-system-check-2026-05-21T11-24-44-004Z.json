@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "apiBaseUrl": "http://localhost:4000/api/v1",
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "name": "API health and database connection",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.132Z",
+      "response": {
+        "status": "ok",
+        "service": "bhavy-traders-api",
+        "timestamp": "2026-05-21T11:24:44.122Z",
+        "database": "up"
+      }
+    },
+    {
+      "name": "Public overview counts",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.165Z",
+      "counts": {
+        "categoryCount": 11,
+        "productCount": 560,
+        "leadCount": 1,
+        "brandCount": 28
+      }
+    },
+    {
+      "name": "Public categories API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.176Z",
+      "count": 11,
+      "first": "Air Care & Pest Control"
+    },
+    {
+      "name": "Public brands API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.189Z",
+      "count": 28,
+      "first": "3M"
+    },
+    {
+      "name": "Public products API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.338Z",
+      "count": 560,
+      "sampleSlug": "taski-ergodisc-floor-polisher"
+    },
+    {
+      "name": "TASKI Ergodisc Floor Polisher",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.351Z",
+      "slug": "taski-ergodisc-floor-polisher"
+    },
+    {
+      "name": "Public lead creation",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.395Z",
+      "leadId": "cmpfelm8y0001nt2sb3hfhmae"
+    },
+    {
+      "name": "Guest checkout order creation",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.418Z",
+      "orderNumber": "ORD-2026-00002",
+      "orderId": "cmpfelm9j0004nt2ssmhaj03j"
+    },
+    {
+      "name": "Customer registration/login API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.554Z",
+      "email": "live-customer-1779362684418@example.com",
+      "role": "REGISTERED_CUSTOMER"
+    },
+    {
+      "name": "Customer account/profile API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.562Z",
+      "email": "live-customer-1779362684418@example.com",
+      "role": "REGISTERED_CUSTOMER"
+    },
+    {
+      "name": "Customer cart add/get API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.578Z",
+      "cartItems": 1,
+      "firstVariant": "1 UNIT"
+    },
+    {
+      "name": "Admin login API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.695Z",
+      "role": "ADMIN",
+      "email": "admin@bhavytraders.in"
+    },
+    {
+      "name": "Admin dashboard API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.720Z",
+      "dashboard": {
+        "orderCount": 2,
+        "quoteCount": 1,
+        "customerCount": 2,
+        "dealerCount": 1,
+        "productCount": 560,
+        "leadCount": 2,
+        "lowStockCount": 92,
+        "revenue": 91544
+      }
+    },
+    {
+      "name": "Admin orders API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.736Z",
+      "orders": 2,
+      "firstOrder": "ORD-2026-00002"
+    },
+    {
+      "name": "Admin invoices API",
+      "status": "pass",
+      "at": "2026-05-21T11:24:44.744Z",
+      "invoices": 2,
+      "firstInvoice": "2026-27/SB0002"
+    }
+  ]
+}

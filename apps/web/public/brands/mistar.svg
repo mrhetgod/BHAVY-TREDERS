@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" role="img" aria-labelledby="title">
+  <title id="title">Mistar logo</title>
+  <text x="300" y="128" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="80" font-style="italic" font-weight="900" letter-spacing="-5" fill="#00538f">MI</text>
+  <text x="444" y="128" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="80" font-style="italic" font-weight="900" letter-spacing="-5" fill="#a7dc1c">STAR</text>
+  <path d="M612 29c52 14 83 48 88 101-41-3-83-34-88-101Z" fill="#a7dc1c"/>
+  <path d="M620 114c45-3 76 14 92 51-38 8-72-8-92-51Z" fill="#00538f"/>
+</svg>

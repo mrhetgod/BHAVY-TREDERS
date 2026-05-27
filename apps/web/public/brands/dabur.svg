@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="170" viewBox="0 0 420 170" role="img" aria-labelledby="title">
+  <title id="title">Dabur</title>
+  <rect width="420" height="170" rx="22" fill="#ffffff"/>
+  <path d="M210 24c26 12 52 33 57 62-26-14-55-12-78 4 2-30 9-51 21-66Z" fill="#3f8f37"/>
+  <path d="M205 43c-12 21-16 48-12 77 25-20 58-25 91-9-10-40-39-61-79-68Z" fill="#79bd44" opacity=".55"/>
+  <path d="M203 93c-18 5-34 17-45 35 30-4 60-2 91 7-12-23-27-36-46-42Z" fill="#f28c28"/>
+  <text x="210" y="126" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#126233">Dabur</text>
+</svg>

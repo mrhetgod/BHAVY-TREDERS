@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f6f4;
+  --foreground: #171717;
+  --surface: #ffffff;
+  --surface-strong: #070707;
+  --surface-soft: #f3f1ea;
+  --primary: #0a0a0a;
+  --primary-deep: #050505;
+  --accent: #f7b900;
+  --accent-strong: #d99b00;
+  --muted: #66615a;
+  --border: rgba(15, 15, 15, 0.11);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.08);
+  --font-body: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Bahnschrift", "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f6f6f4;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(247, 185, 0, 0.32);
+}
+
+.surface-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.noise-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.section-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.section-frame::before {
+  display: none;
+}
+
+.table-panel {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.brand-scrollbar::-webkit-scrollbar,
+.catalog-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.brand-scrollbar::-webkit-scrollbar-thumb,
+.catalog-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.chart-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}

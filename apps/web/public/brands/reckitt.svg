@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="title">
+  <title id="title">Reckitt logo</title>
+  <defs>
+    <linearGradient id="reckittGradient" x1="172" x2="570" y1="95" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff0083"/>
+      <stop offset="1" stop-color="#ff4b37"/>
+    </linearGradient>
+  </defs>
+  <path d="M376 58c85 0 154 69 154 154S461 366 376 366 222 297 222 212 291 58 376 58Zm0 47c-59 0-107 48-107 107s48 107 107 107 107-48 107-107-48-107-107-107Z" transform="translate(0 -34)" fill="url(#reckittGradient)"/>
+  <path d="M384 128c46 0 80 29 80 70 0 37-24 64-66 74l54 48-49 37-80-76c-24-23-33-42-28-68 7-52 43-85 89-85Zm-3 54c-20 0-35 12-38 31-3 15 2 24 17 36l21 17 29-22c17-13 24-26 20-39-5-16-23-23-49-23Z" transform="translate(0 -34)" fill="url(#reckittGradient)"/>
+  <text x="380" y="323" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="86" font-weight="900" letter-spacing="-4" fill="#f5077f">reckitt</text>
+</svg>

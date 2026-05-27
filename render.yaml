@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: bhavy-traders-api
+    runtime: node
+    plan: free
+    rootDir: apps/api
+    buildCommand: npm ci && npm run prisma:generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run start:prod
+    healthCheckPath: /api/v1/public/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: ENABLE_HSTS
+        value: "true"
+      - key: ENABLE_SWAGGER
+        value: "false"
+      - key: API_BODY_LIMIT
+        value: 1mb
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: THROTTLE_TTL_MS
+        value: "60000"
+      - key: THROTTLE_LIMIT
+        value: "100"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL
+        value: 7d
+      - key: APP_ORIGIN
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CATALOG_ASSET_BASE_URL
+        sync: false
+      - key: PUBLIC_FORM_PROTECTION_REQUIRED
+        value: "true"
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: brevo
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_FROM_NAME
+        value: Bhavy Traders
+      - key: ADMIN_NOTIFICATION_EMAIL
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: NOTIFICATION_RETRY_INTERVAL_MS
+        value: "300000"
+      - key: NOTIFICATION_MAX_ATTEMPTS
+        value: "3"
+      - key: OTP_EXPIRY_MINUTES
+        value: "10"
+      - key: OTP_MAX_ATTEMPTS
+        value: "5"
+      - key: OTP_RESEND_COOLDOWN_SECONDS
+        value: "60"
+      - key: OTP_MAX_RESENDS
+        value: "5"

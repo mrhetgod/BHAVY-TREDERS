@@ -1,0 +1,28 @@
+{
+  "name": "bhavy-traders-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "npm --prefix apps/api run start:dev",
+    "build": "npm run build:api && npm run build:web",
+    "build:web": "npm --prefix apps/web run build",
+    "build:api": "npm --prefix apps/api run build",
+    "start:web": "npm --prefix apps/web run start",
+    "start:api": "npm --prefix apps/api run start:prod",
+    "lint": "npm run lint:api && npm run lint:web",
+    "lint:web": "npm --prefix apps/web run lint",
+    "lint:api": "npm --prefix apps/api run lint",
+    "test": "npm run test:api && npm run test:api:e2e && npm run test:web:e2e",
+    "test:api": "npm --prefix apps/api test -- --runInBand",
+    "test:api:e2e": "npm --prefix apps/api run test:e2e -- --runInBand",
+    "test:web:e2e": "npm --prefix apps/web run test:e2e",
+    "prisma:generate": "npm --prefix apps/api run prisma:generate",
+    "prisma:migrate": "npm --prefix apps/api run prisma:migrate",
+    "prisma:seed": "npm --prefix apps/api run prisma:seed",
+    "prisma:bootstrap-catalog": "npm --prefix apps/api run prisma:bootstrap-catalog",
+    "prisma:bootstrap-admin": "npm --prefix apps/api run prisma:bootstrap-admin",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  }
+}

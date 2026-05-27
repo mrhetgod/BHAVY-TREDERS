@@ -1,0 +1,25 @@
+node_modules
+dist
+.next
+.turbo
+.DS_Store
+coverage
+*.log
+.analysis
+.env
+.env.local
+.env.production
+apps/web/public/asset-lab
+apps/web/playwright-report
+apps/web/test-results
+apps/web/.next
+apps/web/node_modules
+apps/api/node_modules
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+apps/api/dist
+apps/web/public/catalogs/*.pdf
+
+# Local Netlify folder
+.netlify
+.vercel
