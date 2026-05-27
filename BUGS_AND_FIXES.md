@@ -29,11 +29,13 @@
 | FAQ and Return Policy pages could not submit admin-visible requests | Added support request forms with preserved `sourcePage` context |
 | Admin Requests did not show all customer request types together | Requests now aggregates leads, bulk orders, notify-me requests, and delivery status |
 | Proxy POST smoke requests could fail when clients sent `Expect` | The Next API proxy now strips `Expect` before forwarding upstream |
+| Quote-to-order conversion assigned raw Prisma JSON to checkout line items | Quote JSON is now validated and normalized before trusted quote checkout continues |
+| API could not be deployed as a separate Vercel backend project | Added a Vercel API function entry and shared Nest bootstrap config for `apps/api` |
 
 ## Deployment-Dependent Items
 
 - Provider credentials are required to test real Brevo Email, Meta WhatsApp, Turnstile and Supabase behavior.
-- Netlify project and public subdomain are reserved, but live deployment is intentionally held until Render/Supabase/Turnstile/catalog credentials are configured.
+- Frontend deployment exists, but live write flows remain held until API hosting, Supabase, Turnstile and catalog credentials are configured.
 - GitHub upload is blocked until account device login is completed. Oversized catalog PDFs are excluded from the prepared upload snapshot because GitHub rejects files over 100 MB.
 - Incomplete legacy customer addresses cannot be safely auto-filled and must be completed once in Profile.
 - Card/UPI payment remains intentionally unavailable until a real verified gateway workflow is built.

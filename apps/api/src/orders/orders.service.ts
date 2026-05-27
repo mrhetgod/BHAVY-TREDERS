@@ -92,6 +92,64 @@ type NormalizedLineItem = {
 
 type OrderLineItemInput = CreateOrderDto['lineItems'][number];
 
+function asOptionalString(value: unknown) {
+  return typeof value === 'string' && value.trim().length > 0
+    ? value
+    : undefined;
+}
+
+function quoteLineItemsToOrderInput(
+  value: Prisma.JsonValue | null,
+): OrderLineItemInput[] {
+  if (!Array.isArray(value)) {
+    throw new BadRequestException(
+      'This quotation does not contain checkout line items.',
+    );
+  }
+
+  return value.map((lineItem) => {
+    if (
+      typeof lineItem !== 'object' ||
+      lineItem === null ||
+      Array.isArray(lineItem)
+    ) {
+      throw new BadRequestException('Quotation line item data is invalid.');
+    }
+
+    const record = lineItem as Record<string, unknown>;
+    const description = asOptionalString(record.description);
+    if (!description) {
+      throw new BadRequestException(
+        'Quotation line item description is invalid.',
+      );
+    }
+
+    return {
+      productId: asOptionalString(record.productId),
+      variantId: asOptionalString(record.variantId),
+      variantLabel: asOptionalString(record.variantLabel),
+      fragrance: asOptionalString(record.fragrance),
+      size: asOptionalString(record.size),
+      packLabel: asOptionalString(record.packLabel),
+      productImage: asOptionalString(record.productImage),
+      sku: asOptionalString(record.sku),
+      description,
+      hsnCode: asOptionalString(record.hsnCode),
+      unit: asOptionalString(record.unit),
+      quantity: Number(record.quantity),
+      unitPrice: Number(record.unitPrice),
+      gstRate:
+        record.gstRate === undefined || record.gstRate === null
+          ? undefined
+          : Number(record.gstRate),
+      discountPercent:
+        record.discountPercent === undefined || record.discountPercent === null
+          ? undefined
+          : Number(record.discountPercent),
+    };
+  });
+}
+
 function buildInvoiceAddress(
   dto: CreateOrderDto,
   user: {
@@ -310,7 +368,7 @@ export class OrdersService {
         );
       }
 
-      lineItems = quote.lineItems as unknown as CreateOrderDto['lineItems'];
+      lineItems = quoteLineItemsToOrderInput(quote.lineItems);
     }
 
     const orderNumber = await this.generateOrderNumber();

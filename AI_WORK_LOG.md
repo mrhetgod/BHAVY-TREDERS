@@ -89,3 +89,11 @@
 - Hardened the Next API proxy by stripping the `Expect` request header before forwarding POST requests.
 - Verified no missing referenced product/category/brand image paths.
 - Verified public support and bulk submissions save through the Next proxy and appear in authenticated admin endpoints.
+
+## 2026-05-27 - Supabase/Vercel API Deployment Preparation
+
+- Added a Vercel-compatible NestJS API function entry under `apps/api/api/index.ts`.
+- Extracted shared API bootstrap configuration so normal Node hosting and Vercel function hosting use the same CORS, validation, security headers, versioning, and Swagger settings.
+- Added `apps/api/vercel.json` for a separate API deployment project rooted at `apps/api`.
+- Fixed quote-to-order checkout conversion so persisted quote JSON must be a valid line-item array before trusted checkout totals are calculated.
+- Confirmed the currently controllable Chrome profile is not logged in to Supabase/GitHub; production Supabase `DATABASE_URL` still requires user login on that tab or manual secure entry into the backend host.
