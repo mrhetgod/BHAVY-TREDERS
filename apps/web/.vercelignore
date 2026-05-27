@@ -1,9 +1,9 @@
 # Large downloadable catalogs are served from Supabase Storage in production.
 # Upload apps/web/public/catalogs/*.pdf to the configured public bucket instead.
-public/catalogs/*.pdf
+/public/catalogs/*.pdf
 
 # Local reports and test artifacts should not be uploaded by Vercel CLI deploys.
-test-results
-playwright-report
-reports
-coverage
+/test-results
+/playwright-report
+/reports
+/coverage
