@@ -31,11 +31,14 @@
 | Proxy POST smoke requests could fail when clients sent `Expect` | The Next API proxy now strips `Expect` before forwarding upstream |
 | Quote-to-order conversion assigned raw Prisma JSON to checkout line items | Quote JSON is now validated and normalized before trusted quote checkout continues |
 | API could not be deployed as a separate Vercel backend project | Added a Vercel API function entry and shared Nest bootstrap config for `apps/api` |
+| Vercel API build omitted Nest CLI dev dependencies because `NODE_ENV=production` was set during install | API project install command now uses `npm ci --include=dev` |
+| Prisma migrations could not reach Supabase direct database host from this IPv4-only environment | Used Supabase session pooler for `DIRECT_URL` while keeping transaction pooler for serverless runtime |
+| Production catalog bootstrap hung with one inventory row missing after a duplicate long-running process | Stopped the duplicate/hung bootstrap process, repaired the missing inventory row, and verified every product has inventory |
 
 ## Deployment-Dependent Items
 
-- Provider credentials are required to test real Brevo Email, Meta WhatsApp, Turnstile and Supabase behavior.
-- Frontend deployment exists, but live write flows remain held until API hosting, Supabase, Turnstile and catalog credentials are configured.
+- Provider credentials are required to test real Brevo Email, Meta WhatsApp, and Turnstile behavior.
+- Live API/Supabase are connected, but public write flows remain held until Cloudflare Turnstile site/secret keys are configured.
 - GitHub upload is blocked until account device login is completed. Oversized catalog PDFs are excluded from the prepared upload snapshot because GitHub rejects files over 100 MB.
 - Incomplete legacy customer addresses cannot be safely auto-filled and must be completed once in Profile.
 - Card/UPI payment remains intentionally unavailable until a real verified gateway workflow is built.

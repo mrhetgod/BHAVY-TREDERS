@@ -98,3 +98,14 @@
 - Fixed quote-to-order checkout conversion so persisted quote JSON must be a valid line-item array before trusted checkout totals are calculated.
 - Added Prisma `DIRECT_URL` support for Supabase migration/admin workflows while keeping `DATABASE_URL` for runtime connections.
 - Confirmed the currently controllable Chrome profile is not logged in to Supabase/GitHub; production Supabase `DATABASE_URL` still requires user login on that tab or manual secure entry into the backend host.
+
+## 2026-05-29 - Live Supabase And Vercel API Connection
+
+- Rotated the Supabase database password from the authenticated dashboard because the connection strings only exposed a password placeholder.
+- Added production `DATABASE_URL` and `DIRECT_URL` to the Vercel API project without printing secret values.
+- Applied all Prisma migrations to Supabase using the IPv4-compatible session pooler after the direct IPv6 host was unreachable from Windows.
+- Bootstrapped production catalog/master data, repaired one hung bootstrap inventory row, and verified product/inventory counts match.
+- Redeployed `bhavy-treders-api` and `bhavy-treders`, then verified direct API health, same-origin proxy health, public product data, homepage, and admin page.
+- Bootstrapped `patelvipulbhai97@gmail.com` as `SUPER_ADMIN`; temporary password was copied to the local Windows clipboard for first login and rotation.
+- Confirmed admin login and authenticated admin leads API access work through the live web proxy.
+- Confirmed public lead submission fails closed with Turnstile `503` because real Cloudflare Turnstile keys are still not configured.
