@@ -20,6 +20,7 @@
 - [x] Browser smoke verified product image frames load, FAQ/returns forms render, and admin Requests shows lead, bulk, notify-me, and delivery sections after admin login.
 - [x] API lint and production build passed after adding Vercel API entry support.
 - [x] Focused order service tests passed after quote line-item validation fix.
+- [x] Prisma generate and API build passed after adding Supabase `DIRECT_URL` support.
 
 Production database migration execution and real provider delivery remain post-deployment validation steps because production credentials were not supplied.
 

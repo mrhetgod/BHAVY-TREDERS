@@ -96,4 +96,5 @@
 - Extracted shared API bootstrap configuration so normal Node hosting and Vercel function hosting use the same CORS, validation, security headers, versioning, and Swagger settings.
 - Added `apps/api/vercel.json` for a separate API deployment project rooted at `apps/api`.
 - Fixed quote-to-order checkout conversion so persisted quote JSON must be a valid line-item array before trusted checkout totals are calculated.
+- Added Prisma `DIRECT_URL` support for Supabase migration/admin workflows while keeping `DATABASE_URL` for runtime connections.
 - Confirmed the currently controllable Chrome profile is not logged in to Supabase/GitHub; production Supabase `DATABASE_URL` still requires user login on that tab or manual secure entry into the backend host.

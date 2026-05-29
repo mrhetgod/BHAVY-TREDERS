@@ -53,4 +53,4 @@ Migration `0006_communication_profile_system` marks existing active users as ver
 
 - `apps/api` now has a Vercel function entry at `api/index.ts` and its own `vercel.json`; deploy it as a separate backend project, not inside the `apps/web` frontend project.
 - The web project should keep `NEXT_PUBLIC_API_URL=/api/v1` and set server-only `API_INTERNAL_URL` to the deployed API base URL plus `/api/v1`.
-- The API project needs Supabase PostgreSQL `DATABASE_URL`, JWT secrets, `APP_ORIGIN=https://bhavy-treders.vercel.app`, `CORS_ORIGINS=https://bhavy-treders.vercel.app`, secure cookies, throttling, and Turnstile/notification envs before live writes are production-ready.
+- The API project needs Supabase PostgreSQL `DATABASE_URL` for runtime and `DIRECT_URL` for Prisma migrations/admin tooling, JWT secrets, `APP_ORIGIN=https://bhavy-treders.vercel.app`, `CORS_ORIGINS=https://bhavy-treders.vercel.app`, secure cookies, throttling, and Turnstile/notification envs before live writes are production-ready.
