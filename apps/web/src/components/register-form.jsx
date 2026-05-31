@@ -43,10 +43,27 @@ const schema = z.object({
   confirmPassword: z.string().min(8, "Confirm your password."),
   billingAddress: addressSchema,
   sameAsBilling: z.boolean(),
-  shippingAddress: addressSchema
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords do not match.",
-  path: ["confirmPassword"]
+  shippingAddress: z.any().optional()
+}).superRefine((data, context) => {
+  if (data.password !== data.confirmPassword) {
+    context.addIssue({
+      code: "custom",
+      message: "Passwords do not match.",
+      path: ["confirmPassword"]
+    });
+  }
+
+  if (!data.sameAsBilling) {
+    const shippingAddress = addressSchema.safeParse(data.shippingAddress);
+    if (!shippingAddress.success) {
+      shippingAddress.error.issues.forEach((issue) => {
+        context.addIssue({
+          ...issue,
+          path: ["shippingAddress", ...issue.path]
+        });
+      });
+    }
+  }
 });
 
 function RegisterForm() {

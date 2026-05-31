@@ -121,5 +121,6 @@
 ## 2026-05-31 - Registration Failure Visibility
 
 - Found production registration could not reach the OTP step because the API project had no configured OTP email provider (`EMAIL_PROVIDER`, `EMAIL_FROM`, `BREVO_API_KEY` or SMTP credentials).
+- Found the register form also validated hidden shipping-address fields while "same as billing" was checked, preventing submit before the API call.
 - Added API email-delivery preflight before creating a pending registration challenge, so failed email configuration does not create unusable OTP records.
 - Added persistent inline register/login errors and request timeouts so auth forms no longer appear frozen when Turnstile, API, or OTP email delivery fails.

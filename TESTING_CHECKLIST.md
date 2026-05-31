@@ -26,6 +26,8 @@
 - [x] Production auth risk checker added and confirmed it fails local placeholder configuration without printing secret values.
 - [x] API lint, API unit tests, API build, web lint, web build, diff whitespace check, and built route smoke passed after admin-only order/bulk/RFQ/inquiry routing changes.
 - [x] Register/login forms now show persistent inline failures and time out stalled auth requests instead of relying only on temporary toast messages.
+- [x] Register same-as-billing flow no longer validates hidden shipping-address fields before submit.
+- [x] Local built browser fill-submit verified same-as-billing registration reaches the visible Turnstile/security error instead of hidden shipping validation.
 
 Production database migration execution and real provider delivery remain post-deployment validation steps because production credentials were not supplied.
 
