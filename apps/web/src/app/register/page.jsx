@@ -13,7 +13,7 @@ function RegisterPage() {
       <PageHero
         eyebrow="Customer Registration"
         title="Create an account with invoice-ready billing details."
-        description="Save company, GST, PAN, phone, billing address, and delivery details before checkout so generated invoices do not carry blank customer fields."
+        description="Save company, GST, PAN, phone, billing address, and delivery details, then copy your one-time security passkey for future login and recovery."
         ctaLabel="Already Registered? Login"
         ctaHref="/login"
       />

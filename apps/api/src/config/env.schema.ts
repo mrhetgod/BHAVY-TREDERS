@@ -59,15 +59,6 @@ export const envSchema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASSWORD: z.string().optional(),
   MAIL_FROM: z.string().optional(),
-  OTP_EXPIRY_MINUTES: z.coerce.number().int().min(5).max(30).default(10),
-  OTP_MAX_ATTEMPTS: z.coerce.number().int().min(3).max(10).default(5),
-  OTP_RESEND_COOLDOWN_SECONDS: z.coerce
-    .number()
-    .int()
-    .min(30)
-    .max(600)
-    .default(60),
-  OTP_MAX_RESENDS: z.coerce.number().int().min(1).max(10).default(5),
   WHATSAPP_ACCESS_TOKEN: z.string().optional(),
   WHATSAPP_PHONE_NUMBER_ID: z.string().optional(),
   ADMIN_WHATSAPP_NUMBER: z.string().optional(),

@@ -26,7 +26,7 @@ This platform is intended for real Bhavy Traders operations: public catalog disc
 ### Authentication
 
 - Validate login success, invalid-password rejection, inactive-account rejection, refresh-token rotation, logout invalidation, and concurrent-session handling.
-- Add future OTP and forgot-password flows to the release gate once implemented.
+- Keep passkey registration/login and forgot-password flows in the release gate.
 - Confirm brute-force throttling on login and refresh endpoints.
 
 ### Customer Workflows

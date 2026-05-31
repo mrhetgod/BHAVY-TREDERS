@@ -22,9 +22,8 @@ Bhavy Traders is a real B2B/B2C industrial cleaning, hygiene and institutional s
 
 ## Security Decisions
 
-- Verified email OTP is required for new registration; passwords and OTPs are hashed.
-- Production registration cannot complete unless OTP email delivery is configured (`EMAIL_PROVIDER`, `EMAIL_FROM`, and `BREVO_API_KEY` or SMTP credentials). Business order/RFQ/inquiry email sending is separate and remains disabled by default.
-- Customer accounts now have a custom generated security passkey. The raw passkey is shown only once after OTP verification or first legacy passkey setup; only a bcrypt hash is stored.
+- New customer registration does not use email or mobile OTP. After Turnstile and server validation, the API creates the account, starts the secure cookie session, and returns a one-time passkey.
+- Customer accounts have a custom generated security passkey. The raw passkey is shown only once after registration or first legacy passkey setup; only a bcrypt hash is stored.
 - Login checks registered email, mobile number, password, passkey when a passkey exists, active account status, lockout state, and email verification. Error messages stay generic.
 - User forgot-password does not use OTP and is customer-role-only. It requires email, mobile, saved passkey, and a strong new password; admin/staff password recovery is blocked from this route.
 - Lost passkeys are not recoverable. Customers submit a passkey reset request and admins approve/reject it from `/admin/security`; approval generates a new one-time passkey and invalidates the old one.

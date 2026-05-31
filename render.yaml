@@ -58,11 +58,3 @@ services:
         value: "300000"
       - key: NOTIFICATION_MAX_ATTEMPTS
         value: "3"
-      - key: OTP_EXPIRY_MINUTES
-        value: "10"
-      - key: OTP_MAX_ATTEMPTS
-        value: "5"
-      - key: OTP_RESEND_COOLDOWN_SECONDS
-        value: "60"
-      - key: OTP_MAX_RESENDS
-        value: "5"

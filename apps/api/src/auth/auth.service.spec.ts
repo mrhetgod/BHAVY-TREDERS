@@ -6,8 +6,21 @@ import { Role } from '@prisma/client';
 import { AuthService } from './auth.service';
 import { hashPasskey } from './passkey.util';
 
+type UserCreateCall = {
+  data: {
+    email: string;
+    phone: string;
+    emailVerifiedAt: Date;
+    passwordHash: string;
+    passkeyHash: string;
+    addresses: { create: unknown[] };
+    [key: string]: unknown;
+  };
+};
+
 describe('AuthService', () => {
   const prisma = {
+    $transaction: jest.fn(),
     user: {
       findUnique: jest.fn(),
       findFirst: jest.fn(),
@@ -44,24 +57,14 @@ describe('AuthService', () => {
       return values[key];
     }),
   } as unknown as ConfigService;
-  const notifications = {
-    ensureEmailDeliveryConfigured: jest.fn(),
-    sendOtpEmail: jest.fn(),
-  };
 
-  const service = new AuthService(
-    prisma as never,
-    jwtService,
-    configService,
-    notifications as never,
-  );
+  const service = new AuthService(prisma as never, jwtService, configService);
 
   beforeEach(() => {
     jest.clearAllMocks();
-    notifications.ensureEmailDeliveryConfigured.mockReset();
-    notifications.ensureEmailDeliveryConfigured.mockReturnValue(undefined);
-    notifications.sendOtpEmail.mockReset();
-    notifications.sendOtpEmail.mockResolvedValue(undefined);
+    prisma.$transaction.mockImplementation(
+      (callback: (tx: typeof prisma) => unknown): unknown => callback(prisma),
+    );
   });
 
   it('issues access and refresh tokens for a valid passkey login', async () => {
@@ -177,11 +180,21 @@ describe('AuthService', () => {
     ).rejects.toThrow('Invalid login details');
   });
 
-  it('stores an OTP challenge and does not issue a session before verification', async () => {
+  it('creates a customer immediately and returns a one-time passkey', async () => {
     prisma.user.findUnique.mockResolvedValue(null);
     prisma.user.findFirst.mockResolvedValue(null);
-    prisma.emailVerificationChallenge.upsert.mockResolvedValue({ id: 'otp-1' });
-    notifications.sendOtpEmail.mockResolvedValue(undefined);
+    prisma.user.create.mockImplementation(({ data }: UserCreateCall) => ({
+      id: 'buyer-1',
+      refreshTokenHash: null,
+      isActive: true,
+      accountStatus: 'ACTIVE',
+      ...data,
+    }));
+    prisma.user.update.mockResolvedValue(undefined);
+    prisma.securityLog.create.mockResolvedValue(undefined);
+    (jwtService.signAsync as jest.Mock)
+      .mockResolvedValueOnce('access-token')
+      .mockResolvedValueOnce('refresh-token');
 
     const response = await service.register({
       email: 'buyer@example.com',
@@ -202,19 +215,42 @@ describe('AuthService', () => {
       },
     });
 
-    expect(response.verificationRequired).toBe(true);
-    expect(prisma.emailVerificationChallenge.upsert).toHaveBeenCalled();
-    expect(notifications.sendOtpEmail).toHaveBeenCalled();
-    expect(prisma.user.create).not.toHaveBeenCalled();
+    expect(response.accessToken).toBe('access-token');
+    expect(response.refreshToken).toBe('refresh-token');
+    expect(response.passkey).toMatch(
+      /^BT-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/,
+    );
+    expect(response.showPasskeyOnce).toBe(true);
+    expect(response.user.passkey.active).toBe(true);
+    expect(prisma.emailVerificationChallenge.upsert).not.toHaveBeenCalled();
+    const createCalls = prisma.user.create.mock.calls as Array<
+      [UserCreateCall]
+    >;
+    const createdData = createCalls[0]?.[0].data;
+    expect(createdData).toBeDefined();
+    if (!createdData) {
+      throw new Error('Expected user create data.');
+    }
+    expect(createdData.email).toBe('buyer@example.com');
+    expect(createdData.phone).toBe('9999999999');
+    expect(createdData.emailVerifiedAt).toBeInstanceOf(Date);
+    expect(createdData.passwordHash).not.toBe('Password@123');
+    expect(createdData.passkeyHash).not.toBe(response.passkey);
+    expect(typeof createdData.passkeyHash).toBe('string');
+    expect(createdData.addresses.create).toHaveLength(2);
+    const securityLogCalls = prisma.securityLog.create.mock.calls as Array<
+      [{ data: { eventType: string; metadata?: unknown } }]
+    >;
+    expect(securityLogCalls[0]?.[0].data.eventType).toBe(
+      'REGISTRATION_COMPLETED',
+    );
+    expect(securityLogCalls[0]?.[0].data.metadata).toEqual({
+      passkeyShownOnce: true,
+    });
   });
 
-  it('does not create a pending registration challenge when OTP email is unavailable', async () => {
-    prisma.user.findUnique.mockResolvedValue(null);
-    prisma.user.findFirst.mockResolvedValue(null);
-    notifications.ensureEmailDeliveryConfigured.mockImplementation(() => {
-      throw new Error('Email verification is not available right now.');
-    });
-
+  it('blocks duplicate registration before creating a customer', async () => {
+    prisma.user.findUnique.mockResolvedValue({ id: 'existing-user' });
     await expect(
       service.register({
         email: 'buyer@example.com',
@@ -234,9 +270,9 @@ describe('AuthService', () => {
           country: 'India',
         },
       }),
-    ).rejects.toThrow('Email verification is not available right now.');
+    ).rejects.toThrow('A customer account already exists.');
     expect(prisma.emailVerificationChallenge.upsert).not.toHaveBeenCalled();
-    expect(notifications.sendOtpEmail).not.toHaveBeenCalled();
+    expect(prisma.user.create).not.toHaveBeenCalled();
   });
 
   it('blocks admin password reset from the user forgot-password flow', async () => {

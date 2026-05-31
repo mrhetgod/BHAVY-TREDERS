@@ -282,7 +282,7 @@ Register:
 1. Register with valid Turnstile.
 2. Register without Turnstile token fails.
 3. Register with invalid token fails.
-4. Passkey is generated only after OTP verification.
+4. Passkey is generated immediately after successful Turnstile and registration validation.
 5. Passkey is shown once only.
 6. Database stores only `passkeyHash`, not plaintext passkey.
 

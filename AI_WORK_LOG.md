@@ -113,7 +113,7 @@
 
 ## 2026-05-31 - Admin-Only Request Routing
 
-- Disabled business admin email/WhatsApp dispatch by default with `ADMIN_OUTBOUND_NOTIFICATIONS_ENABLED=false`; OTP and other direct customer email paths remain separate.
+- Disabled business admin email/WhatsApp dispatch by default with `ADMIN_OUTBOUND_NOTIFICATIONS_ENABLED=false`; direct customer/auth email paths remain separate.
 - Split admin request operations into clearer surfaces: Orders, Bulk Orders, RFQ, and Inquiries instead of one mixed request desk.
 - Added searchable/filterable, summary-card admin views for normal orders, bulk orders, RFQs, and inquiries so submitted records are easier to read and process from the admin panel.
 - Updated env examples and project memory to make the admin dashboard the default source of truth for order/bulk/RFQ/inquiry submissions.
@@ -124,3 +124,9 @@
 - Found the register form also validated hidden shipping-address fields while "same as billing" was checked, preventing submit before the API call.
 - Added API email-delivery preflight before creating a pending registration challenge, so failed email configuration does not create unusable OTP records.
 - Added persistent inline register/login errors and request timeouts so auth forms no longer appear frozen when Turnstile, API, or OTP email delivery fails.
+
+## 2026-05-31 - No-OTP Registration Passkey Flow
+
+- Changed customer registration to create the account immediately after Turnstile and server validation; no email/mobile OTP challenge is created.
+- Registration now starts the auth cookie session, stores only hashed password/passkey values, and returns the raw passkey once for the frontend passkey-save card.
+- Removed the OTP entry/resend step from the register UI and updated user-facing copy/docs so email-provider configuration is not required for account creation.

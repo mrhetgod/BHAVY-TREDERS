@@ -12,7 +12,7 @@ function LoginPage() {
       <PageHero
     eyebrow="Client Login"
     title="Role-based access for customers, dealers, sales, and operations teams."
-    description="The platform uses secure sessions, email verification during registration, and role-scoped interfaces to protect business data."
+    description="The platform uses secure sessions, one-time customer passkeys, and role-scoped interfaces to protect business data."
     ctaLabel="Create Customer Account"
     ctaHref="/register"
   />

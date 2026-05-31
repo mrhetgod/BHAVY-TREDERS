@@ -4,7 +4,7 @@
 
 | Issue | Fix |
 | --- | --- |
-| Registration activated users with no email proof | Two-step hashed OTP verification before account/session creation |
+| Registration blocked on missing email provider setup | Turnstile-protected registration now creates the account/session directly and shows the one-time passkey immediately |
 | No reusable addresses or immutable checkout destination | Saved address model/API/UI, inline checkout creation/same-as-billing selection, and order snapshots |
 | Requests/orders could not durably track owner delivery | Transactional notification outbox with Email/WhatsApp delivery status, bounded automatic retry and admin retry |
 | Support requests were stored as contact | Distinct `SUPPORT` lead type |
@@ -30,7 +30,7 @@
 | Admin Requests did not show all customer request types together | Requests now aggregates leads, bulk orders, notify-me requests, and delivery status |
 | Proxy POST smoke requests could fail when clients sent `Expect` | The Next API proxy now strips `Expect` before forwarding upstream |
 | Customer login relied only on email/password | Login now verifies email, mobile, password, stored passkey hash, active status, verification status, and cooldown state |
-| New users had no second-factor-style recovery secret | OTP-verified registration now generates a strong one-time passkey and stores only its bcrypt hash |
+| New users had no second-factor-style recovery secret | Registration now generates a strong one-time passkey immediately and stores only its bcrypt hash |
 | Forgot password could have been OTP-dependent or too weak | User forgot-password now uses email, mobile, passkey, and a strong new password; admin/staff roles are blocked |
 | Lost passkeys had no safe recovery process | Added customer reset request plus admin approve/reject flow with one-time passkey regeneration |
 | Auth failures lacked security event tracking | Added `SecurityLog` records for registration, login, recovery, lockout, and passkey reset events |

@@ -18,10 +18,6 @@ import {
 } from './dto/password-recovery.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { RegisterDto } from './dto/register.dto';
-import {
-  ResendEmailOtpDto,
-  VerifyEmailOtpDto,
-} from './dto/verify-email-otp.dto';
 import { MutationOriginGuard } from '../common/guards/mutation-origin.guard';
 import { PublicFormProtectionService } from '../common/security/public-form-protection.service';
 
@@ -47,26 +43,17 @@ export class AuthController {
 
   @Post('register')
   @Throttle({ default: { ttl: 60000, limit: 4 } })
-  async register(@Body() dto: RegisterDto, @Req() request: Request) {
+  async register(
+    @Body() dto: RegisterDto,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
     await this.formProtection.verify(
       dto.turnstileToken,
       request.ip,
       'register',
     );
-    return this.authService.register(dto, requestMeta(request));
-  }
-
-  @Post('verify-email-otp')
-  @Throttle({ default: { ttl: 60000, limit: 8 } })
-  async verifyEmailOtp(
-    @Body() dto: VerifyEmailOtpDto,
-    @Req() request: Request,
-    @Res({ passthrough: true }) response: Response,
-  ) {
-    const result = await this.authService.verifyEmailOtp(
-      dto,
-      requestMeta(request),
-    );
+    const result = await this.authService.register(dto, requestMeta(request));
     setAuthCookies(response, result.accessToken, result.refreshToken);
     return toPublicAuthResponse(result);
   }
@@ -97,12 +84,6 @@ export class AuthController {
       'passkey-reset-request',
     );
     return this.authService.requestPasskeyReset(dto, requestMeta(request));
-  }
-
-  @Post('resend-email-otp')
-  @Throttle({ default: { ttl: 60000, limit: 4 } })
-  resendEmailOtp(@Body() dto: ResendEmailOtpDto) {
-    return this.authService.resendEmailOtp(dto);
   }
 
   @Post('refresh')

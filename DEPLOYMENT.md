@@ -30,7 +30,7 @@ Use Brevo Email API rather than SMTP on Render free hosting because common SMTP 
 ## Database: Supabase PostgreSQL
 
 1. Create a Supabase project and copy a server-side PostgreSQL connection URL to Render as `DATABASE_URL`.
-2. Run `npx prisma migrate deploy` through Render deployment; migration `0006_communication_profile_system` backfills verification for current active customers, migrates complete legacy flat addresses to saved defaults, and adds OTP, snapshots and notification logs.
+2. Run `npx prisma migrate deploy` through Render deployment; migration `0006_communication_profile_system` backfills verification for current active customers, migrates complete legacy flat addresses to saved defaults, and adds address snapshots and notification logs.
 3. Run the idempotent catalog bootstrap once from a trusted shell after migrations: `CATALOG_ASSET_BASE_URL=https://your-project.supabase.co/storage/v1/object/public/catalogs npm --prefix apps/api run prisma:bootstrap-catalog`. It creates or updates catalog/master records and only creates missing initial inventory rows; it does not delete records or create sample orders/users.
 4. Create an administrator through the one-time bootstrap command:
 
@@ -47,13 +47,13 @@ Remove those bootstrap variables immediately after the admin is created, then si
 
 Product images under `apps/web/public` remain deployable static assets where reasonably sized. Upload the PDF files from `apps/web/public/catalogs` to a public Supabase Storage `catalogs` bucket using the same filenames and set `NEXT_PUBLIC_CATALOG_ASSET_BASE_URL`. Catalog links automatically resolve to that base URL, and the standalone build skips local catalog PDFs when the storage base is configured.
 
-## Email, WhatsApp And OTP
+## Email And WhatsApp
 
-- Add verified Brevo sender configuration and `ADMIN_NOTIFICATION_EMAIL` for automatic owner mail and customer OTP.
+- Add verified Brevo sender configuration and `ADMIN_NOTIFICATION_EMAIL` only if automatic owner/restock email delivery is intentionally enabled.
 - Configure the official Meta WhatsApp Business Cloud API values to send automatic admin WhatsApp messages.
 - Without WhatsApp credentials, saved notification records remain `MANUAL_REQUIRED`, with an admin-only click-to-chat action.
 - Keep `NOTIFICATION_RETRY_INTERVAL_MS=300000` and `NOTIFICATION_MAX_ATTEMPTS=3` unless business operations require a different bounded retry policy.
-- OTP account activation intentionally fails closed when Email cannot deliver a code.
+- Customer registration does not require Email or WhatsApp delivery; it creates the account after Turnstile validation and shows the one-time passkey immediately.
 - Set up Cloudflare Turnstile in Netlify (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) and Render (`TURNSTILE_SECRET_KEY`) before launch. Production protected submissions fail closed if the server secret is missing, even if `PUBLIC_FORM_PROTECTION_REQUIRED` is accidentally misconfigured.
 
 ## SEO Setup
@@ -81,7 +81,7 @@ npm --prefix apps/web run build
 npm --prefix apps/web run test:e2e
 ```
 
-After deployment, test registration and OTP delivery, profile address updates, inline saved-address COD checkout, contact/support/RFQ/bulk/notify requests, automatic/admin notification retry/status, restock delivery, inventory deduction/restoration, mobile layouts, and API health.
+After deployment, test registration/passkey display, login with passkey, profile address updates, inline saved-address COD checkout, contact/support/RFQ/bulk/notify requests, automatic/admin notification retry/status, restock delivery, inventory deduction/restoration, mobile layouts, and API health.
 
 ## Manual Actions Required
 

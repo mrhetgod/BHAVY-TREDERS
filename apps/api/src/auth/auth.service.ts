@@ -9,7 +9,6 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { compare, hash } from 'bcrypt';
-import { randomInt } from 'node:crypto';
 import { Prisma, Role, User } from '@prisma/client';
 import { LoginDto } from './dto/login.dto';
 import {
@@ -19,21 +18,15 @@ import {
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { RegisterDto, RegistrationAddressDto } from './dto/register.dto';
 import {
-  ResendEmailOtpDto,
-  VerifyEmailOtpDto,
-} from './dto/verify-email-otp.dto';
-import {
   generatePasskey,
   hashPasskey,
   isStrongPassword,
   isValidIndianMobile,
   normalizeMobile,
-  normalizePasskey,
   sanitizeAuthIdentifier,
   verifyPasskey,
 } from './passkey.util';
 import { PrismaService } from '../prisma/prisma.service';
-import { NotificationService } from '../notifications/notification.service';
 
 type RequestMeta = {
   ipAddress?: string;
@@ -68,7 +61,6 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
-    private readonly notifications: NotificationService,
   ) {}
 
   async login(dto: LoginDto, meta: RequestMeta = {}) {
@@ -189,10 +181,10 @@ export class AuthService {
     if (!dto.sameAsBilling && !dto.shippingAddress) {
       throw new BadRequestException('Shipping address is required.');
     }
+
     const existingUser = await this.prisma.user.findUnique({
       where: { email },
     });
-
     if (existingUser) {
       throw new ConflictException('A customer account already exists.');
     }
@@ -207,18 +199,10 @@ export class AuthService {
       },
       select: { id: true },
     });
-
     if (existingMobile) {
       throw new ConflictException('A customer account already exists.');
     }
 
-    this.notifications.ensureEmailDeliveryConfigured();
-
-    const otp = generateOtp();
-    const expiryMinutes =
-      this.configService.get<number>('OTP_EXPIRY_MINUTES') ?? 10;
-    const resendSeconds =
-      this.configService.get<number>('OTP_RESEND_COOLDOWN_SECONDS') ?? 60;
     const {
       password,
       confirmPassword,
@@ -227,6 +211,7 @@ export class AuthService {
     } = dto;
     void confirmPassword;
     void turnstileToken;
+
     const normalizedPayload = {
       ...registrationPayload,
       email,
@@ -239,123 +224,71 @@ export class AuthService {
         ? normalizeAddressPhone(registrationPayload.shippingAddress, mobile)
         : undefined,
     };
-    await this.prisma.emailVerificationChallenge.upsert({
-      where: { email },
-      update: {
-        passwordHash: await hash(password, 12),
-        registrationPayload: normalizedPayload,
-        otpHash: await hash(otp, 12),
-        expiresAt: new Date(Date.now() + expiryMinutes * 60 * 1000),
-        attempts: 0,
-        resendCount: 0,
-        resendAfter: new Date(Date.now() + resendSeconds * 1000),
-        consumedAt: null,
-      },
-      create: {
-        email,
-        passwordHash: await hash(password, 12),
-        registrationPayload: normalizedPayload,
-        otpHash: await hash(otp, 12),
-        expiresAt: new Date(Date.now() + expiryMinutes * 60 * 1000),
-        resendAfter: new Date(Date.now() + resendSeconds * 1000),
-      },
-    });
-
-    await this.notifications.sendOtpEmail(email, otp, expiryMinutes);
-    await this.createSecurityLog({
-      eventType: 'REGISTRATION_STARTED',
-      success: true,
-      message: 'Registration email verification challenge created.',
-      ...meta,
-    });
-    return {
-      verificationRequired: true,
-      emailMasked: maskEmail(email),
-      expiresInMinutes: expiryMinutes,
-    };
-  }
-
-  async verifyEmailOtp(dto: VerifyEmailOtpDto, meta: RequestMeta = {}) {
-    const email = sanitizeAuthIdentifier(dto.email);
-    const challenge = await this.prisma.emailVerificationChallenge.findUnique({
-      where: { email },
-    });
-    const maxAttempts = this.configService.get<number>('OTP_MAX_ATTEMPTS') ?? 5;
-
-    if (!challenge || challenge.consumedAt) {
-      throw new BadRequestException('No pending verification request found.');
-    }
-    if (challenge.expiresAt < new Date()) {
-      throw new BadRequestException(
-        'Verification code has expired. Please request a new code.',
-      );
-    }
-    if (challenge.attempts >= maxAttempts) {
-      throw new HttpException(
-        'Too many incorrect attempts. Please request a new code.',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    }
-    if (!(await compare(dto.otp, challenge.otpHash))) {
-      await this.prisma.emailVerificationChallenge.update({
-        where: { id: challenge.id },
-        data: { attempts: { increment: 1 } },
-      });
-      throw new BadRequestException('Verification code is incorrect.');
-    }
-
-    const payload = challenge.registrationPayload as unknown as Omit<
-      RegisterDto,
-      'password' | 'confirmPassword'
-    >;
-    const shippingAddress = payload.sameAsBilling
-      ? payload.billingAddress
-      : payload.shippingAddress;
+    const shippingAddress = normalizedPayload.sameAsBilling
+      ? normalizedPayload.billingAddress
+      : normalizedPayload.shippingAddress;
     if (!shippingAddress) {
       throw new BadRequestException('Shipping address is required.');
     }
 
-    const passkey = generatePasskey();
     const now = new Date();
+    const passkey = generatePasskey();
+    const passwordHash = await hash(password, 12);
+    const passkeyHash = await hashPasskey(passkey);
     const user = await this.prisma.$transaction(async (tx) => {
-      const existingUser = await tx.user.findUnique({ where: { email } });
-      if (existingUser) {
+      const userAlreadyExists = await tx.user.findUnique({ where: { email } });
+      if (userAlreadyExists) {
         throw new ConflictException('A customer account already exists.');
       }
+
+      const mobileAlreadyExists = await tx.user.findFirst({
+        where: {
+          OR: [
+            { phone: mobile },
+            { phone: dto.phone },
+            { phone: `+91${mobile}` },
+          ],
+        },
+        select: { id: true },
+      });
+      if (mobileAlreadyExists) {
+        throw new ConflictException('A customer account already exists.');
+      }
+
       const createdUser = await tx.user.create({
         data: {
           email,
-          passwordHash: challenge.passwordHash,
-          fullName: payload.fullName,
-          phone: normalizeMobile(payload.phone),
-          companyName: payload.companyName,
-          gstNumber: payload.gstNumber,
-          panNumber: payload.panNumber,
-          addressLine1: payload.billingAddress.addressLine1,
-          addressLine2: payload.billingAddress.addressLine2,
-          city: payload.billingAddress.city,
-          state: payload.billingAddress.state,
-          postalCode: payload.billingAddress.postalCode,
-          billingAddress:
-            payload.billingAddress as unknown as Prisma.InputJsonValue,
-          shippingAddress: shippingAddress as unknown as Prisma.InputJsonValue,
+          passwordHash,
+          fullName: normalizedPayload.fullName,
+          phone: mobile,
+          companyName: normalizedPayload.companyName,
+          gstNumber: normalizedPayload.gstNumber,
+          panNumber: normalizedPayload.panNumber,
+          addressLine1: normalizedPayload.billingAddress.addressLine1,
+          addressLine2: normalizedPayload.billingAddress.addressLine2,
+          city: normalizedPayload.billingAddress.city,
+          state: normalizedPayload.billingAddress.state,
+          postalCode: normalizedPayload.billingAddress.postalCode,
+          billingAddress: normalizedPayload.billingAddress,
+          shippingAddress,
           emailVerifiedAt: now,
           role: Role.REGISTERED_CUSTOMER,
-          passkeyHash: await hashPasskey(passkey),
+          passkeyHash,
           passkeyCreatedAt: now,
           passkeyLastRotatedAt: now,
           passkeyMustRotate: false,
+          lastLoginAt: now,
           lastPasswordChangedAt: now,
           addresses: {
             create: [
               {
-                ...payload.billingAddress,
+                ...normalizedPayload.billingAddress,
                 type: 'BILLING',
                 isDefaultBilling: true,
               },
               {
                 ...shippingAddress,
-                label: payload.sameAsBilling
+                label: normalizedPayload.sameAsBilling
                   ? 'Shipping'
                   : shippingAddress.label,
                 type: 'SHIPPING',
@@ -365,10 +298,7 @@ export class AuthService {
           },
         },
       });
-      await tx.emailVerificationChallenge.update({
-        where: { id: challenge.id },
-        data: { consumedAt: now },
-      });
+
       await tx.securityLog.create({
         data: {
           userId: createdUser.id,
@@ -380,6 +310,7 @@ export class AuthService {
           metadata: { passkeyShownOnce: true },
         },
       });
+
       return createdUser;
     });
 
@@ -527,47 +458,6 @@ export class AuthService {
     });
 
     return genericResponse;
-  }
-
-  async resendEmailOtp(dto: ResendEmailOtpDto) {
-    const email = sanitizeAuthIdentifier(dto.email);
-    this.notifications.ensureEmailDeliveryConfigured();
-    const challenge = await this.prisma.emailVerificationChallenge.findUnique({
-      where: { email },
-    });
-    if (!challenge || challenge.consumedAt) {
-      throw new BadRequestException('No pending verification request found.');
-    }
-    if (challenge.resendAfter > new Date()) {
-      throw new HttpException(
-        'Please wait before requesting another verification code.',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    }
-    const maxResends = this.configService.get<number>('OTP_MAX_RESENDS') ?? 5;
-    if (challenge.resendCount >= maxResends) {
-      throw new HttpException(
-        'Verification code resend limit reached. Please register again later.',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    }
-    const otp = generateOtp();
-    const expiryMinutes =
-      this.configService.get<number>('OTP_EXPIRY_MINUTES') ?? 10;
-    const resendSeconds =
-      this.configService.get<number>('OTP_RESEND_COOLDOWN_SECONDS') ?? 60;
-    await this.prisma.emailVerificationChallenge.update({
-      where: { id: challenge.id },
-      data: {
-        otpHash: await hash(otp, 12),
-        expiresAt: new Date(Date.now() + expiryMinutes * 60 * 1000),
-        resendAfter: new Date(Date.now() + resendSeconds * 1000),
-        resendCount: { increment: 1 },
-        attempts: 0,
-      },
-    });
-    await this.notifications.sendOtpEmail(email, otp, expiryMinutes);
-    return { verificationRequired: true, emailMasked: maskEmail(email) };
   }
 
   async refresh(dto: RefreshTokenDto) {
@@ -790,15 +680,6 @@ export class AuthService {
   }
 }
 
-function generateOtp() {
-  return String(randomInt(100000, 1000000));
-}
-
-function maskEmail(email: string) {
-  const [local, domain] = email.split('@');
-  return `${local.slice(0, 2)}***@${domain}`;
-}
-
 function normalizeAddressPhone(
   address: RegistrationAddressDto,
   fallbackMobile: string,
@@ -809,10 +690,3 @@ function normalizeAddressPhone(
     gstNumber: address.gstNumber?.toUpperCase(),
   };
 }
-
-export {
-  INVALID_LOGIN_MESSAGE,
-  INVALID_RECOVERY_MESSAGE,
-  LOCKED_MESSAGE,
-  normalizePasskey,
-};

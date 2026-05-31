@@ -49,15 +49,15 @@ WHATSAPP_ADMIN_TEMPLATE_NAME=
 
 If credentials are absent or delivery is rejected, the notification remains visible to admin and a `wa.me` action link is generated when an admin number exists. The customer is never told WhatsApp was sent unless the provider accepted it.
 
-## Email OTP Registration
+## Registration And Passkey
 
-Registration is a two-stage flow:
+Registration is a one-step protected flow:
 
-1. `/api/v1/auth/register` validates customer details and billing/shipping addresses, hashes the password and OTP, stores a pending challenge, and emails a six-digit code.
-2. `/api/v1/auth/verify-email-otp` consumes a valid code, creates the customer and default addresses transactionally, and starts the authenticated session.
-3. `/api/v1/auth/resend-email-otp` enforces resend cooldown and limits.
+1. `/api/v1/auth/register` validates Turnstile, customer details, password strength, duplicate email/mobile, and billing/shipping addresses.
+2. The API creates the customer and default addresses transactionally, sets the registration-accepted timestamp needed by login, creates a security log, starts the authenticated cookie session, and returns a one-time passkey.
+3. The web app shows the passkey card immediately. The user must copy and confirm saving it before continuing to the account profile.
 
-Defaults are a 10 minute expiry, 5 incorrect attempts, a 60 second resend cooldown and 5 resends. Existing active users are backfilled as verified by migration `0006_communication_profile_system`; complete legacy flat addresses are converted into a default saved address without deleting legacy data.
+The raw passkey is never stored; only the passkey hash is stored. Existing active users are backfilled as verified by migration `0006_communication_profile_system`; complete legacy flat addresses are converted into a default saved address without deleting legacy data.
 
 ## Profile, Addresses, And Checkout
 
@@ -76,13 +76,13 @@ The web app has an accessible toast surface for success and recoverable errors, 
 
 1. Apply Prisma migrations to the production Supabase PostgreSQL database.
 2. Configure the environment values described in `.env.production.example`.
-3. Verify a Brevo sender and add its API key for OTP and owner emails.
+3. Add a verified email provider only if owner/restock email delivery is intentionally enabled; registration no longer requires OTP email delivery.
 4. Configure a Meta Cloud API business number/template for automatic WhatsApp, or use pending/manual admin actions.
 5. Create Cloudflare Turnstile keys, set the public site key in Netlify and secret key in Render, and keep `PUBLIC_FORM_PROTECTION_REQUIRED=true` for public launch.
 
 ## Test Checklist
 
-- Register, resend OTP, wrong/expired OTP handling, verify and login.
+- Register, confirm the passkey card appears immediately, save the passkey, and log in with email + mobile + password + passkey.
 - Add/edit/default/delete addresses and update mobile number.
 - Submit contact, support, RFQ, bulk-order and notify-me requests; confirm records and notification statuses in admin.
 - Place COD normal order with saved addresses; verify order snapshots and inventory decrement.

@@ -4,7 +4,7 @@ import { startTransition, useState } from "react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { KeyRound, LoaderCircle, UserRoundPlus } from "lucide-react";
+import { LoaderCircle, UserRoundPlus } from "lucide-react";
 import { z } from "zod";
 import { apiUrl } from "@/lib/api-url";
 import { saveAuthCookies } from "@/lib/customer-store";
@@ -68,10 +68,6 @@ const schema = z.object({
 
 function RegisterForm() {
   const toast = useToast();
-  const [pendingEmail, setPendingEmail] = useState("");
-  const [maskedEmail, setMaskedEmail] = useState("");
-  const [otp, setOtp] = useState("");
-  const [verifying, setVerifying] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [challengeKey, setChallengeKey] = useState(0);
   const [registrationPasskey, setRegistrationPasskey] = useState("");
@@ -123,11 +119,20 @@ function RegisterForm() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(Array.isArray(data.message) ? data.message.join(" ") : data.message);
-      setPendingEmail(values.email);
-      setMaskedEmail(data.emailMasked ?? values.email);
+      saveAuthCookies(data);
+      if (data.passkey && data.showPasskeyOnce) {
+        setRegistrationPasskey(data.passkey);
+        setFormState("success");
+        setFormMessage("Account created. Copy and save your security passkey before continuing.");
+        toast.show("Account created. Save your security passkey now.", "success");
+        return;
+      }
       setFormState("success");
-      setFormMessage("Verification code sent. Check your email and enter the six-digit code.");
-      toast.show("Verification code sent to your email.", "success");
+      setFormMessage("Account created. Opening your profile.");
+      toast.show("Account created successfully.", "success");
+      startTransition(() => {
+        window.location.href = "/account/profile";
+      });
     } catch (error) {
       setChallengeKey((value) => value + 1);
       setTurnstileToken("");
@@ -144,35 +149,6 @@ function RegisterForm() {
     toast.show(message, "error");
   }
 
-  async function verifyOtp(event) {
-    event.preventDefault();
-    setVerifying(true);
-    try {
-      const response = await fetch(apiUrl("/auth/verify-email-otp"), {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: pendingEmail, otp })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.message);
-      saveAuthCookies(data);
-      if (data.passkey && data.showPasskeyOnce) {
-        setRegistrationPasskey(data.passkey);
-        toast.show("Email verified. Save your security passkey now.", "success");
-        return;
-      }
-      toast.show("Email verified. Your account is ready.", "success");
-      startTransition(() => {
-        window.location.href = "/account/profile";
-      });
-    } catch (error) {
-      toast.show(error.message || "Verification code could not be confirmed.", "error");
-    } finally {
-      setVerifying(false);
-    }
-  }
-
   if (registrationPasskey) {
     return (
       <SecurityPasskeyCard
@@ -184,41 +160,6 @@ function RegisterForm() {
           });
         }}
       />
-    );
-  }
-
-  async function resendOtp() {
-    try {
-      const response = await fetch(apiUrl("/auth/resend-email-otp"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: pendingEmail })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.message);
-      toast.show("A new verification code has been sent.", "success");
-    } catch (error) {
-      toast.show(error.message || "Could not resend verification code.", "error");
-    }
-  }
-
-  if (pendingEmail) {
-    return (
-      <form onSubmit={verifyOtp} className="section-frame mx-auto max-w-xl rounded-[0.35rem] p-6 sm:p-8">
-        <KeyRound className="h-7 w-7" />
-        <h2 className="mt-4 text-2xl font-black">Verify your email</h2>
-        <p className="mt-2 text-sm text-[var(--muted)]">Enter the six-digit code sent to {maskedEmail}.</p>
-        <Field label="Verification code">
-          <input value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" className={inputClass} placeholder="000000" required />
-        </Field>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <button disabled={verifying || otp.length !== 6} className={buttonClass}>
-            {verifying ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
-            Verify Email
-          </button>
-          <button type="button" onClick={resendOtp} className="rounded-[0.35rem] border border-black/15 px-5 py-3 text-sm font-bold">Resend code</button>
-        </div>
-      </form>
     );
   }
 
@@ -248,7 +189,7 @@ function RegisterForm() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button type="submit" disabled={isSubmitting} className={buttonClass}>
           {isSubmitting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <UserRoundPlus className="h-4 w-4" />}
-          {isSubmitting ? "Sending verification code" : "Create Account"}
+          {isSubmitting ? "Creating account" : "Create Account"}
         </button>
         <Link href="/login" className="text-sm font-bold text-black">Already registered? Login</Link>
       </div>
