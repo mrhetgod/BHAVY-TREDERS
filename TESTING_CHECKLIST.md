@@ -17,13 +17,14 @@
 - [x] Product image reference scan found no missing referenced product/category/brand assets.
 - [x] Web lint and production build passed after product image/admin request changes.
 - [x] Standalone web proxy smoke saved public support and bulk order requests and authenticated admin endpoints saw both records.
-- [x] Browser smoke verified product image frames load, FAQ/returns forms render, and admin Requests shows lead, bulk, notify-me, and delivery sections after admin login.
+- [x] Browser smoke verified product image frames load, FAQ/returns forms render, and the earlier combined admin Requests page showed lead, bulk, notify-me, and delivery sections after admin login.
 - [x] Prisma schema validation passed for passkey/security migration.
 - [x] API auth unit tests cover passkey login, generic failed login, unverified-login generic error, OTP registration challenge, admin forgot-password blocking, and refresh-token failure behavior.
 - [x] API Turnstile tests cover production fail-closed behavior, missing token, valid action, wrong action, and missing server secret.
 - [x] API lint and production build passed after passkey auth changes.
 - [x] Web lint and production build passed after login/register/recovery/admin security UI changes.
 - [x] Production auth risk checker added and confirmed it fails local placeholder configuration without printing secret values.
+- [x] API lint, API unit tests, API build, web lint, web build, diff whitespace check, and built route smoke passed after admin-only order/bulk/RFQ/inquiry routing changes.
 
 Production database migration execution and real provider delivery remain post-deployment validation steps because production credentials were not supplied.
 
@@ -41,7 +42,8 @@ Production database migration execution and real provider delivery remain post-d
 - [ ] Lost-passkey request appears in `/admin/security`; admin approval shows a new passkey once and the old passkey no longer works.
 - [ ] Security logs appear in `/admin/security` for registration/login/recovery/passkey events.
 - [ ] Turnstile rejects missing/invalid tokens when enabled.
-- [ ] Contact, support, RFQ, bulk and notify-me records save and appear to admin with delivery status.
+- [ ] Contact/support inquiries, RFQ, bulk requests, and orders save and appear in their separate admin dashboards.
+- [ ] Business admin email/WhatsApp delivery stays disabled unless `ADMIN_OUTBOUND_NOTIFICATIONS_ENABLED=true` is intentionally set.
 - [ ] COD order writes address snapshots, decrements stock and displays actual order/invoice references.
 - [ ] Cancellation restores normal-order stock only once.
 - [ ] Email and WhatsApp success/failure/manual statuses are visible and retriable.

@@ -1,7 +1,7 @@
 import { AdminLeadsClient } from "@/components/admin-leads-client";
 
 function AdminRequestQuotesPage() {
-  return <AdminLeadsClient type="RFQ" />;
+  return <AdminLeadsClient mode="rfq" />;
 }
 
 export {

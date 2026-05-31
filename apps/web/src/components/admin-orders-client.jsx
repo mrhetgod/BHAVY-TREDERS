@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { DataTable } from "@/components/data-table";
+import { StatusBadge } from "@/components/status-badge";
 import { adminApi } from "@/lib/admin-store";
 import { formatCurrency } from "@/lib/utils";
 import { useToast } from "@/components/toast-provider";
@@ -12,6 +13,8 @@ const paymentStatuses = ["PENDING", "COMPLETED", "FAILED", "CANCELLED", "REFUNDE
 function AdminOrdersClient() {
   const [orders, setOrders] = useState([]);
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [paymentFilter, setPaymentFilter] = useState("");
   const [state, setState] = useState("loading");
   const toast = useToast();
 
@@ -42,12 +45,19 @@ function AdminOrdersClient() {
 
   const filtered = useMemo(() => {
     const text = search.toLowerCase().trim();
-    if (!text) return orders;
-    return orders.filter((order) =>
-      [
+    return orders.filter((order) => {
+      const matchesStatus = statusFilter ? order.status === statusFilter : true;
+      const matchesPayment = paymentFilter ? order.paymentStatus === paymentFilter : true;
+      const haystack = [
         order.orderNumber,
         order.user?.companyName,
         order.user?.fullName,
+        order.emailSnapshot,
+        order.mobileSnapshot,
+        order.deliveryAddress?.companyName,
+        order.deliveryAddress?.contactName,
+        order.deliveryAddress?.phone,
+        order.billingAddress?.companyName,
         order.status,
         order.paymentStatus,
         order.paymentMethod,
@@ -55,28 +65,20 @@ function AdminOrdersClient() {
       ]
         .filter(Boolean)
         .join(" ")
-        .toLowerCase()
-        .includes(text)
-    );
-  }, [orders, search]);
+        .toLowerCase();
+      return matchesStatus && matchesPayment && (!text || haystack.includes(text));
+    });
+  }, [orders, paymentFilter, search, statusFilter]);
 
-  const rows = filtered.map((order) => [
-        order.orderNumber,
-        order.user?.companyName ?? order.deliveryAddress?.companyName ?? order.billingAddress?.companyName ?? "Guest customer",
-        formatOrderItems(order.lineItems),
-        formatCurrency(Number(order.totalAmount ?? 0)),
-        <select key={`${order.id}-status`} value={order.status} onChange={(event) => updateOrder(order, { status: event.target.value })} className="rounded-[0.35rem] border border-black/10 px-2 py-2 text-xs">
-          {orderStatuses.map((status) => <option key={status} value={status}>{status.replace(/_/g, " ")}</option>)}
-        </select>,
-        <select key={`${order.id}-payment`} value={order.paymentStatus} onChange={(event) => updateOrder(order, { paymentStatus: event.target.value })} className="rounded-[0.35rem] border border-black/10 px-2 py-2 text-xs">
-          {paymentStatuses.map((status) => <option key={status} value={status}>{status.replace(/_/g, " ")}</option>)}
-        </select>,
-        order.paymentMethod ?? "COD",
-        new Date(order.createdAt).toLocaleDateString("en-IN")
-      ]);
+  const summary = useMemo(() => ({
+    total: orders.length,
+    pending: orders.filter((order) => ["PENDING", "CONFIRMED", "PACKAGING_COMPLETE", "DISPATCHED"].includes(order.status)).length,
+    delivered: orders.filter((order) => order.status === "DELIVERED").length,
+    cancelled: orders.filter((order) => order.status === "CANCELLED").length
+  }), [orders]);
 
   if (state === "loading") {
-    return <p className="section-frame rounded-[1rem] p-6 text-sm text-[var(--muted)]">Loading orders...</p>;
+    return <OrderSkeleton />;
   }
 
   if (state === "error") {
@@ -84,19 +86,82 @@ function AdminOrdersClient() {
   }
 
   return (
-    <div className="grid gap-4">
-      <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search orders, customer, product, payment..." className="w-full rounded-[0.35rem] border border-black/10 px-4 py-3 text-sm md:w-96" />
+    <div className="grid gap-6">
+      <div className="grid gap-4 md:grid-cols-4">
+        <SummaryCard label="Total Orders" value={summary.total} />
+        <SummaryCard label="Active" value={summary.pending} />
+        <SummaryCard label="Delivered" value={summary.delivered} />
+        <SummaryCard label="Cancelled" value={summary.cancelled} />
+      </div>
+
+      <div className="grid gap-3 md:grid-cols-[1fr_12rem_12rem]">
+        <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order, customer, mobile, product..." className="w-full rounded-[0.75rem] border border-black/10 px-4 py-3 text-sm" />
+        <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="rounded-[0.75rem] border border-black/10 px-4 py-3 text-sm">
+          <option value="">All orders</option>
+          {orderStatuses.map((status) => <option key={status} value={status}>{status.replace(/_/g, " ")}</option>)}
+        </select>
+        <select value={paymentFilter} onChange={(event) => setPaymentFilter(event.target.value)} className="rounded-[0.75rem] border border-black/10 px-4 py-3 text-sm">
+          <option value="">All payments</option>
+          {paymentStatuses.map((status) => <option key={status} value={status}>{status.replace(/_/g, " ")}</option>)}
+        </select>
+      </div>
+
       <DataTable
-        columns={["Order ID", "Customer", "Product Variants", "Amount", "Order Status", "Payment Status", "Method", "Date"]}
-        rows={rows}
+        columns={["Order", "Customer", "Products", "Amount", "Order Status", "Payment", "Method", "Created"]}
+        rows={filtered.map((order) => [
+          <DetailCell key={`${order.id}-order`} primary={order.orderNumber} secondary={order.invoices?.[0]?.invoiceNumber ? `Invoice: ${order.invoices[0].invoiceNumber}` : "Invoice pending"} />,
+          <DetailCell key={`${order.id}-customer`} primary={getCustomerName(order)} secondary={getCustomerContact(order)} />,
+          formatOrderItems(order.lineItems),
+          formatCurrency(Number(order.totalAmount ?? 0)),
+          <select key={`${order.id}-status`} value={order.status} onChange={(event) => updateOrder(order, { status: event.target.value })} className="rounded-[0.35rem] border border-black/10 px-2 py-2 text-xs">
+            {orderStatuses.map((status) => <option key={status} value={status}>{status.replace(/_/g, " ")}</option>)}
+          </select>,
+          <select key={`${order.id}-payment`} value={order.paymentStatus} onChange={(event) => updateOrder(order, { paymentStatus: event.target.value })} className="rounded-[0.35rem] border border-black/10 px-2 py-2 text-xs">
+            {paymentStatuses.map((status) => <option key={status} value={status}>{status.replace(/_/g, " ")}</option>)}
+          </select>,
+          <StatusBadge key={`${order.id}-method`} value={order.paymentMethod ?? "COD"} />,
+          <DetailCell key={`${order.id}-date`} primary={new Date(order.createdAt).toLocaleDateString("en-IN")} secondary={new Date(order.createdAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} />
+        ])}
         emptyState="No order records are available yet."
       />
     </div>
   );
 }
 
+function SummaryCard({ label, value }) {
+  return (
+    <div className="rounded-[1.25rem] border border-[var(--border)] bg-white p-4 shadow-[0_14px_28px_rgba(11,61,145,0.06)]">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">{label}</p>
+      <p className="mt-2 text-2xl font-black text-[var(--primary-deep)]">{value}</p>
+    </div>
+  );
+}
+
+function DetailCell({ primary, secondary }) {
+  return (
+    <div className="min-w-[10rem]">
+      <p className="font-bold">{primary || "-"}</p>
+      {secondary ? <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{secondary}</p> : null}
+    </div>
+  );
+}
+
+function getCustomerName(order) {
+  return order.user?.companyName ?? order.user?.fullName ?? order.deliveryAddress?.companyName ?? order.deliveryAddress?.contactName ?? order.billingAddress?.companyName ?? "Guest customer";
+}
+
+function getCustomerContact(order) {
+  return [
+    order.mobileSnapshot ?? order.deliveryAddress?.phone ?? order.user?.phone,
+    order.emailSnapshot ?? order.deliveryAddress?.email ?? order.user?.email,
+    order.deliveryAddress?.city
+  ]
+    .filter(Boolean)
+    .join(" | ");
+}
+
 function formatOrderText(lineItems = []) {
-  return Array.isArray(lineItems) ? lineItems.map((item) => `${item.description} ${item.quantity}`).join(" ") : "";
+  return Array.isArray(lineItems) ? lineItems.map((item) => `${item.description} ${item.quantity} ${item.sku ?? ""}`).join(" ") : "";
 }
 
 function formatOrderItems(lineItems = []) {
@@ -105,16 +170,35 @@ function formatOrderItems(lineItems = []) {
   }
 
   return (
-    <div className="grid gap-2 text-xs leading-5">
+    <div className="grid min-w-[14rem] gap-2 text-xs leading-5">
       {lineItems.map((item, index) => (
         <div key={`${item.productId ?? item.description}-${index}`}>
           <p className="font-bold text-[var(--primary-deep)]">{item.description}</p>
           <p className="text-[var(--muted)]">
+            {item.sku ? `SKU: ${item.sku} | ` : ""}
             {item.fragrance ? `Fragrance: ${item.fragrance} | ` : ""}
             Size: {item.size ?? item.variantLabel ?? item.unit ?? "Standard"} | Qty: {item.quantity}
           </p>
         </div>
       ))}
+    </div>
+  );
+}
+
+function OrderSkeleton() {
+  return (
+    <div className="grid gap-6">
+      <div className="grid gap-4 md:grid-cols-4">
+        {[0, 1, 2, 3].map((card) => <div key={card} className="h-24 animate-pulse rounded-[1.25rem] bg-white" />)}
+      </div>
+      <div className="section-frame rounded-[1rem] p-6">
+        <div className="animate-pulse">
+          <div className="h-4 w-80 rounded bg-slate-100" />
+          <div className="mt-4 grid gap-3">
+            {[0, 1, 2].map((row) => <div key={row} className="h-16 rounded-[1rem] bg-white" />)}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

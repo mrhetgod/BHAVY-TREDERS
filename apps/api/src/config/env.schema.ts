@@ -46,6 +46,7 @@ export const envSchema = z.object({
   EMAIL_FROM: z.string().optional(),
   EMAIL_FROM_NAME: z.string().default('Bhavy Traders'),
   ADMIN_NOTIFICATION_EMAIL: z.string().email().optional(),
+  ADMIN_OUTBOUND_NOTIFICATIONS_ENABLED: booleanFlag.default(false),
   NOTIFICATION_RETRY_INTERVAL_MS: z.coerce
     .number()
     .int()

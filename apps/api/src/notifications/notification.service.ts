@@ -24,6 +24,15 @@ type DeliveryResult = {
 
 type AdminPayload = Record<string, unknown>;
 
+const ADMIN_OUTBOUND_EVENT_TYPES = new Set<NotificationEventType>([
+  NotificationEventType.CONTACT,
+  NotificationEventType.SUPPORT,
+  NotificationEventType.RFQ,
+  NotificationEventType.BULK_ORDER,
+  NotificationEventType.ORDER,
+  NotificationEventType.NOTIFY_ME,
+]);
+
 @Injectable()
 export class NotificationService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(NotificationService.name);
@@ -83,6 +92,9 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
       payload,
       userId,
     );
+    if (!this.isAdminOutboundEnabled(eventType)) {
+      return [];
+    }
     return this.dispatchForEntity(entityType, entityId);
   }
 
@@ -94,6 +106,10 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
     payload: AdminPayload,
     userId?: string,
   ) {
+    if (!this.isAdminOutboundEnabled(eventType)) {
+      return;
+    }
+
     await writer.notificationLog.createMany({
       data: this.buildOutboxEntries(
         eventType,
@@ -140,6 +156,20 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
   }
 
   async dispatchForEntity(entityType: string, entityId: string) {
+    if (!this.isBusinessOutboundEnabled()) {
+      const existing = await this.prisma.notificationLog.findFirst({
+        where: {
+          entityType,
+          entityId,
+          eventType: { in: Array.from(ADMIN_OUTBOUND_EVENT_TYPES) },
+        },
+        select: { id: true },
+      });
+      if (existing) {
+        return [];
+      }
+    }
+
     const logs = await this.prisma.notificationLog.findMany({
       where: {
         entityType,
@@ -160,6 +190,9 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
         status: { in: [NotificationStatus.PENDING, NotificationStatus.FAILED] },
         attempts: { lt: maximumAttempts },
         createdAt: { lte: new Date(Date.now() - 60000) },
+        eventType: this.isBusinessOutboundEnabled()
+          ? undefined
+          : { notIn: Array.from(ADMIN_OUTBOUND_EVENT_TYPES) },
       },
       orderBy: { createdAt: 'asc' },
       take: 20,
@@ -174,6 +207,18 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
     });
     if (!log) {
       return null;
+    }
+    if (!this.isAdminOutboundEnabled(log.eventType)) {
+      return this.prisma.notificationLog.update({
+        where: { id: log.id },
+        data: {
+          status: NotificationStatus.MANUAL_REQUIRED,
+          attempts: { increment: 1 },
+          attemptedAt: new Date(),
+          errorMessage:
+            'Admin email and WhatsApp delivery is disabled. Request is available in the admin dashboard.',
+        },
+      });
     }
 
     const payload = log.payload as AdminPayload;
@@ -206,6 +251,20 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
         errorMessage: result.error?.slice(0, 240),
       },
     });
+  }
+
+  private isBusinessOutboundEnabled() {
+    const enabled = this.config.get<boolean | string>(
+      'ADMIN_OUTBOUND_NOTIFICATIONS_ENABLED',
+    );
+    return enabled === true || enabled === 'true';
+  }
+
+  private isAdminOutboundEnabled(eventType: NotificationEventType) {
+    return (
+      !ADMIN_OUTBOUND_EVENT_TYPES.has(eventType) ||
+      this.isBusinessOutboundEnabled()
+    );
   }
 
   async sendOtpEmail(email: string, otp: string, expiresInMinutes: number) {

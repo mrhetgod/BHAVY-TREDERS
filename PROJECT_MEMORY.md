@@ -17,7 +17,7 @@ Bhavy Traders is a real B2B/B2C industrial cleaning, hygiene and institutional s
 - Launch payment is Cash on Delivery only until a real verified payment integration exists.
 - Priced normal orders are recalculated and stock-validated by the server; normal order stock is decremented transactionally and restored once on cancellation.
 - RFQ products do not enter priced checkout. Bulk orders are inquiries and do not decrement normal stock.
-- Contact, support, RFQ, bulk, notify-me and successfully stored orders create notification logs in the same transaction as the record; delivery failure never loses the business request and receives bounded retry.
+- Orders, bulk orders, RFQs, and inquiries must save to the database and appear in the appropriate admin dashboard. Admin email/WhatsApp delivery for these business submissions is disabled by default (`ADMIN_OUTBOUND_NOTIFICATIONS_ENABLED=false`), so the admin panel is the source of truth.
 - Users can update mobile and addresses, including inline checkout address creation and same-as-billing selection, but identity/email/role/order totals remain protected fields.
 
 ## Security Decisions
@@ -53,5 +53,5 @@ Migration `0006_communication_profile_system` marks existing active users as ver
 
 - Product cards and product detail pages should use `ProductVisual` so images stay full-contain inside consistent frames; avoid direct cropped product `<img>` usage for catalog surfaces.
 - Public FAQ, contact, support, RFQ, distributor, product-detail, and returns forms should use `LeadForm` with a useful `sourcePage` so admin can understand where the request came from.
-- Admin `/admin/leads` is the combined Requests desk: leads, support/contact/RFQ/distributor records, bulk-order requests, notify-me requests, and notification delivery status should remain visible there.
+- Admin requests are separated by workflow: `/admin/orders` for confirmed checkout orders, `/admin/bulk-orders` for stock-independent bulk requests, `/admin/request-quotes` for RFQ records, and `/admin/inquiries` for contact/support/FAQ/return/distributor inquiries.
 - Dedicated `/admin/bulk-orders` remains the status-management screen for approving, processing, completing, or rejecting bulk requests.

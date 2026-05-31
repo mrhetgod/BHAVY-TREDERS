@@ -22,7 +22,7 @@ function FaqPage() {
       <LeadForm
     type="SUPPORT"
     title="FAQ Support Request"
-    description="If the FAQ did not answer your question, submit the detail here. It will save into the admin Requests desk with FAQ as the source page."
+    description="If the FAQ did not answer your question, submit the detail here. It will save into the admin Inquiries dashboard with FAQ as the source page."
     context="FAQ support request"
     sourcePage="FAQ"
   />

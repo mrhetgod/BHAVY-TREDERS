@@ -110,3 +110,10 @@
 - Added `docs/PRODUCTION_AUTH_DEPLOYMENT.md` with Supabase migration options, verification SQL, Turnstile setup, web/API redeploy steps, post-deploy tests, rollback notes, and common errors.
 - Updated env examples and deployment docs to clarify that Supabase JS keys are not used and production auth relies on `DATABASE_URL`, JWT secrets, and Turnstile site/secret keys.
 - Verified Prisma schema validation, API Turnstile/auth tests, API lint/build, web lint/build, and diff whitespace checks.
+
+## 2026-05-31 - Admin-Only Request Routing
+
+- Disabled business admin email/WhatsApp dispatch by default with `ADMIN_OUTBOUND_NOTIFICATIONS_ENABLED=false`; OTP and other direct customer email paths remain separate.
+- Split admin request operations into clearer surfaces: Orders, Bulk Orders, RFQ, and Inquiries instead of one mixed request desk.
+- Added searchable/filterable, summary-card admin views for normal orders, bulk orders, RFQs, and inquiries so submitted records are easier to read and process from the admin panel.
+- Updated env examples and project memory to make the admin dashboard the default source of truth for order/bulk/RFQ/inquiry submissions.
