@@ -3,8 +3,11 @@
 import { useCallback, useEffect, useRef } from "react";
 import Script from "next/script";
 
+const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+const turnstileRequired = process.env.NODE_ENV === "production";
+const safeTurnstileError = "Security verification failed. Please refresh and try again.";
+
 function TurnstileField({ action, onToken }) {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
 
@@ -22,7 +25,7 @@ function TurnstileField({ action, onToken }) {
       "expired-callback": () => onToken(""),
       "error-callback": () => onToken("")
     });
-  }, [action, onToken, siteKey]);
+  }, [action, onToken]);
 
   useEffect(() => {
     renderWidget();
@@ -34,7 +37,15 @@ function TurnstileField({ action, onToken }) {
   }, [renderWidget]);
 
   if (!siteKey) {
-    return null;
+    if (!turnstileRequired) {
+      return null;
+    }
+
+    return (
+      <div className="rounded-[1rem] border border-rose-200 bg-rose-50 p-4 text-sm font-semibold text-rose-700">
+        {safeTurnstileError}
+      </div>
+    );
   }
 
   return (
@@ -50,6 +61,19 @@ function TurnstileField({ action, onToken }) {
   );
 }
 
+function validateTurnstileBeforeSubmit(token) {
+  if (!turnstileRequired) {
+    return { ok: true, message: "" };
+  }
+
+  if (!siteKey || !token) {
+    return { ok: false, message: safeTurnstileError };
+  }
+
+  return { ok: true, message: "" };
+}
+
 export {
-  TurnstileField
+  TurnstileField,
+  validateTurnstileBeforeSubmit
 };

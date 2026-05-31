@@ -23,9 +23,16 @@ Bhavy Traders is a real B2B/B2C industrial cleaning, hygiene and institutional s
 ## Security Decisions
 
 - Verified email OTP is required for new registration; passwords and OTPs are hashed.
+- Customer accounts now have a custom generated security passkey. The raw passkey is shown only once after OTP verification or first legacy passkey setup; only a bcrypt hash is stored.
+- Login checks registered email, mobile number, password, passkey when a passkey exists, active account status, lockout state, and email verification. Error messages stay generic.
+- User forgot-password does not use OTP and is customer-role-only. It requires email, mobile, saved passkey, and a strong new password; admin/staff password recovery is blocked from this route.
+- Lost passkeys are not recoverable. Customers submit a passkey reset request and admins approve/reject it from `/admin/security`; approval generates a new one-time passkey and invalidates the old one.
+- Security events are written to `SecurityLog`: registration, login success/failure/lock, password recovery attempts, password reset success, and passkey reset actions.
 - Protected writes use server-side authentication/ownership checks and production origin validation.
 - Official Brevo HTTPS email and Meta WhatsApp Cloud API only; no unofficial WhatsApp automation.
 - Official Cloudflare Turnstile is implemented for public writes and guest checkout when enabled.
+- Production Turnstile is enforced fail-closed by the API regardless of `PUBLIC_FORM_PROTECTION_REQUIRED`; missing production server secret, missing token, invalid token, or action mismatch rejects protected submissions with a safe generic error.
+- The web Turnstile widget blocks protected form submission in production when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is missing or no token has been completed.
 - Production proxy outages return `503`; local fake-order/lead persistence is not allowed.
 
 ## Data Compatibility
@@ -48,13 +55,3 @@ Migration `0006_communication_profile_system` marks existing active users as ver
 - Public FAQ, contact, support, RFQ, distributor, product-detail, and returns forms should use `LeadForm` with a useful `sourcePage` so admin can understand where the request came from.
 - Admin `/admin/leads` is the combined Requests desk: leads, support/contact/RFQ/distributor records, bulk-order requests, notify-me requests, and notification delivery status should remain visible there.
 - Dedicated `/admin/bulk-orders` remains the status-management screen for approving, processing, completing, or rejecting bulk requests.
-
-## Vercel API Notes
-
-- `apps/api` now has a Vercel function entry at `api/index.ts` and its own `vercel.json`; deploy it as a separate backend project, not inside the `apps/web` frontend project.
-- The web project should keep `NEXT_PUBLIC_API_URL=/api/v1` and set server-only `API_INTERNAL_URL` to the deployed API base URL plus `/api/v1`.
-- The API project needs Supabase PostgreSQL `DATABASE_URL` for runtime and `DIRECT_URL` for Prisma migrations/admin tooling, JWT secrets, `APP_ORIGIN=https://bhavy-treders.vercel.app`, `CORS_ORIGINS=https://bhavy-treders.vercel.app`, secure cookies, throttling, and Turnstile/notification envs before live writes are production-ready.
-- Current live Vercel URLs: web `https://bhavy-treders.vercel.app`, API `https://bhavy-treders-api.vercel.app`.
-- Supabase production project `jtrknjpjcusecmcfsgab` is migrated and catalog-bootstrapped. Runtime `DATABASE_URL` uses the Supabase transaction pooler with Prisma pooler options; `DIRECT_URL` uses the IPv4-compatible session pooler because the direct database host is IPv6-only from this environment.
-- The first production `SUPER_ADMIN` account was bootstrapped for `patelvipulbhai97@gmail.com`; the generated temporary password was copied to the local Windows clipboard and must be rotated after first login.
-- Live health checks pass through both direct API and same-origin web proxy. Public contact/support/RFQ/bulk/register/guest checkout writes still intentionally fail closed until real Cloudflare Turnstile keys are configured.

@@ -8,7 +8,7 @@ import { apiUrl } from "@/lib/api-url";
 import { products as staticProducts } from "@/lib/site-data";
 import { normalizeApiProduct } from "@/lib/product-api-normalizer";
 import { useToast } from "@/components/toast-provider";
-import { TurnstileField } from "@/components/turnstile-field";
+import { TurnstileField, validateTurnstileBeforeSubmit } from "@/components/turnstile-field";
 
 function BulkOrderForm() {
   const toast = useToast();
@@ -64,6 +64,12 @@ function BulkOrderForm() {
     if (!requestedQuantity || requestedQuantity < 1) {
       setError("Requested quantity must be a valid number.");
       toast.show("Enter a valid requested quantity.", "error");
+      return;
+    }
+    const turnstileCheck = validateTurnstileBeforeSubmit(turnstileToken);
+    if (!turnstileCheck.ok) {
+      setError(turnstileCheck.message);
+      toast.show(turnstileCheck.message, "error");
       return;
     }
 

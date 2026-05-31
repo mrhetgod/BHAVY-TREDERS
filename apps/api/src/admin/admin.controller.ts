@@ -11,7 +11,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { LeadType, NotificationStatus, StockStatus } from '@prisma/client';
+import {
+  LeadType,
+  NotificationStatus,
+  PasskeyResetStatus,
+  StockStatus,
+} from '@prisma/client';
 import { Request } from 'express';
 import { Roles } from '../common/decorators/roles.decorator';
 import { AppRole } from '../common/enums/role.enum';
@@ -24,6 +29,7 @@ import {
   BrandPayloadDto,
   CategoryPayloadDto,
   ProductPayloadDto,
+  PasskeyResetReviewDto,
   StockAdjustmentDto,
   SupplierPayloadDto,
   UpdateBulkOrderStatusDto,
@@ -228,6 +234,32 @@ export class AdminController {
   @Get('notifications')
   listNotifications(@Query('status') status?: NotificationStatus) {
     return this.adminService.listNotifications(status);
+  }
+
+  @Get('passkey-reset-requests')
+  listPasskeyResetRequests(@Query('status') status?: PasskeyResetStatus) {
+    return this.adminService.listPasskeyResetRequests(status);
+  }
+
+  @Get('security-logs')
+  listSecurityLogs() {
+    return this.adminService.listSecurityLogs();
+  }
+
+  @Post('passkey-reset/approve')
+  approvePasskeyReset(
+    @Req() request: AdminRequest,
+    @Body() dto: PasskeyResetReviewDto,
+  ) {
+    return this.adminService.approvePasskeyReset(request.user, dto);
+  }
+
+  @Post('passkey-reset/reject')
+  rejectPasskeyReset(
+    @Req() request: AdminRequest,
+    @Body() dto: PasskeyResetReviewDto,
+  ) {
+    return this.adminService.rejectPasskeyReset(request.user, dto);
   }
 
   @Post('notifications/:id/retry')

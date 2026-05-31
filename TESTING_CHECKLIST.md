@@ -18,27 +18,28 @@
 - [x] Web lint and production build passed after product image/admin request changes.
 - [x] Standalone web proxy smoke saved public support and bulk order requests and authenticated admin endpoints saw both records.
 - [x] Browser smoke verified product image frames load, FAQ/returns forms render, and admin Requests shows lead, bulk, notify-me, and delivery sections after admin login.
-- [x] API lint and production build passed after adding Vercel API entry support.
-- [x] Focused order service tests passed after quote line-item validation fix.
-- [x] Prisma generate and API build passed after adding Supabase `DIRECT_URL` support.
-- [x] Supabase production migrations applied successfully.
-- [x] Supabase catalog/master data bootstrapped and product inventory consistency verified.
-- [x] Direct API health responds from `https://bhavy-treders-api.vercel.app/api/v1/public/health`.
-- [x] Same-origin web proxy health responds from `https://bhavy-treders.vercel.app/api/v1/public/health`.
-- [x] Live public products endpoint returns Supabase-backed catalog data through the web proxy.
-- [x] Live admin login succeeds for the bootstrapped `SUPER_ADMIN` account and protected admin leads endpoint returns `200`.
-- [x] Missing Turnstile configuration fails closed for public lead submission with a clean `503`.
+- [x] Prisma schema validation passed for passkey/security migration.
+- [x] API auth unit tests cover passkey login, generic failed login, unverified-login generic error, OTP registration challenge, admin forgot-password blocking, and refresh-token failure behavior.
+- [x] API Turnstile tests cover production fail-closed behavior, missing token, valid action, wrong action, and missing server secret.
+- [x] API lint and production build passed after passkey auth changes.
+- [x] Web lint and production build passed after login/register/recovery/admin security UI changes.
+- [x] Production auth risk checker added and confirmed it fails local placeholder configuration without printing secret values.
 
-Real provider delivery remains a post-deployment validation step because Brevo/SMTP, WhatsApp, and Cloudflare Turnstile production credentials are not configured.
+Production database migration execution and real provider delivery remain post-deployment validation steps because production credentials were not supplied.
 
 ## Post-Deployment Verification
 
 - [ ] GitHub device login completed and clean private repository pushed without bundled catalog PDFs.
-- [x] Supabase project connected, PostgreSQL connection strings captured securely, and production database migrated.
-- [x] API backend service created from the Git-backed repo with core production env vars set.
+- [ ] Supabase CLI authenticated, project created, PostgreSQL `DATABASE_URL` captured securely, and public catalog bucket created.
+- [ ] Render API service created from the Git-backed repo or authenticated Render CLI/API, with all production env vars set.
 - [ ] Netlify production env completed: `API_INTERNAL_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and `NEXT_PUBLIC_CATALOG_ASSET_BASE_URL`.
-- [x] API `/api/v1/public/health` responds from the deployed backend.
+- [ ] API `/api/v1/public/health` responds from Render.
 - [ ] Registration OTP sends through Brevo; wrong/expired/resend behavior works.
+- [ ] Registration OTP verification shows the passkey once, copy button works, and continue stays disabled until the saved checkbox is selected.
+- [ ] Login succeeds with correct email + mobile + password + passkey, fails generically with wrong passkey/mobile/password, and lockout appears after repeated failures.
+- [ ] Forgot password succeeds for a customer with email + mobile + passkey, rejects admin/staff roles, and the user can log in with the new password.
+- [ ] Lost-passkey request appears in `/admin/security`; admin approval shows a new passkey once and the old passkey no longer works.
+- [ ] Security logs appear in `/admin/security` for registration/login/recovery/passkey events.
 - [ ] Turnstile rejects missing/invalid tokens when enabled.
 - [ ] Contact, support, RFQ, bulk and notify-me records save and appear to admin with delivery status.
 - [ ] COD order writes address snapshots, decrements stock and displays actual order/invoice references.

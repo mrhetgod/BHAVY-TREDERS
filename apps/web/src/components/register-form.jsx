@@ -7,8 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { KeyRound, LoaderCircle, UserRoundPlus } from "lucide-react";
 import { z } from "zod";
 import { apiUrl } from "@/lib/api-url";
+import { saveAuthCookies } from "@/lib/customer-store";
+import { SecurityPasskeyCard } from "@/components/security-passkey-card";
 import { useToast } from "@/components/toast-provider";
-import { TurnstileField } from "@/components/turnstile-field";
+import { TurnstileField, validateTurnstileBeforeSubmit } from "@/components/turnstile-field";
 
 const addressSchema = z.object({
   label: z.string().min(2, "Enter an address label."),
@@ -32,7 +34,10 @@ const schema = z.object({
   phone: z.string().regex(/^(\+91)?[6-9]\d{9}$/, "Enter a valid Indian mobile number."),
   gstNumber: z.string().optional().refine((value) => !value || /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(value), "Enter a valid GSTIN."),
   panNumber: z.string().optional(),
-  password: z.string().min(8, "Use at least 8 characters."),
+  password: z.string().regex(
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
+    "Use 8+ characters with uppercase, lowercase, number, and special character."
+  ),
   confirmPassword: z.string().min(8, "Confirm your password."),
   billingAddress: addressSchema,
   sameAsBilling: z.boolean(),
@@ -50,6 +55,7 @@ function RegisterForm() {
   const [verifying, setVerifying] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [challengeKey, setChallengeKey] = useState(0);
+  const [registrationPasskey, setRegistrationPasskey] = useState("");
   const {
     register,
     handleSubmit,
@@ -66,6 +72,12 @@ function RegisterForm() {
   const sameAsBilling = useWatch({ control, name: "sameAsBilling" });
 
   const onSubmit = handleSubmit(async (values) => {
+    const turnstileCheck = validateTurnstileBeforeSubmit(turnstileToken);
+    if (!turnstileCheck.ok) {
+      toast.show(turnstileCheck.message, "error");
+      return;
+    }
+
     const payload = {
       ...values,
       turnstileToken: turnstileToken || undefined,
@@ -110,6 +122,12 @@ function RegisterForm() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message);
+      saveAuthCookies(data);
+      if (data.passkey && data.showPasskeyOnce) {
+        setRegistrationPasskey(data.passkey);
+        toast.show("Email verified. Save your security passkey now.", "success");
+        return;
+      }
       toast.show("Email verified. Your account is ready.", "success");
       startTransition(() => {
         window.location.href = "/account/profile";
@@ -119,6 +137,20 @@ function RegisterForm() {
     } finally {
       setVerifying(false);
     }
+  }
+
+  if (registrationPasskey) {
+    return (
+      <SecurityPasskeyCard
+        passkey={registrationPasskey}
+        continueLabel="I Saved It, Open My Account"
+        onContinue={() => {
+          startTransition(() => {
+            window.location.href = "/account/profile";
+          });
+        }}
+      />
+    );
   }
 
   async function resendOtp() {

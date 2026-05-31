@@ -90,22 +90,23 @@
 - Verified no missing referenced product/category/brand image paths.
 - Verified public support and bulk submissions save through the Next proxy and appear in authenticated admin endpoints.
 
-## 2026-05-27 - Supabase/Vercel API Deployment Preparation
+## 2026-05-30 - Customer Passkey Authentication System
 
-- Added a Vercel-compatible NestJS API function entry under `apps/api/api/index.ts`.
-- Extracted shared API bootstrap configuration so normal Node hosting and Vercel function hosting use the same CORS, validation, security headers, versioning, and Swagger settings.
-- Added `apps/api/vercel.json` for a separate API deployment project rooted at `apps/api`.
-- Fixed quote-to-order checkout conversion so persisted quote JSON must be a valid line-item array before trusted checkout totals are calculated.
-- Added Prisma `DIRECT_URL` support for Supabase migration/admin workflows while keeping `DATABASE_URL` for runtime connections.
-- Confirmed the currently controllable Chrome profile is not logged in to Supabase/GitHub; production Supabase `DATABASE_URL` still requires user login on that tab or manual secure entry into the backend host.
+- Added Prisma migration `0007_passkey_security_system` for hashed passkeys, login/recovery lockout fields, `SecurityLog`, and `PasskeyResetRequest`.
+- Added secure passkey generation in `BT-XXXX-XXXX-XXXX-XXXX` format, bcrypt passkey hashing, mobile/passkey normalization, generic login/recovery failures, and account cooldowns.
+- Kept email OTP registration, but now creates and returns a one-time passkey only after OTP verification creates the actual user.
+- Updated login to require email, mobile, password, and stored passkey; legacy accounts without a passkey get a one-time first-login passkey setup.
+- Added no-OTP user forgot-password flow requiring email, mobile, passkey, and strong new password; admin/staff roles are blocked from that user route.
+- Added lost-passkey request flow and protected admin approval/rejection endpoints. Admin approval rotates the hash and returns the new passkey once.
+- Added frontend passkey card with copy button and saved-confirmation checkbox, updated login/register forms, created `/forgot-password`, `/lost-passkey`, account security status, and `/admin/security`.
+- Verified Prisma client generation, Prisma schema validation, API lint, API build, targeted auth tests, web lint, and web production build.
 
-## 2026-05-29 - Live Supabase And Vercel API Connection
+## 2026-05-30 - Production Auth Risk Defense
 
-- Rotated the Supabase database password from the authenticated dashboard because the connection strings only exposed a password placeholder.
-- Added production `DATABASE_URL` and `DIRECT_URL` to the Vercel API project without printing secret values.
-- Applied all Prisma migrations to Supabase using the IPv4-compatible session pooler after the direct IPv6 host was unreachable from Windows.
-- Bootstrapped production catalog/master data, repaired one hung bootstrap inventory row, and verified product/inventory counts match.
-- Redeployed `bhavy-treders-api` and `bhavy-treders`, then verified direct API health, same-origin proxy health, public product data, homepage, and admin page.
-- Bootstrapped `patelvipulbhai97@gmail.com` as `SUPER_ADMIN`; temporary password was copied to the local Windows clipboard for first login and rotation.
-- Confirmed admin login and authenticated admin leads API access work through the live web proxy.
-- Confirmed public lead submission fails closed with Turnstile `503` because real Cloudflare Turnstile keys are still not configured.
+- Hardened `PublicFormProtectionService` so production protected submissions require Turnstile even if `PUBLIC_FORM_PROTECTION_REQUIRED` is accidentally false.
+- Standardized safe user-facing Turnstile failures to `Security verification failed. Please refresh and try again.` while logging missing production configuration server-side.
+- Added frontend production submission blocking when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is missing or no token is present for register, recovery, public lead, bulk order, notify-me, and guest checkout flows.
+- Added `scripts/check-production-auth-risk.js` and `npm run check:production-auth` to validate production env readiness without printing secrets.
+- Added `docs/PRODUCTION_AUTH_DEPLOYMENT.md` with Supabase migration options, verification SQL, Turnstile setup, web/API redeploy steps, post-deploy tests, rollback notes, and common errors.
+- Updated env examples and deployment docs to clarify that Supabase JS keys are not used and production auth relies on `DATABASE_URL`, JWT secrets, and Turnstile site/secret keys.
+- Verified Prisma schema validation, API Turnstile/auth tests, API lint/build, web lint/build, and diff whitespace checks.

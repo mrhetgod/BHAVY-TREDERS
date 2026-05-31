@@ -56,6 +56,7 @@ const accountNavigation = [
   { href: "/account/inquiry", label: "Inquiry", icon: "support" },
   { href: "/account/quotes", label: "Quotes", icon: "quotes" },
   { href: "/account/invoices", label: "Invoices", icon: "invoice" },
+  { href: "/account/security", label: "Security", icon: "security" },
   { href: "/account/profile", label: "Profile & Addresses", icon: "profile" }
 ];
 
@@ -68,6 +69,7 @@ const adminNavigation = [
   { href: "/admin/products", label: "Products", icon: "products" },
   { href: "/admin/customers", label: "Customers", icon: "customers" },
   { href: "/admin/leads", label: "Requests", icon: "leads" },
+  { href: "/admin/security", label: "Security", icon: "security" },
   { href: "/admin/payments", label: "COD Status", icon: "payments" },
   { href: "/admin/inventory", label: "Inventory", icon: "inventory" },
   { href: "/admin/categories", label: "Categories", icon: "category" },

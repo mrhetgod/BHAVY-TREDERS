@@ -29,6 +29,14 @@ describe('PublicFormProtectionService', () => {
     expect(request).not.toHaveBeenCalled();
   });
 
+  it('requires Turnstile in production even if the required flag is omitted', async () => {
+    values.NODE_ENV = 'production';
+
+    await expect(
+      service.verify(undefined, '127.0.0.1', 'register'),
+    ).rejects.toBeInstanceOf(ServiceUnavailableException);
+  });
+
   it('requires a token when protection is enabled', async () => {
     values.PUBLIC_FORM_PROTECTION_REQUIRED = true;
     values.TURNSTILE_SECRET_KEY = 'secret';
@@ -36,6 +44,15 @@ describe('PublicFormProtectionService', () => {
     await expect(
       service.verify(undefined, '127.0.0.1', 'register'),
     ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('uses the safe generic error for missing tokens', async () => {
+    values.PUBLIC_FORM_PROTECTION_REQUIRED = true;
+    values.TURNSTILE_SECRET_KEY = 'secret';
+
+    await expect(
+      service.verify(undefined, '127.0.0.1', 'register'),
+    ).rejects.toThrow('Security verification failed');
   });
 
   it('accepts a successful token for the intended action', async () => {

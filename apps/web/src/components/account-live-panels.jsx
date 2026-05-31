@@ -182,6 +182,7 @@ function AccountProfileLive() {
         <MetricCard label="Completed orders" value={String(user.orderSummary?.completedOrders ?? 0)} note="Delivered orders" />
         <MetricCard label="Cancelled orders" value={String(user.orderSummary?.cancelledOrders ?? 0)} note="Cancelled orders" />
       </section>
+      <AccountSecurityPanel user={user} compact />
       <section className="table-panel rounded-[2rem] p-6">
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -311,7 +312,48 @@ function AccountSectionLive({ section }) {
     return <RequestPanel title="Inquiry" records={inquiries} />;
   }
 
+  if (section === "security") {
+    return user ? <AccountSecurityPanel user={user} /> : <LoginNotice />;
+  }
+
   return <DataPanel title={slugToLabel(section)} columns={["Status"]} rows={[]} emptyState="No saved records yet." />;
+}
+
+function AccountSecurityPanel({ user, compact = false }) {
+  const passkey = user.passkey ?? {};
+  return (
+    <section className="table-panel rounded-[2rem] p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Security</p>
+          <h2 className="mt-2 text-2xl font-black text-[var(--primary-deep)]">
+            {compact ? "Passkey status" : "Account security"}
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-7 text-[var(--muted)]">
+            We never show your actual passkey after creation. If it is lost, request a new passkey for admin approval.
+          </p>
+        </div>
+        <Link href="/lost-passkey" className="rounded-[1rem] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-white">
+          Request New Passkey
+        </Link>
+      </div>
+      <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ProfileValue label="Passkey Status" value={passkey.active ? "Active" : "Setup required"} />
+        <ProfileValue label="Passkey Created" value={formatDate(passkey.createdAt)} />
+        <ProfileValue label="Last Rotated" value={formatDate(passkey.lastRotatedAt)} />
+        <ProfileValue label="Last Password Change" value={formatDate(user.lastPasswordChangedAt)} />
+      </div>
+      {!compact ? (
+        <div className="mt-5 rounded-[1rem] bg-[var(--surface-soft)] p-4 text-sm leading-7 text-[var(--muted)]">
+          Login requires your email, mobile number, password, and saved passkey. Password recovery for customer accounts also uses this passkey instead of OTP.
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function formatDate(value) {
+  return value ? new Date(value).toLocaleDateString("en-IN") : "-";
 }
 
 function RequestPanel({ title, records }) {

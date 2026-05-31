@@ -4,6 +4,8 @@
 
 Use Netlify for the Next.js website at `https://<site-name>.netlify.app`, Render for the Nest API at `https://<api-name>.onrender.com`, and Supabase PostgreSQL plus Storage. This matches the current separate web/API architecture and avoids requiring a custom domain.
 
+Before deploying the passkey authentication release, follow `docs/PRODUCTION_AUTH_DEPLOYMENT.md` for the Supabase migration verification SQL, Turnstile fail-closed checks, and post-deploy auth test cases.
+
 Render's free web service can sleep during inactivity and is not a high-availability production SLA. It is suitable for initial launch validation and light traffic; upgrade the API service when consistent response time becomes necessary.
 
 ## Frontend: Netlify
@@ -52,7 +54,7 @@ Product images under `apps/web/public` remain deployable static assets where rea
 - Without WhatsApp credentials, saved notification records remain `MANUAL_REQUIRED`, with an admin-only click-to-chat action.
 - Keep `NOTIFICATION_RETRY_INTERVAL_MS=300000` and `NOTIFICATION_MAX_ATTEMPTS=3` unless business operations require a different bounded retry policy.
 - OTP account activation intentionally fails closed when Email cannot deliver a code.
-- Set up Cloudflare Turnstile in Netlify (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) and Render (`TURNSTILE_SECRET_KEY`) before enabling `PUBLIC_FORM_PROTECTION_REQUIRED=true`; the included public-form and guest-checkout verification then fails closed on invalid tokens.
+- Set up Cloudflare Turnstile in Netlify (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) and Render (`TURNSTILE_SECRET_KEY`) before launch. Production protected submissions fail closed if the server secret is missing, even if `PUBLIC_FORM_PROTECTION_REQUIRED` is accidentally misconfigured.
 
 ## SEO Setup
 

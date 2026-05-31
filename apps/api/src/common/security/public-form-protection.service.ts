@@ -11,6 +11,9 @@ type TurnstileVerification = {
   action?: string;
 };
 
+const SAFE_TURNSTILE_ERROR =
+  'Security verification failed. Please refresh and try again.';
+
 @Injectable()
 export class PublicFormProtectionService {
   private readonly logger = new Logger(PublicFormProtectionService.name);
@@ -22,9 +25,13 @@ export class PublicFormProtectionService {
     remoteIp: string | undefined,
     action: string,
   ) {
-    const required =
+    const explicitlyRequired =
       this.configService.get<boolean>('PUBLIC_FORM_PROTECTION_REQUIRED') ??
       false;
+    const isProduction =
+      (this.configService.get<string>('NODE_ENV') ?? process.env.NODE_ENV) ===
+      'production';
+    const required = explicitlyRequired || isProduction;
     const secret =
       this.configService.get<string>('TURNSTILE_SECRET_KEY')?.trim() ?? '';
 
@@ -33,15 +40,15 @@ export class PublicFormProtectionService {
     }
 
     if (!secret) {
-      throw new ServiceUnavailableException(
-        'Security verification is temporarily unavailable.',
+      this.logger.error(
+        'Turnstile verification failed or missing production configuration.',
       );
+      throw new ServiceUnavailableException(SAFE_TURNSTILE_ERROR);
     }
 
     if (!token) {
-      throw new BadRequestException(
-        'Complete the security verification and try again.',
-      );
+      this.logger.warn('Turnstile verification failed: missing token.');
+      throw new BadRequestException(SAFE_TURNSTILE_ERROR);
     }
 
     const form = new URLSearchParams({
@@ -65,9 +72,8 @@ export class PublicFormProtectionService {
       const result = (await response.json()) as TurnstileVerification;
 
       if (!response.ok || !result.success || result.action !== action) {
-        throw new BadRequestException(
-          'Security verification failed. Please try again.',
-        );
+        this.logger.warn('Turnstile verification failed: invalid token.');
+        throw new BadRequestException(SAFE_TURNSTILE_ERROR);
       }
     } catch (error) {
       if (error instanceof BadRequestException) {
@@ -75,9 +81,7 @@ export class PublicFormProtectionService {
       }
 
       this.logger.warn('Turnstile Siteverify request failed.');
-      throw new ServiceUnavailableException(
-        'Security verification is temporarily unavailable.',
-      );
+      throw new ServiceUnavailableException(SAFE_TURNSTILE_ERROR);
     }
   }
 }

@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, Send } from "lucide-react";
 import { apiUrl } from "@/lib/api-url";
 import { useToast } from "@/components/toast-provider";
-import { TurnstileField } from "@/components/turnstile-field";
+import { TurnstileField, validateTurnstileBeforeSubmit } from "@/components/turnstile-field";
 const schema = z.object({
   name: z.string().min(2, "Please enter the contact name."),
   companyName: z.string().min(2, "Please enter the business or institution name."),
@@ -44,6 +44,13 @@ function LeadForm({
   const onSubmit = handleSubmit(async (values) => {
     setServerMessage(null);
     setRequestState("idle");
+    const turnstileCheck = validateTurnstileBeforeSubmit(turnstileToken);
+    if (!turnstileCheck.ok) {
+      setRequestState("error");
+      setServerMessage(turnstileCheck.message);
+      toast.show(turnstileCheck.message, "error");
+      return;
+    }
     const payload = {
       ...values,
       type,

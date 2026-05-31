@@ -29,16 +29,19 @@
 | FAQ and Return Policy pages could not submit admin-visible requests | Added support request forms with preserved `sourcePage` context |
 | Admin Requests did not show all customer request types together | Requests now aggregates leads, bulk orders, notify-me requests, and delivery status |
 | Proxy POST smoke requests could fail when clients sent `Expect` | The Next API proxy now strips `Expect` before forwarding upstream |
-| Quote-to-order conversion assigned raw Prisma JSON to checkout line items | Quote JSON is now validated and normalized before trusted quote checkout continues |
-| API could not be deployed as a separate Vercel backend project | Added a Vercel API function entry and shared Nest bootstrap config for `apps/api` |
-| Vercel API build omitted Nest CLI dev dependencies because `NODE_ENV=production` was set during install | API project install command now uses `npm ci --include=dev` |
-| Prisma migrations could not reach Supabase direct database host from this IPv4-only environment | Used Supabase session pooler for `DIRECT_URL` while keeping transaction pooler for serverless runtime |
-| Production catalog bootstrap hung with one inventory row missing after a duplicate long-running process | Stopped the duplicate/hung bootstrap process, repaired the missing inventory row, and verified every product has inventory |
+| Customer login relied only on email/password | Login now verifies email, mobile, password, stored passkey hash, active status, verification status, and cooldown state |
+| New users had no second-factor-style recovery secret | OTP-verified registration now generates a strong one-time passkey and stores only its bcrypt hash |
+| Forgot password could have been OTP-dependent or too weak | User forgot-password now uses email, mobile, passkey, and a strong new password; admin/staff roles are blocked |
+| Lost passkeys had no safe recovery process | Added customer reset request plus admin approve/reject flow with one-time passkey regeneration |
+| Auth failures lacked security event tracking | Added `SecurityLog` records for registration, login, recovery, lockout, and passkey reset events |
+| Production Turnstile could be weakened by a missing/false required flag | API now treats production as Turnstile-required for protected routes and fails closed on missing server secret/token/invalid action |
+| Protected web forms could submit even when production public Turnstile key was missing | Frontend now blocks protected submissions in production and shows a safe refresh-and-try-again message |
+| Production auth readiness depended on manual memory | Added `npm run check:production-auth` and a step-by-step production auth deployment runbook |
 
 ## Deployment-Dependent Items
 
-- Provider credentials are required to test real Brevo Email, Meta WhatsApp, and Turnstile behavior.
-- Live API/Supabase are connected, but public write flows remain held until Cloudflare Turnstile site/secret keys are configured.
+- Provider credentials are required to test real Brevo Email, Meta WhatsApp, Turnstile and Supabase behavior.
+- Netlify project and public subdomain are reserved, but live deployment is intentionally held until Render/Supabase/Turnstile/catalog credentials are configured.
 - GitHub upload is blocked until account device login is completed. Oversized catalog PDFs are excluded from the prepared upload snapshot because GitHub rejects files over 100 MB.
 - Incomplete legacy customer addresses cannot be safely auto-filled and must be completed once in Profile.
 - Card/UPI payment remains intentionally unavailable until a real verified gateway workflow is built.

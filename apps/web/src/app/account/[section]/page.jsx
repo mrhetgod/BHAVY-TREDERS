@@ -7,7 +7,8 @@ const supportedSections = new Set([
   "cart",
   "wishlist",
   "bulk-orders",
-  "inquiry"
+  "inquiry",
+  "security"
 ]);
 
 async function AccountSectionPage({ params }) {

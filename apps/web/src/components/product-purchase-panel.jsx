@@ -8,7 +8,7 @@ import { apiUrl } from "@/lib/api-url";
 import { getDisplayPrice, isRFQVariant } from "@/lib/product-variants";
 import { formatCurrency } from "@/lib/utils";
 import { useToast } from "@/components/toast-provider";
-import { TurnstileField } from "@/components/turnstile-field";
+import { TurnstileField, validateTurnstileBeforeSubmit } from "@/components/turnstile-field";
 
 function ProductPurchasePanel({ product, brand }) {
   const toast = useToast();
@@ -111,6 +111,12 @@ function ProductPurchasePanel({ product, brand }) {
 
     if (!currentUser && !contact) {
       setError("Enter a phone number or email so we can notify you when stock returns.");
+      return;
+    }
+    const turnstileCheck = validateTurnstileBeforeSubmit(turnstileToken);
+    if (!turnstileCheck.ok) {
+      setError(turnstileCheck.message);
+      toast.show(turnstileCheck.message, "error");
       return;
     }
 

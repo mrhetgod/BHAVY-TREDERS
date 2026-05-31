@@ -21,6 +21,7 @@ import {
   PackageCheck,
   Repeat2,
   ScrollText,
+  ShieldCheck,
   Settings,
   ShoppingCart,
   Truck,
@@ -50,6 +51,7 @@ const iconMap = {
   complaints: MessageSquareWarning,
   reports: FileChartColumnIncreasing,
   cms: FileCog,
+  security: ShieldCheck,
   settings: Settings
 };
 

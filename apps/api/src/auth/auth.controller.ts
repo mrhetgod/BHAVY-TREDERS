@@ -12,6 +12,10 @@ import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
+import {
+  ForgotPasswordDto,
+  PasskeyResetRequestDto,
+} from './dto/password-recovery.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { RegisterDto } from './dto/register.dto';
 import {
@@ -33,9 +37,10 @@ export class AuthController {
   @Throttle({ default: { ttl: 60000, limit: 6 } })
   async login(
     @Body() dto: LoginDto,
+    @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const result = await this.authService.login(dto);
+    const result = await this.authService.login(dto, requestMeta(request));
     setAuthCookies(response, result.accessToken, result.refreshToken);
     return toPublicAuthResponse(result);
   }
@@ -48,18 +53,50 @@ export class AuthController {
       request.ip,
       'register',
     );
-    return this.authService.register(dto);
+    return this.authService.register(dto, requestMeta(request));
   }
 
   @Post('verify-email-otp')
   @Throttle({ default: { ttl: 60000, limit: 8 } })
   async verifyEmailOtp(
     @Body() dto: VerifyEmailOtpDto,
+    @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const result = await this.authService.verifyEmailOtp(dto);
+    const result = await this.authService.verifyEmailOtp(
+      dto,
+      requestMeta(request),
+    );
     setAuthCookies(response, result.accessToken, result.refreshToken);
     return toPublicAuthResponse(result);
+  }
+
+  @Post('forgot-password')
+  @Throttle({ default: { ttl: 60000, limit: 4 } })
+  async forgotPassword(
+    @Body() dto: ForgotPasswordDto,
+    @Req() request: Request,
+  ) {
+    await this.formProtection.verify(
+      dto.turnstileToken,
+      request.ip,
+      'forgot-password',
+    );
+    return this.authService.forgotPassword(dto, requestMeta(request));
+  }
+
+  @Post('passkey-reset-request')
+  @Throttle({ default: { ttl: 60000, limit: 3 } })
+  async requestPasskeyReset(
+    @Body() dto: PasskeyResetRequestDto,
+    @Req() request: Request,
+  ) {
+    await this.formProtection.verify(
+      dto.turnstileToken,
+      request.ip,
+      'passkey-reset-request',
+    );
+    return this.authService.requestPasskeyReset(dto, requestMeta(request));
   }
 
   @Post('resend-email-otp')
@@ -138,6 +175,9 @@ function toPublicAuthResponse(
 ) {
   return {
     user: result.user,
+    passkey: result.passkey,
+    showPasskeyOnce: result.showPasskeyOnce,
+    passkeySetupRequired: result.passkeySetupRequired,
   };
 }
 
@@ -186,4 +226,11 @@ function durationToMs(value: string | undefined, fallbackMs: number) {
   };
 
   return amount * multipliers[unit];
+}
+
+function requestMeta(request: Request) {
+  return {
+    ipAddress: request.ip,
+    userAgent: request.headers['user-agent'],
+  };
 }

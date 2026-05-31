@@ -49,6 +49,12 @@ export class AccountService {
         shippingAddress: true,
         emailVerifiedAt: true,
         isActive: true,
+        passkeyCreatedAt: true,
+        passkeyLastRotatedAt: true,
+        passkeyMustRotate: true,
+        lastLoginAt: true,
+        lastPasswordChangedAt: true,
+        accountStatus: true,
         createdAt: true,
         addresses: {
           orderBy: [{ isDefaultShipping: 'desc' }, { createdAt: 'asc' }],
@@ -89,6 +95,12 @@ export class AccountService {
 
     return {
       ...user,
+      passkey: {
+        active: Boolean(user.passkeyCreatedAt),
+        createdAt: user.passkeyCreatedAt,
+        lastRotatedAt: user.passkeyLastRotatedAt,
+        mustRotate: user.passkeyMustRotate,
+      },
       orderSummary: {
         totalOrders,
         completedOrders,

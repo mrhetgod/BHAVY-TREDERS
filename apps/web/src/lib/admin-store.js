@@ -65,6 +65,10 @@ const adminApi = {
   notifyRequests: () => adminRequest("/admin/notify-requests"),
   notifications: (params = {}) => adminRequest(`/admin/notifications${queryString(params)}`),
   retryNotification: (id) => adminRequest(`/admin/notifications/${id}/retry`, { method: "POST" }),
+  passkeyResetRequests: (params = {}) => adminRequest(`/admin/passkey-reset-requests${queryString(params)}`),
+  securityLogs: () => adminRequest("/admin/security-logs"),
+  approvePasskeyReset: (requestId, notes) => adminRequest("/admin/passkey-reset/approve", { method: "POST", body: JSON.stringify({ requestId, notes }) }),
+  rejectPasskeyReset: (requestId, notes) => adminRequest("/admin/passkey-reset/reject", { method: "POST", body: JSON.stringify({ requestId, notes }) }),
   reports: () => adminRequest("/admin/reports")
 };
 

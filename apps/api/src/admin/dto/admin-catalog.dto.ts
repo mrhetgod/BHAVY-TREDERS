@@ -241,3 +241,12 @@ export class UpdateBulkOrderStatusDto {
   @IsEnum(BulkOrderStatus)
   status!: BulkOrderStatus;
 }
+
+export class PasskeyResetReviewDto {
+  @IsString()
+  requestId!: string;
+
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}

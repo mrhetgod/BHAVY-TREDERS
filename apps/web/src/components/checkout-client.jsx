@@ -7,7 +7,7 @@ import { addAddress, addOrder, getCartItems, getCurrentUser } from "@/lib/custom
 import { products } from "@/lib/site-data";
 import { formatCurrency } from "@/lib/utils";
 import { useToast } from "@/components/toast-provider";
-import { TurnstileField } from "@/components/turnstile-field";
+import { TurnstileField, validateTurnstileBeforeSubmit } from "@/components/turnstile-field";
 
 function CheckoutClient({ checkoutSteps, shippingOptions }) {
   const router = useRouter();
@@ -112,6 +112,14 @@ function CheckoutClient({ checkoutSteps, shippingOptions }) {
     if (user.id && (!selectedShipping || !selectedBilling)) {
       toast.show("Select billing and shipping addresses before placing your order.", "warning");
       return;
+    }
+    if (!user.id) {
+      const turnstileCheck = validateTurnstileBeforeSubmit(turnstileToken);
+      if (!turnstileCheck.ok) {
+        setErrorMessage(turnstileCheck.message);
+        toast.show(turnstileCheck.message, "error");
+        return;
+      }
     }
     const lineItems = cartItems.map((item) => {
       const product = products.find((entry) => entry.slug === item.productSlug);

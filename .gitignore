@@ -23,3 +23,5 @@ apps/web/public/catalogs/*.pdf
 # Local Netlify folder
 .netlify
 .vercel
+
+.vercel

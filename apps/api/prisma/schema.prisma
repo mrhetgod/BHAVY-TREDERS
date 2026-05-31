@@ -5,7 +5,6 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
 }
 
 enum Role {
@@ -110,6 +109,12 @@ enum NotificationEventType {
   OTP
 }
 
+enum PasskeyResetStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model User {
   id               String      @id @default(cuid())
   email            String      @unique
@@ -131,6 +136,17 @@ model User {
   role             Role
   isActive         Boolean     @default(true)
   emailVerifiedAt  DateTime?
+  passkeyHash      String?
+  passkeyCreatedAt DateTime?
+  passkeyLastRotatedAt DateTime?
+  passkeyMustRotate Boolean    @default(false)
+  failedLoginAttempts Int      @default(0)
+  loginLockedUntil DateTime?
+  failedRecoveryAttempts Int   @default(0)
+  recoveryLockedUntil DateTime?
+  lastLoginAt      DateTime?
+  lastPasswordChangedAt DateTime?
+  accountStatus    String      @default("ACTIVE")
   leadsAssigned    Lead[]      @relation("LeadAssignedTo")
   leadsSubmitted   Lead[]      @relation("LeadSubmittedBy")
   quotesCreated    Quote[]     @relation("QuoteCreatedBy")
@@ -143,8 +159,15 @@ model User {
   bulkOrders        BulkOrder[]
   notifyRequests    NotifyRequest[]
   auditLogs        AuditLog[]
+  securityLogs     SecurityLog[]
+  passkeyResetRequests PasskeyResetRequest[] @relation("PasskeyResetUser")
+  reviewedPasskeyResetRequests PasskeyResetRequest[] @relation("PasskeyResetReviewer")
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
+
+  @@index([phone])
+  @@index([loginLockedUntil])
+  @@index([recoveryLockedUntil])
 }
 
 model Address {
@@ -503,6 +526,42 @@ model AuditLog {
   payload    Json?
   createdAt  DateTime @default(now())
   actor      User     @relation(fields: [actorId], references: [id])
+}
+
+model SecurityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  eventType String
+  ipAddress String?
+  userAgent String?
+  success   Boolean  @default(false)
+  message   String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([eventType, createdAt])
+  @@index([success, createdAt])
+}
+
+model PasskeyResetRequest {
+  id                   String             @id @default(cuid())
+  userId               String
+  user                 User               @relation("PasskeyResetUser", fields: [userId], references: [id], onDelete: Cascade)
+  email                String
+  mobile               String
+  status               PasskeyResetStatus @default(PENDING)
+  requestedAt          DateTime           @default(now())
+  reviewedAt           DateTime?
+  reviewedByAdminId    String?
+  reviewedByAdmin      User?              @relation("PasskeyResetReviewer", fields: [reviewedByAdminId], references: [id], onDelete: SetNull)
+  notes                String?
+  requesterIpAddress   String?
+  requesterUserAgent   String?
+
+  @@index([status, requestedAt])
+  @@index([userId, requestedAt])
 }
 
 model EmailVerificationChallenge {

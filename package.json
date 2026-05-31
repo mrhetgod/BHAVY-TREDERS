@@ -22,6 +22,7 @@
     "prisma:seed": "npm --prefix apps/api run prisma:seed",
     "prisma:bootstrap-catalog": "npm --prefix apps/api run prisma:bootstrap-catalog",
     "prisma:bootstrap-admin": "npm --prefix apps/api run prisma:bootstrap-admin",
+    "check:production-auth": "node scripts/check-production-auth-risk.js",
     "docker:up": "docker compose up --build -d",
     "docker:down": "docker compose down"
   }

@@ -8,10 +8,13 @@ import {
   LeadType,
   NotificationStatus,
   OrderStatus,
+  PasskeyResetStatus,
   PaymentStatus,
   Prisma,
+  Role,
   StockStatus,
 } from '@prisma/client';
+import { generatePasskey, hashPasskey } from '../auth/passkey.util';
 import { RestockNotificationService } from '../notifications/restock-notification.service';
 import { NotificationService } from '../notifications/notification.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -21,6 +24,7 @@ import {
   ProductPayloadDto,
   StockAdjustmentDto,
   SupplierPayloadDto,
+  PasskeyResetReviewDto,
   UpdateBulkOrderStatusDto,
   UpdateOrderStatusPayloadDto,
   UpdateProductPayloadDto,
@@ -41,6 +45,12 @@ const adminProductInclude = {
     },
   },
 } satisfies Prisma.ProductInclude;
+
+const CUSTOMER_RECOVERY_ROLES = new Set<Role>([
+  Role.REGISTERED_CUSTOMER,
+  Role.PERMANENT_CUSTOMER,
+  Role.DEALER_DISTRIBUTOR,
+]);
 
 function labelToSlug(value: string) {
   return value
@@ -937,6 +947,172 @@ export class AdminService {
       orderBy: { createdAt: 'desc' },
       take: 300,
     });
+  }
+
+  listPasskeyResetRequests(status?: PasskeyResetStatus) {
+    if (status && !Object.values(PasskeyResetStatus).includes(status)) {
+      throw new BadRequestException('Invalid passkey reset status filter.');
+    }
+
+    return this.prisma.passkeyResetRequest.findMany({
+      where: { status },
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phone: true,
+            companyName: true,
+            role: true,
+            isActive: true,
+          },
+        },
+        reviewedByAdmin: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            role: true,
+          },
+        },
+      },
+      orderBy: { requestedAt: 'desc' },
+      take: 300,
+    });
+  }
+
+  listSecurityLogs() {
+    return this.prisma.securityLog.findMany({
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            role: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 300,
+    });
+  }
+
+  async approvePasskeyReset(actor: AdminActor, dto: PasskeyResetReviewDto) {
+    const request = await this.prisma.passkeyResetRequest.findUnique({
+      where: { id: dto.requestId },
+      include: { user: true },
+    });
+
+    if (!request || request.status !== PasskeyResetStatus.PENDING) {
+      throw new NotFoundException('Pending passkey reset request not found.');
+    }
+    if (!CUSTOMER_RECOVERY_ROLES.has(request.user.role)) {
+      throw new BadRequestException(
+        'Only customer passkey reset requests can be approved here.',
+      );
+    }
+
+    const passkey = generatePasskey();
+    const now = new Date();
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: request.userId },
+        data: {
+          passkeyHash: await hashPasskey(passkey),
+          passkeyCreatedAt: request.user.passkeyCreatedAt ?? now,
+          passkeyLastRotatedAt: now,
+          passkeyMustRotate: false,
+          failedLoginAttempts: 0,
+          loginLockedUntil: null,
+          failedRecoveryAttempts: 0,
+          recoveryLockedUntil: null,
+        },
+      });
+      await tx.passkeyResetRequest.update({
+        where: { id: request.id },
+        data: {
+          status: PasskeyResetStatus.APPROVED,
+          reviewedAt: now,
+          reviewedByAdminId: actor.userId,
+          notes: dto.notes,
+        },
+      });
+      await tx.securityLog.create({
+        data: {
+          userId: request.userId,
+          eventType: 'PASSKEY_RESET_APPROVED',
+          success: true,
+          message: 'Admin approved passkey reset and generated a new passkey.',
+          metadata: { requestId: request.id, reviewedByAdminId: actor.userId },
+        },
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: actor.userId,
+          action: 'PASSKEY_RESET_APPROVED',
+          entityType: 'PasskeyResetRequest',
+          entityId: request.id,
+          payload: { userId: request.userId },
+        },
+      });
+    });
+
+    return {
+      success: true,
+      requestId: request.id,
+      passkey,
+      showPasskeyOnce: true,
+      message:
+        'New passkey generated. Share it securely with the verified customer. It will not be shown again.',
+    };
+  }
+
+  async rejectPasskeyReset(actor: AdminActor, dto: PasskeyResetReviewDto) {
+    const request = await this.prisma.passkeyResetRequest.findUnique({
+      where: { id: dto.requestId },
+    });
+
+    if (!request || request.status !== PasskeyResetStatus.PENDING) {
+      throw new NotFoundException('Pending passkey reset request not found.');
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.passkeyResetRequest.update({
+        where: { id: request.id },
+        data: {
+          status: PasskeyResetStatus.REJECTED,
+          reviewedAt: new Date(),
+          reviewedByAdminId: actor.userId,
+          notes: dto.notes,
+        },
+      });
+      await tx.securityLog.create({
+        data: {
+          userId: request.userId,
+          eventType: 'PASSKEY_RESET_REJECTED',
+          success: true,
+          message: 'Admin rejected passkey reset request.',
+          metadata: { requestId: request.id, reviewedByAdminId: actor.userId },
+        },
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: actor.userId,
+          action: 'PASSKEY_RESET_REJECTED',
+          entityType: 'PasskeyResetRequest',
+          entityId: request.id,
+          payload: { userId: request.userId },
+        },
+      });
+    });
+
+    return {
+      success: true,
+      requestId: request.id,
+      message: 'Passkey reset request rejected.',
+    };
   }
 
   retryNotification(id: string) {
