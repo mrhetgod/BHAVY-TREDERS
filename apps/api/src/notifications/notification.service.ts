@@ -268,6 +268,7 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
   }
 
   async sendOtpEmail(email: string, otp: string, expiresInMinutes: number) {
+    this.ensureEmailDeliveryConfigured();
     const result = await this.deliverEmail(
       email,
       'Your Bhavy Traders verification code',
@@ -280,6 +281,26 @@ export class NotificationService implements OnModuleInit, OnModuleDestroy {
         'Email verification is configured but the verification email could not be delivered. Please try again shortly.',
       );
     }
+  }
+
+  ensureEmailDeliveryConfigured() {
+    if (this.isEmailDeliveryConfigured()) {
+      return;
+    }
+
+    throw new ServiceUnavailableException(
+      'Email verification is not available right now. Please contact Bhavy Traders to create your account.',
+    );
+  }
+
+  private isEmailDeliveryConfigured() {
+    const fromEmail =
+      this.config.get<string>('EMAIL_FROM')?.trim() ??
+      this.config.get<string>('MAIL_FROM')?.trim();
+    const brevoConfigured =
+      this.config.get<string>('EMAIL_PROVIDER') === 'brevo' &&
+      Boolean(this.config.get<string>('BREVO_API_KEY')?.trim());
+    return Boolean(fromEmail && (brevoConfigured || this.transporter));
   }
 
   private async deliverEmail(

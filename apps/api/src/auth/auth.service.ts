@@ -212,6 +212,8 @@ export class AuthService {
       throw new ConflictException('A customer account already exists.');
     }
 
+    this.notifications.ensureEmailDeliveryConfigured();
+
     const otp = generateOtp();
     const expiryMinutes =
       this.configService.get<number>('OTP_EXPIRY_MINUTES') ?? 10;
@@ -529,6 +531,7 @@ export class AuthService {
 
   async resendEmailOtp(dto: ResendEmailOtpDto) {
     const email = sanitizeAuthIdentifier(dto.email);
+    this.notifications.ensureEmailDeliveryConfigured();
     const challenge = await this.prisma.emailVerificationChallenge.findUnique({
       where: { email },
     });

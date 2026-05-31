@@ -25,6 +25,7 @@
 - [x] Web lint and production build passed after login/register/recovery/admin security UI changes.
 - [x] Production auth risk checker added and confirmed it fails local placeholder configuration without printing secret values.
 - [x] API lint, API unit tests, API build, web lint, web build, diff whitespace check, and built route smoke passed after admin-only order/bulk/RFQ/inquiry routing changes.
+- [x] Register/login forms now show persistent inline failures and time out stalled auth requests instead of relying only on temporary toast messages.
 
 Production database migration execution and real provider delivery remain post-deployment validation steps because production credentials were not supplied.
 
@@ -36,6 +37,7 @@ Production database migration execution and real provider delivery remain post-d
 - [ ] Netlify production env completed: `API_INTERNAL_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and `NEXT_PUBLIC_CATALOG_ASSET_BASE_URL`.
 - [ ] API `/api/v1/public/health` responds from Render.
 - [ ] Registration OTP sends through Brevo; wrong/expired/resend behavior works.
+- [ ] Production API email provider is configured so register OTP delivery can complete.
 - [ ] Registration OTP verification shows the passkey once, copy button works, and continue stays disabled until the saved checkbox is selected.
 - [ ] Login succeeds with correct email + mobile + password + passkey, fails generically with wrong passkey/mobile/password, and lockout appears after repeated failures.
 - [ ] Forgot password succeeds for a customer with email + mobile + passkey, rejects admin/staff roles, and the user can log in with the new password.

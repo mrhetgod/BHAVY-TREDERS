@@ -12,6 +12,8 @@ import { SecurityPasskeyCard } from "@/components/security-passkey-card";
 import { useToast } from "@/components/toast-provider";
 import { TurnstileField, validateTurnstileBeforeSubmit } from "@/components/turnstile-field";
 
+const requestTimeoutMs = 15000;
+
 const addressSchema = z.object({
   label: z.string().min(2, "Enter an address label."),
   contactName: z.string().min(2, "Enter contact name."),
@@ -56,6 +58,8 @@ function RegisterForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [challengeKey, setChallengeKey] = useState(0);
   const [registrationPasskey, setRegistrationPasskey] = useState("");
+  const [formMessage, setFormMessage] = useState("");
+  const [formState, setFormState] = useState("idle");
   const {
     register,
     handleSubmit,
@@ -72,9 +76,11 @@ function RegisterForm() {
   const sameAsBilling = useWatch({ control, name: "sameAsBilling" });
 
   const onSubmit = handleSubmit(async (values) => {
+    setFormMessage("");
+    setFormState("idle");
     const turnstileCheck = validateTurnstileBeforeSubmit(turnstileToken);
     if (!turnstileCheck.ok) {
-      toast.show(turnstileCheck.message, "error");
+      showFormError(turnstileCheck.message);
       return;
     }
 
@@ -92,7 +98,7 @@ function RegisterForm() {
       shippingAddress: values.sameAsBilling ? undefined : values.shippingAddress
     };
     try {
-      const response = await fetch(apiUrl("/auth/register"), {
+      const response = await fetchWithTimeout(apiUrl("/auth/register"), {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -102,13 +108,24 @@ function RegisterForm() {
       if (!response.ok) throw new Error(Array.isArray(data.message) ? data.message.join(" ") : data.message);
       setPendingEmail(values.email);
       setMaskedEmail(data.emailMasked ?? values.email);
+      setFormState("success");
+      setFormMessage("Verification code sent. Check your email and enter the six-digit code.");
       toast.show("Verification code sent to your email.", "success");
     } catch (error) {
       setChallengeKey((value) => value + 1);
       setTurnstileToken("");
-      toast.show(error.message || "Registration could not be started.", "error");
+      showFormError(getSafeErrorMessage(error, "Registration could not be started."));
     }
+  }, (formErrors) => {
+    const message = getFirstFormError(formErrors) ?? "Please complete all required fields and try again.";
+    showFormError(message);
   });
+
+  function showFormError(message) {
+    setFormState("error");
+    setFormMessage(message);
+    toast.show(message, "error");
+  }
 
   async function verifyOtp(event) {
     event.preventDefault();
@@ -191,6 +208,7 @@ function RegisterForm() {
   return (
     <form onSubmit={onSubmit} className="section-frame rounded-[0.35rem] p-6 sm:p-8">
       <h2 className="text-xl font-black">Account details</h2>
+      <FormNotice state={formState} message={formMessage} />
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         <InputField register={register} errors={errors} name="fullName" label="Full Name" />
         <InputField register={register} errors={errors} name="companyName" label="Company Name" />
@@ -217,6 +235,7 @@ function RegisterForm() {
         </button>
         <Link href="/login" className="text-sm font-bold text-black">Already registered? Login</Link>
       </div>
+      <FormNotice state={formState} message={formMessage} />
     </form>
   );
 }
@@ -265,6 +284,45 @@ function Field({ label, error, children }) {
       {error ? <span className="mt-2 block text-xs text-rose-600">{error}</span> : null}
     </label>
   );
+}
+
+function FormNotice({ state, message }) {
+  if (!message) return null;
+  const className = state === "success"
+    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+    : "border-rose-200 bg-rose-50 text-rose-700";
+  return (
+    <div className={`mt-4 rounded-[0.8rem] border px-4 py-3 text-sm font-semibold ${className}`}>
+      {message}
+    </div>
+  );
+}
+
+function getFirstFormError(errors) {
+  for (const value of Object.values(errors)) {
+    if (!value) continue;
+    if (typeof value.message === "string") return value.message;
+    if (typeof value === "object") {
+      const nested = getFirstFormError(value);
+      if (nested) return nested;
+    }
+  }
+  return null;
+}
+
+function getSafeErrorMessage(error, fallback) {
+  if (error?.name === "AbortError") {
+    return "Request timed out. Please check your connection and try again.";
+  }
+  return error instanceof Error && error.message ? error.message : fallback;
+}
+
+function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), requestTimeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => {
+    window.clearTimeout(timeout);
+  });
 }
 
 const inputClass = "w-full rounded-[0.35rem] border border-black/15 bg-white px-4 py-3 text-sm outline-none focus:border-black";

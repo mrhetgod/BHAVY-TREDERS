@@ -45,6 +45,7 @@ describe('AuthService', () => {
     }),
   } as unknown as ConfigService;
   const notifications = {
+    ensureEmailDeliveryConfigured: jest.fn(),
     sendOtpEmail: jest.fn(),
   };
 
@@ -57,6 +58,10 @@ describe('AuthService', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    notifications.ensureEmailDeliveryConfigured.mockReset();
+    notifications.ensureEmailDeliveryConfigured.mockReturnValue(undefined);
+    notifications.sendOtpEmail.mockReset();
+    notifications.sendOtpEmail.mockResolvedValue(undefined);
   });
 
   it('issues access and refresh tokens for a valid passkey login', async () => {
@@ -201,6 +206,37 @@ describe('AuthService', () => {
     expect(prisma.emailVerificationChallenge.upsert).toHaveBeenCalled();
     expect(notifications.sendOtpEmail).toHaveBeenCalled();
     expect(prisma.user.create).not.toHaveBeenCalled();
+  });
+
+  it('does not create a pending registration challenge when OTP email is unavailable', async () => {
+    prisma.user.findUnique.mockResolvedValue(null);
+    prisma.user.findFirst.mockResolvedValue(null);
+    notifications.ensureEmailDeliveryConfigured.mockImplementation(() => {
+      throw new Error('Email verification is not available right now.');
+    });
+
+    await expect(
+      service.register({
+        email: 'buyer@example.com',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        fullName: 'Buyer Account',
+        phone: '9999999999',
+        sameAsBilling: true,
+        billingAddress: {
+          label: 'Office',
+          contactName: 'Buyer Account',
+          phone: '9999999999',
+          addressLine1: 'Office Road',
+          city: 'Ahmedabad',
+          state: 'Gujarat',
+          postalCode: '380001',
+          country: 'India',
+        },
+      }),
+    ).rejects.toThrow('Email verification is not available right now.');
+    expect(prisma.emailVerificationChallenge.upsert).not.toHaveBeenCalled();
+    expect(notifications.sendOtpEmail).not.toHaveBeenCalled();
   });
 
   it('blocks admin password reset from the user forgot-password flow', async () => {

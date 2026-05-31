@@ -8,6 +8,8 @@ import { saveAuthCookies } from "@/lib/customer-store";
 import { SecurityPasskeyCard } from "@/components/security-passkey-card";
 import { useToast } from "@/components/toast-provider";
 
+const requestTimeoutMs = 15000;
+
 function LoginForm() {
   const toast = useToast();
   const [message, setMessage] = useState(null);
@@ -27,7 +29,7 @@ function LoginForm() {
     const passkey = form.get("passkey")?.toString() ?? "";
 
     try {
-      const response = await fetch(apiUrl("/auth/login"), {
+      const response = await fetchWithTimeout(apiUrl("/auth/login"), {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -54,7 +56,7 @@ function LoginForm() {
       window.location.href = targetPath;
       return;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : "Login failed. Please try again.";
+      const errorMessage = getSafeErrorMessage(error, "Login failed. Please try again.");
       setMessage(errorMessage);
       toast.show(errorMessage, "error");
     } finally {
@@ -125,6 +127,21 @@ function safeInternalPath(value) {
   }
 
   return value;
+}
+
+function getSafeErrorMessage(error, fallback) {
+  if (error?.name === "AbortError") {
+    return "Login request timed out. Please check your connection and try again.";
+  }
+  return error instanceof Error && error.message ? error.message : fallback;
+}
+
+function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), requestTimeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => {
+    window.clearTimeout(timeout);
+  });
 }
 
 const inputClass = "w-full rounded-[0.95rem] border border-[var(--border)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[var(--primary)]";

@@ -117,3 +117,9 @@
 - Split admin request operations into clearer surfaces: Orders, Bulk Orders, RFQ, and Inquiries instead of one mixed request desk.
 - Added searchable/filterable, summary-card admin views for normal orders, bulk orders, RFQs, and inquiries so submitted records are easier to read and process from the admin panel.
 - Updated env examples and project memory to make the admin dashboard the default source of truth for order/bulk/RFQ/inquiry submissions.
+
+## 2026-05-31 - Registration Failure Visibility
+
+- Found production registration could not reach the OTP step because the API project had no configured OTP email provider (`EMAIL_PROVIDER`, `EMAIL_FROM`, `BREVO_API_KEY` or SMTP credentials).
+- Added API email-delivery preflight before creating a pending registration challenge, so failed email configuration does not create unusable OTP records.
+- Added persistent inline register/login errors and request timeouts so auth forms no longer appear frozen when Turnstile, API, or OTP email delivery fails.
